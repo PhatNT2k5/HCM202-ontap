@@ -16,7 +16,7 @@ export default defineConfig({
         id: './',
         name: 'HCM202 Ôn Thi — Tư tưởng Hồ Chí Minh',
         short_name: 'HCM202',
-        description: 'Ôn thi trắc nghiệm Tư tưởng Hồ Chí Minh: 602 câu từ 18 đề FE, ôn theo đề, theo chương, thi thử hẹn giờ.',
+        description: 'Ôn thi trắc nghiệm Tư tưởng Hồ Chí Minh: 518 câu từ 18 đề FE, ôn theo đề, theo chương, thi thử hẹn giờ.',
         lang: 'vi',
         start_url: './',
         scope: './',
@@ -42,6 +42,9 @@ export default defineConfig({
         globIgnores: ['q/**'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: 'index.html',
+        // opening a screenshot (or any file) in its own tab is also a navigation:
+        // serve the real file instead of the app shell
+        navigateFallbackDenylist: [/\/q\//, /\.[a-z0-9]+$/i],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
