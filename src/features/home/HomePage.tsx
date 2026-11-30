@@ -1,6 +1,7 @@
 import { Decor, Ground, Sprite, type SpriteName } from '../../components/art'
 import { ArrowRight, BookOpen, Clock, Shuffle, Undo } from '../../components/icons'
 import { Marquee } from '../../components/Marquee'
+import { InstallButton } from '../pwa/InstallApp'
 import { PixelWindow } from '../../components/PixelWindow'
 import { ProgressBar } from '../../components/ProgressBar'
 import { CHAPTERS, EXAMS, MOCK_DEFAULTS, QUESTIONS, assetUrl, questionsOfChapter } from '../../data/catalog'
@@ -93,6 +94,7 @@ export function HomePage() {
                 <a className="btn btn--ghost" href={href('/setup', { mode: 'mock' })}>
                   <Clock /> Thi thử {MOCK_DEFAULTS.minutes}′
                 </a>
+                <InstallButton />
               </div>
             </div>
             <div className="hero__art">

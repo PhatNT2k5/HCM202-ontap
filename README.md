@@ -1,6 +1,21 @@
 # HCM202 Ôn Thi
 
-Web ôn thi trắc nghiệm **Tư tưởng Hồ Chí Minh (HCM202)** từ 18 đề FE (SP24 → FA26), phong cách pixel‑art "digital garden". Web tĩnh (React + Vite + TypeScript), không cần backend, deploy được lên GitHub Pages hoặc Vercel.
+App ôn thi trắc nghiệm **Tư tưởng Hồ Chí Minh (HCM202)** từ 18 đề FE (SP24 → FA26), phong cách pixel‑art "digital garden". Web tĩnh (React + Vite + TypeScript), không cần backend, **cài được thành app trên laptop và tablet (PWA)** và chạy offline.
+
+## Cài thành app
+
+Mở link Vercel của app rồi:
+
+| Thiết bị | Cách cài |
+| --- | --- |
+| **Laptop Windows/macOS** (Chrome, Edge) | Bấm nút **Cài app** trên trang chủ, hoặc biểu tượng cài đặt ở cuối thanh địa chỉ → **Cài đặt**. App có cửa sổ riêng, icon ở Start menu / Dock / taskbar. |
+| **iPad** (Safari) | Nút **Chia sẻ** → **Thêm vào MH chính** → **Thêm**. |
+| **Tablet Android** (Chrome) | Bấm **Cài app**, hoặc menu **⋮** → **Cài đặt ứng dụng**. |
+
+- Sau lần mở đầu, giao diện + 602 câu hỏi đã có sẵn **offline**. Ảnh gốc được lưu khi xem; muốn lưu hết một lần thì vào **Thống kê → App & dùng offline → Tải toàn bộ ảnh gốc (~34 MB)**.
+- Khi có bản mới, app hiện thông báo **Cập nhật** (không tự tải lại giữa lúc đang thi).
+- Tiến độ lưu riêng trên từng thiết bị (localStorage), không đồng bộ giữa laptop và tablet.
+- Giữ chuột phải / nhấn giữ icon app để mở nhanh: Ôn câu sai, Thi thử, Thống kê.
 
 ## Tính năng
 
@@ -19,12 +34,13 @@ Web ôn thi trắc nghiệm **Tư tưởng Hồ Chí Minh (HCM202)** từ 18 đ�
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # xuất ra dist/
+npm run build    # xuất ra dist/ (kèm sw.js + manifest.webmanifest)
+npm run preview  # chạy thử bản build, có service worker (http://localhost:4173)
 ```
 
 ## Deploy
 
-- **Vercel** (đang dùng): import repo, Vercel tự nhận Vite (`vercel.json`).
+- **Vercel** (đang dùng): import repo, Vercel tự nhận Vite (`vercel.json`, đã cấu hình header để `sw.js` luôn được kiểm tra bản mới). PWA cần HTTPS — Vercel có sẵn.
 - **GitHub Pages** (tùy chọn): bật *Settings → Pages → Source: GitHub Actions*, rồi chạy tay workflow `.github/workflows/deploy.yml` ở tab Actions.
 
 Web dùng hash routing (`#/quiz?...`) và `base: './'` nên chạy được ở mọi đường dẫn con, không cần cấu hình rewrite.
@@ -41,6 +57,7 @@ src/
     stats/         thống kê theo đề, chương, lịch sử
     progress/      store localStorage (useSyncExternalStore)
     theme/         dark mode
+    pwa/           service worker, nút cài app, báo cập nhật, tải ảnh offline
     sound/         âm thanh đúng/sai/hết bài (Web Audio)
   components/      PixelWindow, Cat/Sprite/Decor, Marquee, ImageModal, ProgressBar, icons
   styles/global.css  token màu (chỉ 4 màu), font, toàn bộ style pixel

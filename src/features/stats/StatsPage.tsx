@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Cat, Decor } from '../../components/art'
 import { ArrowRight, Chart, Trash } from '../../components/icons'
 import { PixelWindow } from '../../components/PixelWindow'
+import { OfflineCard } from '../pwa/OfflineCard'
 import { ProgressBar } from '../../components/ProgressBar'
 import { CHAPTERS, EXAMS, QUESTIONS, questionsOfChapter } from '../../data/catalog'
 import { href } from '../../lib/router'
@@ -64,6 +65,8 @@ export function StatsPage() {
             Bắt đầu ôn <ArrowRight />
           </a>
         </PixelWindow>
+        <div style={{ height: 28 }} />
+        <OfflineCard />
       </div>
     )
   }
@@ -121,6 +124,10 @@ export function StatsPage() {
           </div>
         </div>
       </div>
+
+      <OfflineCard />
+
+      <div style={{ height: 28 }} />
 
       <PixelWindow title="Theo từng đề" icon={<Chart />}>
         <div className="table-wrap">

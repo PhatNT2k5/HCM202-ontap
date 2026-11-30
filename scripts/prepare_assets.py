@@ -68,8 +68,8 @@ def main() -> None:
             fit(icon, 96).save(out / "icons" / f"{slug}.webp", quality=92, method=6)
 
     logo = trim(Image.open(src / "10.webp").convert("RGBA"))
-    for size in (32, 192, 512):
-        logo.resize((size, size), Image.LANCZOS).save(out / f"favicon-{size}.png")
+    logo.resize((32, 32), Image.LANCZOS).save(out / "favicon-32.png")
+    # app icons (192/512/maskable/apple-touch) come from scripts/make_icons.py
     print("assets written to", out)
 
 

@@ -82,6 +82,8 @@ html {
 
 body {
   margin: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   min-height: 100vh;
   background-color: var(--bg);
   background-image: radial-gradient(var(--dot) 1px, transparent 1.6px);
@@ -299,9 +301,11 @@ p {
   flex: none;
 }
 
-.btn:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--shadow);
+@media (hover: hover) {
+  .btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--shadow);
+  }
 }
 
 .btn:active {
@@ -440,9 +444,11 @@ p {
   cursor: pointer;
 }
 
-.card--hover:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--shadow);
+@media (hover: hover) {
+  .card--hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--shadow);
+  }
 }
 
 .card--hover:active {
@@ -1214,10 +1220,17 @@ button.window__btn:hover {
   overflow-wrap: anywhere;
 }
 
-.opt:hover:not(:disabled) {
+@media (hover: hover) {
+  .opt:hover:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--shadow);
+    background: var(--tint);
+  }
+}
+
+.opt:active:not(:disabled) {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 var(--shadow);
-  background: var(--tint);
 }
 
 .opt:disabled {
@@ -1769,5 +1782,139 @@ button.window__btn:hover {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ───────────── Installable app ───────────── */
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 10px 10px 14px;
+  font-size: 13px;
+  background: var(--card);
+  border: var(--px) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow);
+  animation: pop 200ms steps(3);
+}
+
+.toast > svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.install {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.install__cat {
+  background: var(--stage);
+  border: var(--px) solid var(--line);
+  border-radius: var(--radius);
+  padding: 6px;
+}
+
+.install__cat img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.install__steps {
+  display: grid;
+  gap: 12px;
+}
+
+.install__steps section {
+  padding: 10px 12px;
+  border: var(--px) dashed color-mix(in srgb, var(--line) 40%, transparent);
+  border-radius: var(--radius);
+}
+
+.install__steps section.install__hl {
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--tint);
+}
+
+.install__steps h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.install__steps h3 svg {
+  width: 20px;
+  height: 20px;
+}
+
+.install__steps ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+}
+
+.inline-ico {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+}
+
+.offline {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .install {
+    grid-template-columns: 1fr;
+  }
+  .install__cat {
+    display: none;
+  }
+  .offline {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* installed app window: no browser chrome, respect notches / home indicator */
+@media (display-mode: standalone) {
+  .site-header {
+    padding-top: env(safe-area-inset-top);
+  }
+  .footer__bottom {
+    padding-bottom: calc(30px + env(safe-area-inset-bottom));
+  }
+}
+
+/* touch-first devices (tablets, phones): bigger targets, no keyboard hints */
+@media (pointer: coarse) {
+  .navgrid {
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 8px;
+    max-height: 320px;
+  }
+  .navgrid button {
+    height: 42px;
+  }
+  .opt {
+    padding-block: 14px;
+  }
+  .keys {
+    display: none;
   }
 }

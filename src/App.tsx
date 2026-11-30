@@ -4,6 +4,7 @@ import { ArrowRight, Chart, Home, Moon, Sun, Undo, Volume3, VolumeX } from './co
 import { EXAMS, QUESTIONS, assetUrl } from './data/catalog'
 import { HomePage } from './features/home/HomePage'
 import { useProgress } from './features/progress/progressStore'
+import { PwaToast } from './features/pwa/InstallApp'
 import { QuizPage } from './features/quiz/QuizPage'
 import { SetupPage } from './features/setup/SetupPage'
 import { StatsPage } from './features/stats/StatsPage'
@@ -127,6 +128,7 @@ export default function App() {
       <Header />
       <main id="main">{page}</main>
       {route.path !== '/quiz' && <Footer />}
+      <PwaToast />
     </>
   )
 }
