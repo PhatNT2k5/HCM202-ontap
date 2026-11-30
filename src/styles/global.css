@@ -1469,6 +1469,61 @@ a.stat__note {
   font-size: 15px;
 }
 
+.explain {
+  margin-top: 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.explain summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--brand);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.explain summary::-webkit-details-marker {
+  display: none;
+}
+
+.explain summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.explain[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.explain summary svg {
+  width: 20px;
+  height: 20px;
+}
+
+.explain p {
+  max-width: 70ch;
+  padding: 0 16px 14px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.review-item .explain {
+  margin-top: 4px;
+}
+
 @keyframes feedback-in {
   from {
     opacity: 0;

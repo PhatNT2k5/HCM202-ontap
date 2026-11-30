@@ -158,7 +158,10 @@
     "Việt Nam: tinh thần",
     "Việt Nam; tinh thần"
    ]
-  ]
+  ],
+  "options": {
+   "A": "Chủ nghĩa yêu nước và truyền thống văn hóa Việt Nam; tinh thần đoàn kết, ý thức đấu tranh cho độc lập, tự do; và tinh thần quốc tế vô sản"
+  }
  },
  "fa24-re-049": {
   "question": "“Tinh thần yêu nước chân chính khác hẳn với tinh thần “vị quốc” của bọn đế quốc phản động. Nó là một bộ phận của tinh thần quốc tế” là câu nói được Hồ Chí Minh khẳng định trong Báo cáo chính trị của Đại hội đại biểu toàn quốc lần thứ mấy?",
@@ -714,8 +717,13 @@
    [
     "dân cây nghèo",
     "dân cày nghèo"
+   ],
+   [
+    "Giảnh",
+    "Giành"
    ]
-  ]
+  ],
+  "question": "Giải phóng dân tộc theo tư tưởng Hồ Chí Minh, xét về thực chất là:"
  },
  "sp24-033": {
   "question": "Một trong những nội dung cơ bản của bản Yêu sách gồm tám điểm của Nguyễn Ái Quốc gửi đến Hội nghị Vecxay (Pháp) là gì?",
@@ -1677,5 +1685,28 @@
   "options": {
    "B": "Năm 1909-1911"
   }
+ },
+ "fa24-001": {
+  "question": "Đâu là phương án chính xác nhất và đầy đủ nhất theo quan điểm Hồ Chí Minh về văn hóa?"
+ },
+ "sp26-b5-re-031": {
+  "replace": [
+   [
+    "các dân tộc thuộc Đường vống",
+    "các dân tộc phương Đông"
+   ],
+   [
+    "trong tình nghĩa",
+    "trọng tình nghĩa"
+   ]
+  ]
+ },
+ "sp25-054": {
+  "replace": [
+   [
+    "Giảnh",
+    "Giành"
+   ]
+  ]
  }
 }

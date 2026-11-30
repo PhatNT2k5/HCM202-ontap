@@ -25,7 +25,8 @@ Mở link Vercel của app rồi:
 - Câu **chưa chắc** (20 câu) có nhãn cảnh báo; ghi chú chỉ hiện sau khi trả lời để không lộ đáp án.
 - Hỗ trợ câu **nhiều đáp án** (10 câu "Choose 2/3 answers") và câu chỉ có 3 lựa chọn.
 - Tiến độ, câu sai, điểm, bài làm dở lưu trong **localStorage**; reload giữa bài vẫn tiếp tục được. Trang **thống kê** theo đề, theo chương, lịch sử làm bài.
-- Phím tắt: `A` `B` `C` `D` (hoặc `1`–`4`) chọn, `Enter` kiểm tra / câu tiếp, `←` `→` chuyển câu, `I` xem ảnh gốc, `Esc` đóng ảnh.
+- Phím tắt: `A` `B` `C` `D` (hoặc `1`–`4`) chọn, `Enter` kiểm tra / câu tiếp, `←` `→` chuyển câu, `I` xem ảnh gốc, `G` mở giải thích, `Esc` đóng ảnh.
+- Mỗi câu có phần **Xem giải thích** (hiện sau khi trả lời, và trong danh sách xem lại câu sai). Nội dung ở `src/data/explanations.json`, soạn theo từng đợt trong `.cache/explain/ex_*.json`; `scripts/check_explanations.py` báo câu thiếu giải thích hoặc id không còn tồn tại sau khi build lại dữ liệu.
 - **Âm thanh** chiptune tự tổng hợp bằng Web Audio API (không dùng file): tiếng đúng / sai khi chọn đáp án và nhạc khi hết chương / hết bài (vui, bình thường hoặc buồn theo điểm). Nút loa trên header để tắt/bật.
 - Dark mode (theo hệ thống + nút chuyển), dùng tốt trên điện thoại.
 

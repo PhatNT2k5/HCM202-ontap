@@ -7,6 +7,7 @@ import type { Question } from '../../data/types'
 import { href } from '../../lib/router'
 import type { SavedSession } from '../progress/progressStore'
 import { playSfx } from '../sound/sound'
+import { Explanation } from './Explanation'
 
 export interface QuizResult {
   session: SavedSession
@@ -127,6 +128,7 @@ export function ResultView({ result, onRetry }: { result: QuizResult; onRetry: (
                       {mine ? mine.map((l) => `${l}. ${q.options[l] ?? ''}`).join('; ') : 'Bỏ trống'}
                     </span>
                   </p>
+                  <Explanation questionId={q.id} />
                   <button type="button" className="btn btn--quiet btn--sm" onClick={() => setImageFor(q)}>
                     <ImageIcon /> Ảnh gốc
                   </button>

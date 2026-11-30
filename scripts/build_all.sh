@@ -16,6 +16,7 @@ if [[ ! -f "$OCR_JSON" ]]; then
 fi
 "$PY" -I scripts/build_data.py "$SRC" "$OCR_JSON" src/data --overrides scripts/overrides.json --fixes scripts/question_fixes.json
 "$PY" -I scripts/classify_chapters.py "$SLIDES" src/data/questions.json --overrides scripts/chapter_overrides.json
+"$PY" -I scripts/check_explanations.py
 
 for d in "$SRC"/HCM202-*/; do
   name="$(basename "$d")"

@@ -19,6 +19,8 @@ import {
 } from '../progress/progressStore'
 import { playSfx } from '../sound/sound'
 import { ResultView, type QuizResult } from './ResultView'
+import { Explanation } from './Explanation'
+import { preloadExplanations } from './explanations'
 import { QuestionView } from './QuestionView'
 import { configFromParams, createSession, formatClock, sessionKey, type QuizConfig } from './session'
 
@@ -162,6 +164,9 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
   const feedbackRef = useRef<HTMLDivElement>(null)
 
   const isMock = session.mode === 'mock'
+  useEffect(() => {
+    if (!isMock) preloadExplanations()
+  }, [isMock])
   const questions = useMemo(
     () => session.questionIds.map((id) => QUESTION_BY_ID.get(id)).filter((q): q is Question => Boolean(q)),
     [session.questionIds],
@@ -342,6 +347,9 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
         h.goTo(h.index - 1)
       } else if (key === 'I') {
         h.openImage()
+      } else if (key === 'G') {
+        const explain = document.querySelector<HTMLDetailsElement>('.qcard details.explain')
+        if (explain) explain.open = !explain.open
       }
     }
     window.addEventListener('keydown', onKey)
@@ -402,6 +410,7 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
               </div>
             </div>
           )}
+          {graded && <Explanation key={question.id} questionId={question.id} />}
 
           <div className="quiz__actions" ref={feedbackRef}>
             <button type="button" className="btn btn--quiet" onClick={() => goTo(index - 1)} disabled={index === 0}>
@@ -499,6 +508,14 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
                 <kbd>I</kbd>
               </dt>
               <dd>xem ảnh gốc</dd>
+              {!isMock && (
+                <>
+                  <dt>
+                    <kbd>G</kbd>
+                  </dt>
+                  <dd>mở giải thích</dd>
+                </>
+              )}
             </dl>
           </details>
         </aside>
