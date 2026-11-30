@@ -745,39 +745,8 @@ button.window__btn:hover {
   font-size: 20px;
   text-transform: uppercase;
   white-space: nowrap;
-  padding: 0 12px 0 0;
-  background: none;
-  border: 0;
+  padding-right: 12px;
   border-right: var(--px) dashed var(--line);
-  color: inherit;
-  cursor: pointer;
-}
-
-.marquee__play {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  border-radius: 3px;
-  box-shadow: 2px 2px 0 var(--shadow);
-  transition: transform 80ms steps(2);
-}
-
-.marquee__icon:hover .marquee__play {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 var(--shadow);
-}
-
-.marquee__play svg {
-  width: 16px;
-  height: 16px;
-}
-
-.marquee:not(.marquee--playing) .marquee__eq i {
-  animation-play-state: paused;
-  opacity: 0.45;
 }
 
 .marquee__icon svg {
@@ -851,7 +820,7 @@ button.window__btn:hover {
 }
 
 @media (max-width: 640px) {
-  .marquee__icon > span:last-child {
+  .marquee__icon span {
     display: none;
   }
   .marquee__eq {
@@ -990,6 +959,16 @@ button.window__btn:hover {
   justify-content: space-between;
   font-size: 11.5px;
   color: var(--muted);
+}
+
+.exam-card__meta span,
+.exam-card__score {
+  white-space: nowrap;
+}
+
+.exam-card__score {
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
 .chapter-card {
@@ -1458,27 +1437,6 @@ button.window__btn:hover {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-
-.sound-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.sound-row .btn {
-  font-size: 17px;
-  padding: 4px 10px;
-}
-
-.sound-row .btn svg {
-  width: 16px;
-  height: 16px;
-}
-
-.sound-row .btn[aria-pressed='true'] {
-  background: var(--accent-soft);
 }
 
 .score-mini {

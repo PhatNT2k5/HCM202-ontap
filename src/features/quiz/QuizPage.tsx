@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Cat, Decor } from '../../components/art'
-import { ArrowLeft, ArrowRight, Clock, Flag, Image as ImageIcon, Keyboard, Music, Undo, Volume3, VolumeX } from '../../components/icons'
+import { ArrowLeft, ArrowRight, Clock, Flag, Image as ImageIcon, Keyboard, Undo } from '../../components/icons'
 import { ImageModal } from '../../components/ImageModal'
 import { PixelWindow } from '../../components/PixelWindow'
 import { ProgressBar } from '../../components/ProgressBar'
@@ -17,7 +17,7 @@ import {
   saveSession,
   type SavedSession,
 } from '../progress/progressStore'
-import { playSfx, toggleMusic, toggleSfx, useSoundSettings } from '../sound/sound'
+import { playSfx } from '../sound/sound'
 import { ResultView, type QuizResult } from './ResultView'
 import { QuestionView } from './QuestionView'
 import { configFromParams, createSession, formatClock, sessionKey, type QuizConfig } from './session'
@@ -239,12 +239,6 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
     if (session.deadline && now >= session.deadline) finish('timeout')
   }, [now, session.deadline, finish])
 
-  const secondsLeft = session.deadline ? Math.ceil((session.deadline - now) / 1000) : null
-  useEffect(() => {
-    if (secondsLeft === null || secondsLeft <= 0) return
-    if (secondsLeft <= 10) playSfx('tick')
-    else if (secondsLeft === 300 || secondsLeft === 60) playSfx('warning')
-  }, [secondsLeft])
 
   // keep the current number visible inside the scrollable navigator
   useEffect(() => {
@@ -259,17 +253,12 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
 
   const goTo = useCallback(
     (i: number) => {
-      const target = Math.max(0, Math.min(total - 1, i))
-      if (target !== index) playSfx('nav')
-      update({ index: target })
+      update({ index: Math.max(0, Math.min(total - 1, i)) })
     },
-    [update, total, index],
+    [update, total],
   )
 
-  const openImage = useCallback(() => {
-    playSfx('open')
-    setShowImage(true)
-  }, [])
+  const openImage = useCallback(() => setShowImage(true), [])
 
   const grade = useCallback(
     (letters: Letter[]) => {
@@ -295,14 +284,12 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
         const answers = { ...session.answers }
         if (next.length) answers[question.id] = next
         else delete answers[question.id]
-        playSfx(next.includes(letter) ? 'select' : 'deselect')
         update({ answers })
         return
       }
       if (graded) return
       if (multi) {
         const next = pending.includes(letter) ? pending.filter((l) => l !== letter) : [...pending, letter].sort()
-        playSfx(next.includes(letter) ? 'select' : 'deselect')
         setPendingState({ id: question.id, letters: next })
       } else {
         grade([letter])
@@ -355,8 +342,6 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
         h.goTo(h.index - 1)
       } else if (key === 'I') {
         h.openImage()
-      } else if (key === 'M') {
-        toggleMusic()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -403,7 +388,7 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
           <PixelWindow
             title={`Câu ${index + 1} / ${total}`}
             actions={
-              <button type="button" className="btn btn--sm btn--ghost" onClick={openImage} data-silent="1" title="Xem ảnh gốc (phím I)">
+              <button type="button" className="btn btn--sm btn--ghost" onClick={openImage} title="Xem ảnh gốc (phím I)">
                 <ImageIcon /> <span className="nav__label">Ảnh gốc</span>
               </button>
             }
@@ -532,10 +517,6 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
             <div>
               <span className="kbd">I</span> xem ảnh gốc
             </div>
-            <div>
-              <span className="kbd">M</span> bật/tắt nhạc nền
-            </div>
-            <SoundControls />
           </div>
         </aside>
       </div>
@@ -567,16 +548,3 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
 }
 
 
-function SoundControls() {
-  const { sfx, music } = useSoundSettings()
-  return (
-    <div className="sound-row">
-      <button type="button" className="btn btn--sm btn--ghost" onClick={toggleSfx} aria-pressed={sfx} data-silent="1">
-        {sfx ? <Volume3 /> : <VolumeX />} Hiệu ứng
-      </button>
-      <button type="button" className="btn btn--sm btn--ghost" onClick={toggleMusic} aria-pressed={music} data-silent="1">
-        <Music /> Nhạc
-      </button>
-    </div>
-  )
-}

@@ -7,13 +7,13 @@ import { useProgress } from './features/progress/progressStore'
 import { QuizPage } from './features/quiz/QuizPage'
 import { SetupPage } from './features/setup/SetupPage'
 import { StatsPage } from './features/stats/StatsPage'
-import { initSound, toggleSfx, useSoundSettings } from './features/sound/sound'
+import { toggleSound, useSoundEnabled } from './features/sound/sound'
 import { useTheme } from './features/theme/theme'
 import { href, useRoute } from './lib/router'
 
 function Header() {
   const { theme, toggle } = useTheme()
-  const { sfx } = useSoundSettings()
+  const sfx = useSoundEnabled()
   const { path } = useRoute()
   const progress = useProgress()
   return (
@@ -42,9 +42,8 @@ function Header() {
         <button
           type="button"
           className="btn btn--sm btn--ghost icon-btn"
-          onClick={toggleSfx}
+          onClick={toggleSound}
           aria-pressed={sfx}
-          data-silent="1"
           aria-label={sfx ? 'Tắt âm thanh' : 'Bật âm thanh'}
           title={sfx ? 'Tắt âm thanh' : 'Bật âm thanh'}
         >
@@ -104,7 +103,6 @@ function Footer() {
 export default function App() {
   const route = useRoute()
 
-  useEffect(() => initSound(), [])
 
   // "#modes"-style anchors: show home and scroll to the section
   const anchor = route.path.startsWith('/') ? null : route.path

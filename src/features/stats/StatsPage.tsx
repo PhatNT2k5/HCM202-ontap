@@ -130,7 +130,7 @@ export function StatsPage() {
                 <th>Đề</th>
                 <th className="num">Số câu</th>
                 <th className="num">Đã làm</th>
-                <th className="num">Đúng</th>
+                <th className="num" title="Số câu đúng (lần trả lời gần nhất) trên số câu đã làm">Đúng / đã làm</th>
                 <th>Tiến độ</th>
                 <th className="num">Thi thử</th>
                 <th />
@@ -148,7 +148,7 @@ export function StatsPage() {
                     <td className="num">{c.total}</td>
                     <td className="num">{c.done}</td>
                     <td className="num">
-                      {c.correct} <span className="muted">({pct(c.correct, c.done)})</span>
+                      {c.done ? `${c.correct}/${c.done}` : '—'}
                     </td>
                     <td className="bar">
                       <ProgressBar value={c.done} max={c.total} thin label={`Tiến độ ${exam.code}`} />
@@ -177,7 +177,7 @@ export function StatsPage() {
                 <th>Chương</th>
                 <th className="num">Số câu</th>
                 <th className="num">Đã làm</th>
-                <th className="num">Đúng</th>
+                <th className="num" title="Số câu đúng (lần trả lời gần nhất) trên số câu đã làm">Đúng / đã làm</th>
                 <th>Tiến độ</th>
               </tr>
             </thead>
@@ -199,7 +199,7 @@ export function StatsPage() {
                     </td>
                     <td className="num">{c.total}</td>
                     <td className="num">{c.done}</td>
-                    <td className="num">{pct(c.correct, c.done)}</td>
+                    <td className="num">{c.done ? `${c.correct}/${c.done}` : '—'}</td>
                     <td className="bar">
                       <ProgressBar value={c.done} max={c.total} thin label={`Tiến độ chương ${ch.roman}`} />
                     </td>

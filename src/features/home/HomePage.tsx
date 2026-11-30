@@ -211,9 +211,14 @@ export function HomePage() {
                     <span className="exam-card__code">{exam.code}</span>
                     <span className="exam-card__meta">
                       <span>{total} câu</span>
-                      <span>{done ? `${Math.round((correct / done) * 100)}% đúng` : 'Chưa làm'}</span>
+                      <span>{done ? `đã làm ${done}` : 'Chưa làm'}</span>
                     </span>
                     <ProgressBar value={done} max={total} thin label={`Tiến độ đề ${exam.code}`} />
+                    {done > 0 && (
+                      <span className="exam-card__score">
+                        {correct} đúng · {done - correct} sai
+                      </span>
+                    )}
                   </a>
                 )
               })}
