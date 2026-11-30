@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Cat, Decor } from '../../components/art'
+import { Cat } from '../../components/art'
 import { ArrowLeft, ArrowRight, Clock, Flag, Image as ImageIcon, Keyboard, Undo } from '../../components/icons'
 import { ImageModal } from '../../components/ImageModal'
-import { PixelWindow } from '../../components/PixelWindow'
+import { Panel } from '../../components/Panel'
 import { ProgressBar } from '../../components/ProgressBar'
 import { QUESTION_BY_ID, isCorrect, optionLetters } from '../../data/catalog'
 import type { Letter, Question } from '../../data/types'
@@ -95,21 +95,21 @@ export function QuizPage({ params }: { params: URLSearchParams }) {
       const answered = Object.keys(phase.saved.answers).length
       return (
         <div className="container setup">
-          <PixelWindow title={phase.saved.label} icon={<Undo />} bodyClassName="empty">
+          <Panel title={phase.saved.label} icon={<Undo />} bodyClassName="empty">
             <Cat mood="read" />
             <h3>Tiếp tục bài đang làm?</h3>
             <p className="muted">
               Bạn đã làm {answered}/{phase.saved.questionIds.length} câu, dừng ở câu {phase.saved.index + 1}.
             </p>
             <div className="quiz__actions" style={{ justifyContent: 'center' }}>
-              <button type="button" className="btn" onClick={() => setPhase({ kind: 'playing', session: phase.saved })} autoFocus>
+              <button type="button" className="btn btn--primary" onClick={() => setPhase({ kind: 'playing', session: phase.saved })} autoFocus>
                 Tiếp tục <ArrowRight />
               </button>
-              <button type="button" className="btn btn--ghost" onClick={() => startFresh(phase.config)}>
+              <button type="button" className="btn" onClick={() => startFresh(phase.config)}>
                 Làm lại từ đầu
               </button>
             </div>
-          </PixelWindow>
+          </Panel>
         </div>
       )
     }
@@ -137,14 +137,14 @@ export function QuizPage({ params }: { params: URLSearchParams }) {
 function Notice({ mood, title, text }: { mood: 'sad' | 'sleep'; title: string; text: string }) {
   return (
     <div className="container setup">
-      <PixelWindow title="Thông báo" bodyClassName="empty">
+      <Panel title="Thông báo" bodyClassName="empty">
         <Cat mood={mood} />
         <h3>{title}</h3>
         <p className="muted">{text}</p>
-        <a className="btn" href={href('/')}>
+        <a className="btn btn--primary" href={href('/')}>
           Về trang chủ
         </a>
-      </PixelWindow>
+      </Panel>
     </div>
   )
 }
@@ -362,96 +362,76 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
   else if (isLast) primaryLabel = isMock ? 'Nộp bài' : 'Xem kết quả'
 
   return (
-    <div className="container quiz">
-      <Decor
-        items={[
-          { name: 'sparkle', top: '8px', right: '-8px', size: 22, anim: 'twinkle', wide: true },
-          { name: 'flower-2', top: '420px', left: '-34px', size: 30, wide: true },
-        ]}
-      />
-      <div className="quiz__top">
-        <a className="btn btn--sm btn--ghost" href={href('/')} aria-label="Thoát về trang chủ">
-          <ArrowLeft /> Thoát
-        </a>
-        <span className="tag">{isMock ? 'Thi thử' : session.mode === 'wrong' ? 'Ôn câu sai' : 'Ôn tập'}</span>
-        <span className="quiz__counter">{session.label}</span>
-        <span className="quiz__spacer" />
-        {session.deadline && (
-          <span className={`timer ${remaining < 5 * 60_000 ? 'timer--low' : ''}`} role="timer" aria-label="Thời gian còn lại">
-            <Clock /> {formatClock(remaining)}
+    <div className="quiz">
+      <div className="quiz__bar">
+        <div className="container quiz__bar-inner">
+          <a className="btn btn--quiet btn--sm" href={href('/')} aria-label="Thoát về trang chủ">
+            <ArrowLeft /> Thoát
+          </a>
+          <div className="quiz__title">
+            <span className="quiz__label">{session.label}</span>
+            <span className="quiz__mode">{isMock ? 'Thi thử' : session.mode === 'wrong' ? 'Ôn câu sai' : 'Ôn tập'}</span>
+          </div>
+          <span className="grow" />
+          {session.deadline && (
+            <span className={`timer ${remaining < 5 * 60_000 ? 'timer--low' : ''}`} role="timer" aria-label="Thời gian còn lại">
+              <Clock /> {formatClock(remaining)}
+            </span>
+          )}
+          <span className="quiz__pos" aria-label={`Câu ${index + 1} trên ${total}`}>
+            <span className="num-pixel">{index + 1}</span>/{total}
           </span>
-        )}
+        </div>
+        <ProgressBar value={answeredCount} max={total} thin label="Số câu đã làm" />
       </div>
 
-      <div className="quiz__layout">
-        <div>
-          <PixelWindow
-            title={`Câu ${index + 1} / ${total}`}
-            actions={
-              <button type="button" className="btn btn--sm btn--ghost" onClick={openImage} title="Xem ảnh gốc (phím I)">
-                <ImageIcon /> <span className="nav__label">Ảnh gốc</span>
-              </button>
-            }
-          >
-            <QuestionView question={question} picked={picked} reveal={graded ? 'graded' : 'none'} onPick={pick} />
+      <div className="container quiz__layout">
+        <article className="qcard" aria-label={`Câu ${index + 1}`}>
+          <QuestionView question={question} picked={picked} reveal={graded ? 'graded' : 'none'} onPick={pick} />
 
-            {graded && (
-              <div className={`feedback ${correctNow ? 'feedback--good' : ''}`} role="status" aria-live="polite">
-                <div className="feedback__cat">
-                  <Cat mood={correctNow ? 'happy' : 'sad'} className={correctNow ? 'bob' : ''} />
-                </div>
-                <div>
-                  <div className="feedback__title">{correctNow ? 'Chính xác!' : 'Chưa đúng rồi…'}</div>
-                  <p className="feedback__text">
-                    {correctNow ? 'Mèo nhảy múa vì bạn! ' : `Bạn chọn ${submitted.join(', ')}. `}
-                    Đáp án đúng: <b>{question.answer.join(', ')}</b>
-                    {!correctNow && ' — câu này đã được thêm vào mục Ôn câu sai.'}
-                  </p>
-                </div>
+          {graded && (
+            <div className={`feedback ${correctNow ? 'feedback--good' : 'feedback--bad'}`} role="status" aria-live="polite">
+              <Cat mood={correctNow ? 'happy' : 'sad'} className="feedback__cat" />
+              <div>
+                <p className="feedback__title">{correctNow ? 'Chính xác' : 'Chưa đúng'}</p>
+                <p className="feedback__text">
+                  {correctNow
+                    ? `Đáp án ${question.answer.join(', ')}.`
+                    : `Bạn chọn ${submitted.join(', ')}, đáp án đúng là ${question.answer.join(', ')}. Câu này đã vào danh sách ôn câu sai.`}
+                </p>
               </div>
-            )}
-
-            <div className="quiz__actions" ref={feedbackRef}>
-              <button type="button" className="btn btn--ghost btn--sm" onClick={() => goTo(index - 1)} disabled={index === 0}>
-                <ArrowLeft /> Trước
-              </button>
-              <span className="grow" />
-              {isMock && (
-                <button type="button" className="btn btn--soft btn--sm" onClick={() => setConfirmSubmit(true)}>
-                  <Flag /> Nộp bài
-                </button>
-              )}
-              <button
-                type="button"
-                className="btn"
-                onClick={primary}
-                disabled={!isMock && !graded && (!multi || pending.length === 0)}
-              >
-                {primaryLabel} <ArrowRight />
-              </button>
             </div>
-          </PixelWindow>
-        </div>
+          )}
 
-        <aside className="side">
-          <div className="card" style={{ padding: 16 }}>
-            {isMock ? (
-              <div className="score-mini">
-                <span>Đã làm</span>
-                <b>
-                  {answeredCount}/{total}
-                </b>
-              </div>
-            ) : (
-              <div className="score-mini">
-                <span>Điểm</span>
-                <b>
-                  {correctCount}/{answeredCount}
-                </b>
-              </div>
+          <div className="quiz__actions" ref={feedbackRef}>
+            <button type="button" className="btn btn--quiet" onClick={() => goTo(index - 1)} disabled={index === 0}>
+              <ArrowLeft /> Câu trước
+            </button>
+            <button type="button" className="btn btn--quiet" onClick={openImage} title="Xem ảnh gốc (phím I)">
+              <ImageIcon /> Ảnh gốc
+            </button>
+            <span className="grow" />
+            {isMock && (
+              <button type="button" className="btn" onClick={() => setConfirmSubmit(true)}>
+                <Flag /> Nộp bài
+              </button>
             )}
-            <div style={{ margin: '10px 0 12px' }}>
-              <ProgressBar value={answeredCount} max={total} label="Tiến độ" />
+            <button
+              type="button"
+              className="btn btn--primary"
+              onClick={primary}
+              disabled={!isMock && !graded && (!multi || pending.length === 0)}
+            >
+              {primaryLabel} <ArrowRight />
+            </button>
+          </div>
+        </article>
+
+        <aside className="side" aria-label="Tiến độ bài làm">
+          <div className="side__block">
+            <div className="score-mini">
+              <span>{isMock ? 'Đã làm' : 'Đúng'}</span>
+              <b className="num-pixel">{isMock ? `${answeredCount}/${total}` : `${correctCount}/${answeredCount}`}</b>
             </div>
             <div className="navgrid" aria-label="Danh sách câu" ref={navRef}>
               {questions.map((q, i) => {
@@ -463,7 +443,7 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
                     type="button"
                     data-state={state}
                     aria-current={i === index}
-                    aria-label={`Câu ${i + 1}`}
+                    aria-label={`Câu ${i + 1}${state === 'correct' ? ', đúng' : state === 'wrong' ? ', sai' : state ? ', đã chọn' : ''}`}
                     onClick={() => goTo(i)}
                   >
                     {i + 1}
@@ -474,50 +454,53 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
             <div className="legend">
               {isMock ? (
                 <span>
-                  <i style={{ background: 'var(--tint-strong)' }} />
-                  Đã chọn
+                  <i className="dot dot--answered" /> Đã chọn
                 </span>
               ) : (
                 <>
                   <span>
-                    <i style={{ background: 'var(--accent-soft)' }} />
-                    Đúng
+                    <i className="dot dot--good" /> Đúng
                   </span>
                   <span>
-                    <i style={{ background: 'repeating-linear-gradient(-45deg, var(--tint-strong) 0 3px, var(--card) 3px 6px)' }} />
-                    Sai
+                    <i className="dot dot--bad" /> Sai
                   </span>
                 </>
               )}
             </div>
             {!isMock && (
-              <button type="button" className="btn btn--ghost btn--sm btn--block" style={{ marginTop: 14 }} onClick={() => finish('quit')}>
-                <Flag /> Kết thúc & xem kết quả
+              <button type="button" className="btn btn--quiet btn--sm btn--block" onClick={() => finish('quit')}>
+                <Flag /> Kết thúc và xem kết quả
               </button>
             )}
           </div>
 
-          <div className="card keys" style={{ padding: 16 }}>
-            <div className="pixel-font" style={{ fontSize: 20, textTransform: 'uppercase', gap: 8 }}>
-              <Keyboard style={{ width: 20, height: 20 }} /> Phím tắt
-            </div>
-            <div>
-              <span className="kbd">A</span>
-              <span className="kbd">B</span>
-              <span className="kbd">C</span>
-              <span className="kbd">D</span> chọn đáp án
-            </div>
-            <div>
-              <span className="kbd">Enter</span> {isMock ? 'câu tiếp' : 'kiểm tra / câu tiếp'}
-            </div>
-            <div>
-              <span className="kbd">←</span>
-              <span className="kbd">→</span> chuyển câu
-            </div>
-            <div>
-              <span className="kbd">I</span> xem ảnh gốc
-            </div>
-          </div>
+          <details className="keys">
+            <summary>
+              <Keyboard /> Phím tắt
+            </summary>
+            <dl>
+              <dt>
+                <kbd>A</kbd>
+                <kbd>B</kbd>
+                <kbd>C</kbd>
+                <kbd>D</kbd>
+              </dt>
+              <dd>chọn đáp án</dd>
+              <dt>
+                <kbd>Enter</kbd>
+              </dt>
+              <dd>{isMock ? 'câu tiếp' : 'kiểm tra, sang câu tiếp'}</dd>
+              <dt>
+                <kbd>←</kbd>
+                <kbd>→</kbd>
+              </dt>
+              <dd>chuyển câu</dd>
+              <dt>
+                <kbd>I</kbd>
+              </dt>
+              <dd>xem ảnh gốc</dd>
+            </dl>
+          </details>
         </aside>
       </div>
 
@@ -526,20 +509,20 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
       {confirmSubmit && (
         <div className="modal" role="dialog" aria-modal="true" aria-label="Xác nhận nộp bài" onClick={() => setConfirmSubmit(false)}>
           <div onClick={(e) => e.stopPropagation()} style={{ width: 'min(460px, 100%)' }}>
-            <PixelWindow title="Nộp bài?" icon={<Flag />} onClose={() => setConfirmSubmit(false)} bodyClassName="empty">
+            <Panel title="Nộp bài?" icon={<Flag />} onClose={() => setConfirmSubmit(false)} bodyClassName="empty">
               <p>
                 Bạn đã làm <b>{answeredCount}</b>/{total} câu.
                 {answeredCount < total && ` Còn ${total - answeredCount} câu chưa chọn sẽ tính là sai.`}
               </p>
               <div className="quiz__actions" style={{ justifyContent: 'center' }}>
-                <button type="button" className="btn btn--ghost" onClick={() => setConfirmSubmit(false)}>
+                <button type="button" className="btn" onClick={() => setConfirmSubmit(false)}>
                   Làm tiếp
                 </button>
-                <button type="button" className="btn" onClick={() => finish('done')} autoFocus>
+                <button type="button" className="btn btn--primary" onClick={() => finish('done')} autoFocus>
                   <Flag /> Nộp bài
                 </button>
               </div>
-            </PixelWindow>
+            </Panel>
           </div>
         </div>
       )}

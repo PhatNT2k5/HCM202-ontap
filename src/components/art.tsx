@@ -58,36 +58,3 @@ export function Sprite({ name, size = 32, className = '', alt = '' }: { name: Sp
     />
   )
 }
-
-export interface DecorItem {
-  name: SpriteName
-  top: string
-  left?: string
-  right?: string
-  size: number
-  anim?: 'twinkle' | 'bob'
-  delay?: number
-  wide?: boolean
-}
-
-/** Scatter of small pixel sprites placed in the page margins. */
-export function Decor({ items }: { items: DecorItem[] }) {
-  return (
-    <>
-      {items.map((it, i) => (
-        <span
-          key={`${it.name}-${i}`}
-          className={`decor ${it.anim ?? ''} ${it.wide ? 'decor--wide' : ''}`}
-          style={{ top: it.top, left: it.left, right: it.right, width: it.size, animationDelay: `${it.delay ?? 0}s` }}
-          aria-hidden="true"
-        >
-          <img src={assetUrl(`art/icons/${it.name}.webp`)} alt="" />
-        </span>
-      ))}
-    </>
-  )
-}
-
-export function Ground({ height = 64 }: { height?: number }) {
-  return <div className="ground" style={{ height, backgroundImage: `url(${assetUrl('art/ground.webp')})` }} aria-hidden="true" />
-}

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Cat, Decor, type CatMood } from '../../components/art'
-import { Home, Image as ImageIcon, Reload, Trophy, Undo } from '../../components/icons'
+import { Cat, type CatMood } from '../../components/art'
+import { Check, Home, Image as ImageIcon, Reload, Undo, X } from '../../components/icons'
 import { ImageModal } from '../../components/ImageModal'
-import { PixelWindow } from '../../components/PixelWindow'
 import { isCorrect } from '../../data/catalog'
 import type { Question } from '../../data/types'
 import { href } from '../../lib/router'
@@ -19,9 +18,9 @@ export interface QuizResult {
 }
 
 function verdict(pct: number): { mood: CatMood; title: string; text: string } {
-  if (pct >= 80) return { mood: 'trophy', title: 'Xuất sắc!', text: 'Mèo trao cúp cho bạn. Giữ phong độ này đến ngày thi nhé!' }
-  if (pct >= 50) return { mood: 'happy', title: 'Qua môn rồi!', text: 'Khá lắm! Ôn thêm các câu sai để lên điểm cao hơn.' }
-  return { mood: 'sad', title: 'Cố thêm chút nữa', text: 'Đừng nản — ôn lại các câu sai rồi thử lại, mèo tin bạn.' }
+  if (pct >= 80) return { mood: 'trophy', title: 'Rất tốt', text: 'Giữ nhịp này đến ngày thi. Ôn nốt vài câu sai bên dưới nếu còn.' }
+  if (pct >= 50) return { mood: 'happy', title: 'Đã đạt', text: 'Ôn lại các câu sai bên dưới để kéo điểm lên trên 8.' }
+  return { mood: 'sad', title: 'Cần ôn thêm', text: 'Xem lại các câu sai bên dưới, rồi làm lại bài này một lần nữa.' }
 }
 
 function formatDuration(sec: number): string {
@@ -48,86 +47,93 @@ export function ResultView({ result, onRetry }: { result: QuizResult; onRetry: (
   }, [pct])
 
   return (
-    <div className="container setup">
-      <Decor
-        items={[
-          { name: 'sparkles', top: '10px', left: '-10px', size: 30, anim: 'twinkle', wide: true },
-          { name: 'star', top: '40px', right: '-6px', size: 26, anim: 'twinkle', delay: 0.6, wide: true },
-          { name: 'flower', top: '300px', right: '-30px', size: 34, wide: true },
-        ]}
-      />
-      <PixelWindow title={`Kết quả · ${session.label}`} icon={<Trophy />}>
-        <div className="result">
-          <div className="result__cat">
-            <Cat mood={v.mood} className={v.mood === 'sad' ? '' : 'bob'} />
-          </div>
-          <div>
-            <span className="tag">{reason === 'timeout' ? 'Hết giờ' : isMock ? 'Bài thi thử' : 'Bài ôn tập'}</span>
-            <h2 style={{ margin: '12px 0 6px' }}>{v.title}</h2>
-            <div className="result__score">
-              {correct}
-              <small>/{total}</small>
+    <div className="container page">
+      <section className="result" aria-labelledby="result-title">
+        <Cat mood={v.mood} className="result__cat" />
+        <div className="result__body">
+          <p className="result__context">
+            {session.label}
+            {reason === 'timeout' ? ', hết giờ' : isMock ? ', thi thử' : ''}
+          </p>
+          <h1 id="result-title" className="result__title">
+            {v.title}
+          </h1>
+          <p className="result__score">
+            <span className="num-pixel">{correct}</span>
+            <span className="result__of">/{total} câu đúng</span>
+          </p>
+          <p className="muted">{v.text}</p>
+          <dl className="result__stats">
+            <div>
+              <dt>Điểm hệ 10</dt>
+              <dd>{score10}</dd>
             </div>
-            <p className="muted">{v.text}</p>
-            <div className="result__stats">
-              <span className="chip chip--soft">Điểm hệ 10: {score10}</span>
-              <span className="chip">Tỉ lệ đúng: {pct}%</span>
-              <span className="chip">Đã làm: {answered}/{total}</span>
-              <span className="chip">Thời gian: {formatDuration(durationSec)}</span>
+            <div>
+              <dt>Tỉ lệ đúng</dt>
+              <dd>{pct}%</dd>
             </div>
-            <div className="quiz__actions">
-              <button type="button" className="btn" onClick={onRetry}>
-                <Reload /> Làm lại
-              </button>
-              {missed.length > 0 && (
-                <a className="btn btn--soft" href={href('/quiz', { mode: 'wrong' })}>
-                  <Undo /> Ôn câu sai
-                </a>
-              )}
-              <a className="btn btn--ghost" href={href('/')}>
-                <Home /> Trang chủ
+            <div>
+              <dt>Đã làm</dt>
+              <dd>
+                {answered}/{total}
+              </dd>
+            </div>
+            <div>
+              <dt>Thời gian</dt>
+              <dd>{formatDuration(durationSec)}</dd>
+            </div>
+          </dl>
+          <div className="actions">
+            {missed.length > 0 && (
+              <a className="btn btn--primary" href={href('/quiz', { mode: 'wrong' })}>
+                <Undo /> Ôn câu sai
               </a>
-            </div>
+            )}
+            <button type="button" className={missed.length > 0 ? 'btn' : 'btn btn--primary'} onClick={onRetry}>
+              <Reload /> Làm lại
+            </button>
+            <a className="btn btn--quiet" href={href('/')}>
+              <Home /> Trang chủ
+            </a>
           </div>
         </div>
-      </PixelWindow>
+      </section>
 
       {missed.length > 0 && (
-        <section className="section">
-          <div className="section__head">
-            <div>
-              <span className="tag">Xem lại</span>
-              <h2>{missed.length} câu sai / bỏ trống</h2>
-            </div>
-          </div>
-          <div className="review-list">
+        <section className="section" aria-labelledby="review-title">
+          <h2 id="review-title" className="section__title">
+            Xem lại {missed.length} câu sai hoặc bỏ trống
+          </h2>
+          <ol className="review-list">
             {missed.map((q) => {
               const mine = session.answers[q.id]
               return (
-                <article key={q.id} className="card review-item">
-                  <div className="q-meta" style={{ marginBottom: 0 }}>
-                    <span className="chip">Câu {questions.indexOf(q) + 1}</span>
-                    {q.uncertain && <span className="chip chip--warn">Chưa chắc</span>}
-                  </div>
-                  <p className="review-item__q">{q.question}</p>
-                  <div className="review-item__ans">
-                    <div>
-                      ✓ Đáp án đúng:{' '}
-                      <b>
-                        {q.answer.map((l) => `${l}. ${q.options[l] ?? ''}`).join(' | ')}
-                      </b>
-                    </div>
-                    <div className="muted">
-                      ✗ Bạn chọn: {mine ? mine.map((l) => `${l}. ${q.options[l] ?? ''}`).join(' | ') : '(bỏ trống)'}
-                    </div>
-                  </div>
-                  <button type="button" className="btn btn--sm btn--ghost" style={{ marginTop: 10 }} onClick={() => setImageFor(q)}>
+                <li key={q.id} className="review-item">
+                  <p className="review-item__q">
+                    <span className="review-item__num">Câu {questions.indexOf(q) + 1}.</span> {q.question}
+                    {q.uncertain && <span className="chip chip--warn">Đáp án chưa chắc</span>}
+                  </p>
+                  <p className="review-item__ans review-item__ans--good">
+                    <Check aria-hidden="true" />
+                    <span>
+                      <span className="sr-only">Đáp án đúng: </span>
+                      {q.answer.map((l) => `${l}. ${q.options[l] ?? ''}`).join('; ')}
+                    </span>
+                  </p>
+                  <p className="review-item__ans review-item__ans--bad">
+                    <X aria-hidden="true" />
+                    <span>
+                      <span className="sr-only">Bạn chọn: </span>
+                      {mine ? mine.map((l) => `${l}. ${q.options[l] ?? ''}`).join('; ') : 'Bỏ trống'}
+                    </span>
+                  </p>
+                  <button type="button" className="btn btn--quiet btn--sm" onClick={() => setImageFor(q)}>
                     <ImageIcon /> Ảnh gốc
                   </button>
-                </article>
+                </li>
               )
             })}
-          </div>
+          </ol>
         </section>
       )}
       {imageFor && <ImageModal question={imageFor} onClose={() => setImageFor(null)} />}

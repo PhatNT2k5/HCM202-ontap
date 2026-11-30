@@ -19,39 +19,27 @@ export function QuestionView({ question, picked, reveal, onPick }: QuestionViewP
 
   return (
     <div>
-      <div className="q-meta">
-        {chapter && <span className="chip chip--soft">Chương {chapter.roman}</span>}
-        {question.exams.slice(0, 5).map((code) => (
-          <span key={code} className="chip">
-            {code}
-          </span>
-        ))}
-        {question.exams.length > 5 && <span className="chip">+{question.exams.length - 5} đề</span>}
-        {question.uncertain && (
-          <span className="chip chip--warn" title="Đáp án chưa chắc chắn — nên xem ảnh gốc">
-            <WarningDiamond /> Chưa chắc
-          </span>
-        )}
-      </div>
+      <p className="q-meta">
+        {chapter && <span>Chương {chapter.roman}</span>}
+        <span>
+          Đề {question.exams.slice(0, 4).join(', ')}
+          {question.exams.length > 4 && ` và ${question.exams.length - 4} đề khác`}
+        </span>
+      </p>
 
       {question.uncertain && (
         <div className="warn-box" role="note">
-          <WarningDiamond />
+          <WarningDiamond aria-hidden="true" />
           <div>
-            <b>Đáp án câu này chưa chắc chắn.</b> Đáp án được chấm là phương án đánh giá đúng nhất tạm thời; hãy đối chiếu ảnh gốc và
-            giáo trình.
+            Đáp án câu này chưa chắc chắn, nên đối chiếu ảnh gốc và giáo trình.
             {/* the note often names the voted letter, so only show it once graded */}
-            {reveal === 'graded' && question.note && (
-              <div className="muted" style={{ marginTop: 4 }}>
-                Ghi chú: {question.note}
-              </div>
-            )}
+            {reveal === 'graded' && question.note && <span className="warn-box__note">Ghi chú: {question.note}</span>}
           </div>
         </div>
       )}
 
       <p className="q-text">{question.question}</p>
-      {multi && <p className="q-hint">▸ Chọn {question.answer.length} đáp án rồi nhấn Enter để kiểm tra.</p>}
+      {multi && <p className="q-hint">Câu này có {question.answer.length} đáp án đúng. Chọn đủ rồi bấm Kiểm tra.</p>}
 
       <div className="options" role={multi ? 'group' : 'radiogroup'} aria-label="Các lựa chọn">
         {letters.map((letter) => {
@@ -62,10 +50,10 @@ export function QuestionView({ question, picked, reveal, onPick }: QuestionViewP
           if (reveal === 'graded') {
             if (isAnswer) {
               state = 'opt--correct'
-              label = isPicked ? 'Bạn chọn · Đúng' : 'Đáp án đúng'
+              label = isPicked ? 'Bạn chọn đúng' : 'Đáp án đúng'
             } else if (isPicked) {
               state = 'opt--wrong'
-              label = 'Bạn chọn · Sai'
+              label = 'Bạn chọn'
             } else {
               state = 'opt--dim'
             }

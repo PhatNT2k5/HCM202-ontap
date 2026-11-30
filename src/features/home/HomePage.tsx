@@ -1,12 +1,10 @@
-import { Decor, Ground, Sprite, type SpriteName } from '../../components/art'
-import { ArrowRight, BookOpen, Clock, Shuffle, Undo } from '../../components/icons'
-import { InstallButton } from '../pwa/InstallApp'
-import { PixelWindow } from '../../components/PixelWindow'
+import type { ReactNode } from 'react'
+import { ArrowRight, Clock, Shuffle, Undo } from '../../components/icons'
 import { ProgressBar } from '../../components/ProgressBar'
 import { CHAPTERS, EXAMS, MOCK_DEFAULTS, QUESTIONS, assetUrl, questionsOfChapter } from '../../data/catalog'
 import { href } from '../../lib/router'
+import { InstallButton } from '../pwa/InstallApp'
 import { useProgress, type ProgressState } from '../progress/progressStore'
-import type { ReactNode } from 'react'
 
 function coverage(ids: string[], progress: ProgressState): { done: number; correct: number } {
   let done = 0
@@ -20,28 +18,70 @@ function coverage(ids: string[], progress: ProgressState): { done: number; corre
   return { done, correct }
 }
 
-interface ModeCardProps {
-  href: string
+interface ModeLinkProps {
+  to: string
   title: string
   text: string
   icon: ReactNode
-  foot: string
+  count?: string
 }
 
-function ModeCard({ href: to, title, text, icon, foot }: ModeCardProps) {
+function ModeLink({ to, title, text, icon, count }: ModeLinkProps) {
   return (
-    <a className="card card--hover mode-card" href={to}>
-      <span className="mode-card__icon">{icon}</span>
-      <h3>{title}</h3>
-      <p>{text}</p>
-      <span className="mode-card__foot">
-        {foot} <ArrowRight />
+    <a className="mode" href={to}>
+      <span className="mode__icon" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="mode__body">
+        <span className="mode__title">
+          {title}
+          {count && <span className="mode__count">{count}</span>}
+        </span>
+        <span className="mode__text">{text}</span>
       </span>
     </a>
   )
 }
 
-const CHAPTER_SPRITES: SpriteName[] = ['sprout', 'pot', 'crystal', 'book', 'heart', 'flower']
+function ProgressSummary({ progress }: { progress: ProgressState }) {
+  const all = coverage(
+    QUESTIONS.map((q) => q.id),
+    progress,
+  )
+  if (all.done === 0) {
+    return <p className="summary summary--empty">Chưa làm câu nào. Bắt đầu với một đề hoặc một chương bên dưới.</p>
+  }
+  const rate = Math.round((all.correct / all.done) * 100)
+  return (
+    <dl className="summary">
+      <div className="summary__item summary__item--wide">
+        <dt>Đã làm</dt>
+        <dd>
+          <span className="num-pixel">{all.done}</span>
+          <span className="summary__of">/{QUESTIONS.length} câu</span>
+        </dd>
+        <ProgressBar value={all.done} max={QUESTIONS.length} thin label="Độ phủ ngân hàng câu hỏi" />
+      </div>
+      <div className="summary__item">
+        <dt>Trả lời đúng</dt>
+        <dd>
+          <span className="num-pixel">{rate}%</span>
+        </dd>
+      </div>
+      <div className="summary__item">
+        <dt>Câu sai chờ ôn</dt>
+        <dd>
+          <span className="num-pixel">{progress.wrong.length}</span>
+          {progress.wrong.length > 0 && (
+            <a className="summary__link" href={href('/quiz', { mode: 'wrong' })}>
+              Ôn ngay
+            </a>
+          )}
+        </dd>
+      </div>
+    </dl>
+  )
+}
 
 export function HomePage() {
   const progress = useProgress()
@@ -53,217 +93,145 @@ export function HomePage() {
   return (
     <>
       <section className="hero">
-        <Decor
-          items={[
-            { name: 'sparkle', top: '26px', left: '46%', size: 22, anim: 'twinkle', wide: true },
-            { name: 'sparkles', top: '120px', left: '2%', size: 26, anim: 'twinkle', delay: 0.8, wide: true },
-            { name: 'star', top: '64px', right: '3%', size: 20, anim: 'twinkle', delay: 0.3 },
-            { name: 'cloud', top: '18px', right: '22%', size: 70, wide: true },
-            { name: 'heart-2', top: '210px', left: '44%', size: 18, anim: 'bob', wide: true },
-          ]}
-        />
-        <div className="container">
-          <div className="hero__grid">
-            <div className="hero__copy">
-              <div className="hero__kicker">
-                <span className="tag">
-                  <Sprite name="flower" size={16} /> Đề thi FE · HCM202
-                </span>
-              </div>
-              <h1 className="hero__title">
-                <span>Ôn thi</span>
-                <span className="accent">Tư tưởng</span>
-                <span>Hồ Chí Minh</span>
-              </h1>
-              <p className="hero__lead">
-                {QUESTIONS.length} câu hỏi từ {EXAMS.length} đề FE (SP24 → FA26), đã gộp câu trùng. Chọn đáp án là biết ngay
-                đúng sai — mèo sẽ vui hoặc buồn cùng bạn.
-              </p>
-              <div className="hero__actions">
-                {resumable ? (
-                  <a className="btn" href={href('/quiz', { mode: resumable.mode, exam: resumable.examId, chapter: resumable.chapter, resume: 1 })}>
-                    Tiếp tục: {resumable.label} <ArrowRight />
-                  </a>
-                ) : (
-                  <a className="btn" href="#modes">
-                    Bắt đầu ôn <ArrowRight />
-                  </a>
-                )}
-                <a className="btn btn--ghost" href={href('/setup', { mode: 'mock' })}>
-                  <Clock /> Thi thử {MOCK_DEFAULTS.minutes}′
-                </a>
-                <InstallButton />
-              </div>
-            </div>
-            <div className="hero__art">
-              <img className="scene" src={assetUrl('art/scene.webp')} alt="Mèo pixel ngồi giữa vườn hoa cạnh chiếc máy tính đang mỉm cười" />
-              <div className="speech" aria-hidden="true">
-                Sẵn sàng ôn!
-                <div className="loading-bar">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <Ground />
-      </section>
-
-      <section className="section" id="modes">
-        <div className="container">
-          <Decor
-            items={[
-              { name: 'mushroom', top: '20px', right: '-40px', size: 34, wide: true },
-              { name: 'sparkle', top: '200px', left: '-30px', size: 18, anim: 'twinkle', wide: true },
-            ]}
-          />
-          <div className="section__head">
-            <div>
-              <span className="tag">Chế độ</span>
-              <h2>Chọn cách ôn</h2>
-            </div>
-            <span className="divider" />
-            <p className="muted" style={{ maxWidth: 360, fontSize: 13 }}>
-              Tiến độ, câu sai và điểm được lưu ngay trên trình duyệt này.
+        <div className="container hero__grid">
+          <div className="hero__copy">
+            <h1 className="hero__title">Ôn thi Tư tưởng Hồ Chí Minh</h1>
+            <p className="hero__lead">
+              {QUESTIONS.length} câu trắc nghiệm từ {EXAMS.length} đề FE, từ SP24 đến FA26, đã gộp các câu trùng. Chọn đáp án là biết
+              ngay đúng hay sai, câu sai tự vào danh sách ôn lại.
             </p>
+            <div className="hero__actions">
+              {resumable ? (
+                <a
+                  className="btn btn--primary"
+                  href={href('/quiz', { mode: resumable.mode, exam: resumable.examId, chapter: resumable.chapter, resume: 1 })}
+                >
+                  Làm tiếp {resumable.label}
+                </a>
+              ) : (
+                <a className="btn btn--primary" href="#exams">
+                  Chọn đề để bắt đầu
+                </a>
+              )}
+              <a className="btn" href={href('/setup', { mode: 'mock' })}>
+                <Clock /> Thi thử {MOCK_DEFAULTS.minutes} phút
+              </a>
+              <InstallButton className="btn btn--quiet" />
+            </div>
           </div>
-          <div className="grid grid--modes">
-            <ModeCard
-              href="#exams"
-              title="Theo đề"
-              text="Làm lần lượt đúng thứ tự câu của từng đề FE gốc."
-              icon={<Sprite name="book" size={34} />}
-              foot={`${EXAMS.length} đề`}
-            />
-            <ModeCard
-              href="#chapters"
-              title="Theo chương"
-              text="Ôn tập trung từng chương I–VI theo giáo trình."
-              icon={<Sprite name="sprout" size={34} />}
-              foot="6 chương"
-            />
-            <ModeCard
-              href={href('/setup', { mode: 'random' })}
+          <img className="hero__scene" src={assetUrl('art/scene.webp')} alt="Mèo pixel ngồi giữa vườn hoa cạnh chiếc máy tính" />
+        </div>
+        <div className="container">
+          <ProgressSummary progress={progress} />
+        </div>
+      </section>
+
+      <section className="section" id="modes" aria-labelledby="modes-title">
+        <div className="container">
+          <h2 id="modes-title" className="section__title">
+            Luyện tập
+          </h2>
+          <div className="modes">
+            <ModeLink
+              to={href('/setup', { mode: 'random' })}
               title="Trộn ngẫu nhiên"
-              text="Bốc ngẫu nhiên N câu từ ngân hàng, lọc theo chương."
+              text="Bốc số câu tùy chọn, lọc theo chương."
               icon={<Shuffle />}
-              foot="Tùy chọn"
             />
-            <ModeCard
-              href={href('/setup', { mode: 'mock' })}
+            <ModeLink
+              to={href('/setup', { mode: 'mock' })}
               title="Thi thử"
-              text={`Hẹn giờ như đề thật: ${MOCK_DEFAULTS.questions} câu, ${MOCK_DEFAULTS.minutes} phút. Nộp bài mới hiện đáp án.`}
+              text={`${MOCK_DEFAULTS.questions} câu trong ${MOCK_DEFAULTS.minutes} phút, nộp bài mới biết đáp án.`}
               icon={<Clock />}
-              foot="Bấm giờ"
             />
-            <ModeCard
-              href={href('/quiz', { mode: 'wrong' })}
+            <ModeLink
+              to={href('/quiz', { mode: 'wrong' })}
               title="Ôn câu sai"
-              text="Làm lại các câu từng trả lời sai đến khi đúng hết."
+              text="Làm lại các câu từng sai cho đến khi đúng."
               icon={<Undo />}
-              foot={`${progress.wrong.length} câu`}
+              count={progress.wrong.length ? `${progress.wrong.length} câu` : undefined}
             />
           </div>
         </div>
       </section>
 
-      <section className="section" id="exams">
+      <section className="section" id="exams" aria-labelledby="exams-title">
         <div className="container">
-          <Decor
-            items={[
-              { name: 'flower-3', top: '60px', left: '-44px', size: 34, wide: true },
-              { name: 'star-2', top: '10px', right: '-26px', size: 22, anim: 'twinkle', wide: true },
-            ]}
-          />
-          <PixelWindow title="C:\HCM202\DE_THI" icon={<BookOpen />}>
-            <div className="section__head">
-              <div>
-                <span className="tag">Đề thi</span>
-                <h2>{EXAMS.length} đề FE</h2>
-              </div>
-              <span className="divider" />
-              <p className="muted" style={{ fontSize: 13, maxWidth: 380 }}>
-                {uncertainCount} câu có đáp án chưa chắc được gắn nhãn cảnh báo — luôn có nút xem ảnh gốc.
-              </p>
-            </div>
-            <div className="grid grid--exams">
-              {EXAMS.map((exam) => {
-                const { done, correct } = coverage(exam.questionIds, progress)
-                const total = exam.questionIds.length
-                return (
-                  <a key={exam.id} className="card card--hover exam-card" href={href('/quiz', { mode: 'exam', exam: exam.id })}>
-                    <span className="exam-card__code">{exam.code}</span>
-                    <span className="exam-card__meta">
-                      <span>{total} câu</span>
-                      <span>{done ? `đã làm ${done}` : 'Chưa làm'}</span>
+          <div className="section__head">
+            <h2 id="exams-title" className="section__title">
+              Đề thi FE
+            </h2>
+            <p className="section__note">{uncertainCount} câu có đáp án chưa chắc được đánh dấu và luôn xem được ảnh gốc.</p>
+          </div>
+          <ul className="exams">
+            {EXAMS.map((exam) => {
+              const { done, correct } = coverage(exam.questionIds, progress)
+              const total = exam.questionIds.length
+              return (
+                <li key={exam.id}>
+                  <a className="exam" href={href('/quiz', { mode: 'exam', exam: exam.id })}>
+                    <span className="exam__code">{exam.code}</span>
+                    <span className="exam__meta">
+                      {done ? (
+                        <>
+                          {done}/{total} câu
+                          <span className="exam__score">
+                            {correct > 0 && <span className="t-good">{correct} đúng</span>}
+                            {done - correct > 0 && <span className="t-bad">{done - correct} sai</span>}
+                          </span>
+                        </>
+                      ) : (
+                        `${total} câu`
+                      )}
                     </span>
                     <ProgressBar value={done} max={total} thin label={`Tiến độ đề ${exam.code}`} />
-                    {done > 0 && (
-                      <span className="exam-card__score">
-                        {correct} đúng · {done - correct} sai
-                      </span>
-                    )}
                   </a>
-                )
-              })}
-            </div>
-          </PixelWindow>
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </section>
 
-      <section className="section" id="chapters">
+      <section className="section" id="chapters" aria-labelledby="chapters-title">
         <div className="container">
-          <Decor
-            items={[
-              { name: 'tulip', top: '30px', right: '-40px', size: 34, wide: true },
-              { name: 'sparkles', top: '260px', left: '-36px', size: 24, anim: 'twinkle', wide: true },
-            ]}
-          />
           <div className="section__head">
-            <div>
-              <span className="tag">Ôn tập</span>
-              <h2>Theo chương</h2>
-            </div>
-            <span className="divider" />
-            <p className="muted" style={{ fontSize: 13, maxWidth: 380 }}>
-              Chương được gán tự động bằng cách đối chiếu câu hỏi với slide bài giảng.
-            </p>
+            <h2 id="chapters-title" className="section__title">
+              Theo chương
+            </h2>
+            <p className="section__note">Chương được gán bằng cách đối chiếu câu hỏi với slide bài giảng.</p>
           </div>
-          <div className="grid grid--chapters">
-            {CHAPTERS.map((ch, i) => {
+          <ol className="chapters">
+            {CHAPTERS.map((ch) => {
               const ids = questionsOfChapter(ch.id).map((q) => q.id)
               const { done } = coverage(ids, progress)
               return (
-                <a key={ch.id} className="card card--hover chapter-card" href={href('/quiz', { mode: 'chapter', chapter: ch.id })}>
-                  <span className="chapter-card__num">{ch.roman}</span>
-                  <div>
-                    <h3>{ch.title}</h3>
-                    <ul>
-                      {ch.topics.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
-                    <div className="exam-card__meta" style={{ marginBottom: 6 }}>
-                      <span>
-                        <Sprite name={CHAPTER_SPRITES[i]} size={14} /> {ids.length} câu
+                <li key={ch.id}>
+                  <a className="chapter" href={href('/quiz', { mode: 'chapter', chapter: ch.id })}>
+                    <span className="chapter__num" aria-hidden="true">
+                      {ch.roman}
+                    </span>
+                    <span className="chapter__body">
+                      <span className="chapter__title">
+                        <span className="sr-only">Chương {ch.roman}: </span>
+                        {ch.title}
                       </span>
-                      <span>
-                        {done}/{ids.length} đã làm
+                      <span className="chapter__topics">{ch.topics.join('; ')}</span>
+                    </span>
+                    <span className="chapter__progress">
+                      <span className="chapter__count">
+                        {done}/{ids.length} câu
                       </span>
-                    </div>
-                    <ProgressBar value={done} max={ids.length} thin label={`Tiến độ chương ${ch.roman}`} />
-                  </div>
-                </a>
+                      <ProgressBar value={done} max={ids.length} thin label={`Tiến độ chương ${ch.roman}`} />
+                    </span>
+                    <ArrowRight className="chapter__go" aria-hidden="true" />
+                  </a>
+                </li>
               )
             })}
-          </div>
+          </ol>
         </div>
       </section>
     </>
   )
 }
-

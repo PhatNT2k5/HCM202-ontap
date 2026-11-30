@@ -22,8 +22,8 @@ export default defineConfig({
         scope: './',
         display: 'standalone',
         orientation: 'any',
-        background_color: '#FAF7F0',
-        theme_color: '#1E2A5A',
+        background_color: '#F3F5FA',
+        theme_color: '#2F4FB5',
         categories: ['education'],
         icons: [
           { src: 'art/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
@@ -64,7 +64,7 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: {
               cacheName: 'google-fonts-files',
-              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 365 },
               cacheableResponse: { statuses: [0, 200] },
             },
           },

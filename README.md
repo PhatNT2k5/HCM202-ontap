@@ -59,7 +59,7 @@ src/
     theme/         dark mode
     pwa/           service worker, nút cài app, báo cập nhật, tải ảnh offline
     sound/         âm thanh đúng/sai/hết bài (Web Audio)
-  components/      PixelWindow, Cat/Sprite/Decor, Marquee, ImageModal, ProgressBar, icons
+  components/      Panel, Cat/Sprite, ImageModal, ProgressBar, icons
   styles/global.css  token màu (chỉ 4 màu), font, toàn bộ style pixel
 public/
   q/<đề>/          ảnh gốc từng câu
@@ -87,7 +87,7 @@ Nếu đã có `.cache/ocr_raw.json` thì bước OCR được bỏ qua.
 
 ## Thiết kế
 
-- Bảng màu duy nhất: `#FAF7F0` (nền kem), `#1E2A5A` (navy), `#A9C1EC`, `#6F8FD6` (xanh pastel). Đúng/sai phân biệt bằng nền + icon + chữ + hoa văn sọc, không dùng màu ngoài bảng.
-- Font: **VT323** cho tiêu đề / chữ pixel (Pixelify Sans không có bộ ký tự tiếng Việt), **JetBrains Mono** cho nội dung.
-- Card viền navy 2px, bóng pixel lệch cứng, nút nhấn xuống khi hover; cửa sổ kiểu OS cũ `_ □ ✕`; dải "Đang phát" chạy ngang; ảnh dùng `image-rendering: pixelated`.
+- Mục tiêu: mặt đọc yên tĩnh để tập trung vào câu hỏi. Màu chỉ dùng khi có nghĩa: xanh dương cho thao tác và lựa chọn, xanh lá là đúng, đỏ là sai, vàng là đáp án chưa chắc. Có sẵn giao diện sáng và tối.
+- Font: **Be Vietnam Pro** cho toàn bộ nội dung (thiết kế riêng cho tiếng Việt, dấu rõ). **VT323** chỉ dùng cho các con số và mã đề, ăn khớp với mèo pixel.
+- Mèo pixel là điểm nhấn duy nhất: phản ứng khi trả lời đúng/sai và khi xem kết quả. Ảnh dùng `image-rendering: pixelated`.
 - Icon: asset tự vẽ + [pixelarticons](https://pixelarticons.com/).

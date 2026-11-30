@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Cat, Decor } from '../../components/art'
-import { ArrowRight, Chart, Trash } from '../../components/icons'
-import { PixelWindow } from '../../components/PixelWindow'
+import { Cat } from '../../components/art'
+import { Chart, Trash } from '../../components/icons'
+import { Panel } from '../../components/Panel'
 import { OfflineCard } from '../pwa/OfflineCard'
 import { ProgressBar } from '../../components/ProgressBar'
 import { CHAPTERS, EXAMS, QUESTIONS, questionsOfChapter } from '../../data/catalog'
@@ -56,80 +56,67 @@ export function StatsPage() {
 
   if (all.done === 0 && progress.sessions.length === 0) {
     return (
-      <div className="container setup">
-        <PixelWindow title="Thống kê" icon={<Chart />} bodyClassName="empty">
+      <div className="container page">
+        <Panel title="Thống kê" icon={<Chart />} bodyClassName="empty">
           <Cat mood="sleep" />
           <h3>Chưa có dữ liệu</h3>
-          <p className="muted">Mèo đang ngủ chờ bạn làm câu đầu tiên. Kết quả sẽ hiện ở đây theo từng đề và từng chương.</p>
-          <a className="btn" href={href('/')}>
-            Bắt đầu ôn <ArrowRight />
+          <p className="muted">Làm câu đầu tiên để thấy tiến độ theo từng đề và từng chương ở đây.</p>
+          <a className="btn btn--primary" href={href('/')}>
+            Chọn đề để bắt đầu
           </a>
-        </PixelWindow>
-        <div style={{ height: 28 }} />
+        </Panel>
+        <div className="gap" />
         <OfflineCard />
       </div>
     )
   }
 
   return (
-    <div className="container setup">
-      <Decor
-        items={[
-          { name: 'sparkles', top: '0', right: '-20px', size: 26, anim: 'twinkle', wide: true },
-          { name: 'flower', top: '360px', left: '-42px', size: 34, wide: true },
-          { name: 'crystal', top: '900px', right: '-40px', size: 34, wide: true },
-        ]}
-      />
-      <div className="section__head" style={{ marginBottom: 20 }}>
-        <div>
-          <span className="tag">Thống kê</span>
-          <h2 style={{ marginTop: 10 }}>Tiến độ của bạn</h2>
-        </div>
-        <span className="divider" />
-        <button type="button" className="btn btn--sm btn--ghost" onClick={() => setConfirmReset(true)}>
+    <div className="container page">
+      <div className="page__head">
+        <h1 className="page__title">Tiến độ của bạn</h1>
+        <button type="button" className="btn btn--quiet btn--sm" onClick={() => setConfirmReset(true)}>
           <Trash /> Xóa dữ liệu
         </button>
       </div>
 
       <div className="stats-cards">
-        <div className="card stat">
+        <div className="stat">
           <div className="stat__label">Đã làm</div>
           <div className="stat__value">
             {all.done}
-            <span className="muted" style={{ fontSize: 18 }}>
-              /{all.total}
-            </span>
+            <span className="stat__of">/{all.total}</span>
           </div>
           <ProgressBar value={all.done} max={all.total} thin label="Độ phủ ngân hàng câu hỏi" />
         </div>
-        <div className="card stat card--tint">
+        <div className="stat">
           <div className="stat__label">Tỉ lệ đúng</div>
           <div className="stat__value">{pct(all.correct, all.done)}</div>
-          <div className="muted" style={{ fontSize: 12 }}>theo lần trả lời gần nhất</div>
+          <div className="stat__note">theo lần trả lời gần nhất</div>
         </div>
-        <div className="card stat">
+        <div className="stat">
           <div className="stat__label">Câu sai chờ ôn</div>
           <div className="stat__value">{progress.wrong.length}</div>
           {progress.wrong.length > 0 && (
-            <a href={href('/quiz', { mode: 'wrong' })} style={{ fontSize: 12 }}>
-              Ôn ngay →
+            <a className="stat__note" href={href('/quiz', { mode: 'wrong' })}>
+              Ôn ngay
             </a>
           )}
         </div>
-        <div className="card stat">
+        <div className="stat">
           <div className="stat__label">Thi thử tốt nhất</div>
           <div className="stat__value">{best ? `${((best.correct / best.total) * 10).toFixed(1)}` : '—'}</div>
-          <div className="muted" style={{ fontSize: 12 }}>
-            {best ? `${best.correct}/${best.total} · ${best.label}` : 'chưa thi thử'}
+          <div className="stat__note">
+            {best ? `${best.correct}/${best.total} câu, ${best.label}` : 'Chưa thi thử'}
           </div>
         </div>
       </div>
 
       <OfflineCard />
 
-      <div style={{ height: 28 }} />
+      <div className="gap" />
 
-      <PixelWindow title="Theo từng đề" icon={<Chart />}>
+      <Panel title="Theo từng đề" icon={<Chart />}>
         <div className="table-wrap">
           <table className="table">
             <thead>
@@ -149,7 +136,7 @@ export function StatsPage() {
                 const mock = bestMock(progress.sessions, exam.id)
                 return (
                   <tr key={exam.id}>
-                    <td className="brand-font" style={{ fontSize: 22, whiteSpace: 'nowrap' }}>
+                    <td className="code-cell">
                       {exam.code}
                     </td>
                     <td className="num">{c.total}</td>
@@ -162,7 +149,7 @@ export function StatsPage() {
                     </td>
                     <td className="num">{mock ? `${mock.correct}/${mock.total}` : '—'}</td>
                     <td>
-                      <a className="btn btn--sm btn--ghost" href={href('/quiz', { mode: 'exam', exam: exam.id })}>
+                      <a className="btn btn--sm" href={href('/quiz', { mode: 'exam', exam: exam.id })}>
                         Ôn
                       </a>
                     </td>
@@ -172,11 +159,11 @@ export function StatsPage() {
             </tbody>
           </table>
         </div>
-      </PixelWindow>
+      </Panel>
 
-      <div style={{ height: 28 }} />
+      <div className="gap" />
 
-      <PixelWindow title="Theo chương" icon={<Chart />}>
+      <Panel title="Theo chương" icon={<Chart />}>
         <div className="table-wrap">
           <table className="table">
             <thead>
@@ -197,10 +184,10 @@ export function StatsPage() {
                 return (
                   <tr key={ch.id}>
                     <td>
-                      <b className="pixel-font" style={{ fontSize: 20 }}>
+                      <b className="code-cell">
                         {ch.roman}
                       </b>{' '}
-                      <span className="muted" style={{ fontSize: 12 }}>
+                      <span className="muted">
                         {ch.title}
                       </span>
                     </td>
@@ -216,12 +203,12 @@ export function StatsPage() {
             </tbody>
           </table>
         </div>
-      </PixelWindow>
+      </Panel>
 
       {progress.sessions.length > 0 && (
         <>
-          <div style={{ height: 28 }} />
-          <PixelWindow title="Lịch sử làm bài" icon={<Chart />}>
+          <div className="gap" />
+          <Panel title="Lịch sử làm bài" icon={<Chart />}>
             <div className="table-wrap">
               <table className="table">
                 <thead>
@@ -248,23 +235,23 @@ export function StatsPage() {
                 </tbody>
               </table>
             </div>
-          </PixelWindow>
+          </Panel>
         </>
       )}
 
       {confirmReset && (
         <div className="modal" role="dialog" aria-modal="true" aria-label="Xóa dữ liệu" onClick={() => setConfirmReset(false)}>
           <div onClick={(e) => e.stopPropagation()} style={{ width: 'min(440px, 100%)' }}>
-            <PixelWindow title="Xóa toàn bộ dữ liệu?" icon={<Trash />} onClose={() => setConfirmReset(false)} bodyClassName="empty">
+            <Panel title="Xóa toàn bộ dữ liệu?" icon={<Trash />} onClose={() => setConfirmReset(false)} bodyClassName="empty">
               <Cat mood="sad" />
               <p>Tiến độ, câu sai, điểm và bài đang làm dở trên trình duyệt này sẽ bị xóa và không khôi phục được.</p>
               <div className="quiz__actions" style={{ justifyContent: 'center' }}>
-                <button type="button" className="btn btn--ghost" onClick={() => setConfirmReset(false)} autoFocus>
+                <button type="button" className="btn" onClick={() => setConfirmReset(false)} autoFocus>
                   Hủy
                 </button>
                 <button
                   type="button"
-                  className="btn"
+                  className="btn btn--primary"
                   onClick={() => {
                     resetProgress()
                     setConfirmReset(false)
@@ -273,7 +260,7 @@ export function StatsPage() {
                   <Trash /> Xóa hết
                 </button>
               </div>
-            </PixelWindow>
+            </Panel>
           </div>
         </div>
       )}

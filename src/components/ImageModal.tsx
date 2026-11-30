@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { assetUrl } from '../data/catalog'
 import type { Question } from '../data/types'
 import { Image as ImageIcon } from './icons'
-import { PixelWindow } from './PixelWindow'
+import { Panel } from './Panel'
 
 /** Shows every original screenshot of a (merged) question, one tab per exam paper. */
 export function ImageModal({ question, onClose }: { question: Question; onClose: () => void }) {
@@ -33,7 +33,7 @@ export function ImageModal({ question, onClose }: { question: Question; onClose:
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-label="Ảnh gốc câu hỏi" onClick={onClose}>
       <div onClick={(e) => e.stopPropagation()} style={{ width: 'min(980px, 100%)' }}>
-        <PixelWindow title={`Ảnh gốc · ${source.exam} câu ${source.number}`} icon={<ImageIcon />} onClose={onClose}>
+        <Panel title={`Ảnh gốc: đề ${source.exam}, câu ${source.number}`} icon={<ImageIcon />} onClose={onClose}>
           {question.sources.length > 1 && (
             <div className="tabs" role="tablist" aria-label="Chọn đề">
               {question.sources.map((s, i) => (
@@ -42,10 +42,10 @@ export function ImageModal({ question, onClose }: { question: Question; onClose:
                   type="button"
                   role="tab"
                   aria-selected={i === active}
-                  className="btn btn--sm btn--ghost"
+                  className="btn btn--sm"
                   onClick={() => setActive(i)}
                 >
-                  {s.exam} · câu {s.number}
+                  {s.exam}, câu {s.number}
                 </button>
               ))}
             </div>
@@ -53,11 +53,11 @@ export function ImageModal({ question, onClose }: { question: Question; onClose:
           <a href={assetUrl(source.image)} target="_blank" rel="noreferrer" title="Mở ảnh kích thước đầy đủ">
             <img className="modal__img" src={assetUrl(source.image)} alt={`Ảnh chụp câu ${source.number} đề ${source.exam}`} />
           </a>
-          <p className="muted" style={{ fontSize: 12, marginTop: 10 }}>
+          <p className="modal__note">
             Đáp án ghi cho đề này: <b>{source.answer}</b>
-            {question.sources.length > 1 && ' · Thứ tự A/B/C/D có thể khác giữa các đề.'} · Nhấn <span className="kbd">Esc</span> để đóng.
+            {question.sources.length > 1 && '. Thứ tự A/B/C/D có thể khác giữa các đề'}. Nhấn <kbd>Esc</kbd> để đóng.
           </p>
-        </PixelWindow>
+        </Panel>
       </div>
     </div>
   )

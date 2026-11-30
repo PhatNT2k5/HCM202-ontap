@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { Cat, Decor } from '../../components/art'
-import { ArrowLeft, ArrowRight, Clock, Shuffle } from '../../components/icons'
-import { PixelWindow } from '../../components/PixelWindow'
+import { Cat } from '../../components/art'
+import { ArrowLeft, Clock, Shuffle } from '../../components/icons'
+import { Panel } from '../../components/Panel'
 import { CHAPTERS, EXAMS, EXAM_BY_ID, MOCK_DEFAULTS, QUESTIONS } from '../../data/catalog'
 import { href, navigate } from '../../lib/router'
 
@@ -41,7 +41,7 @@ function RandomSetup() {
         <span className="field__label">Số câu</span>
         <div className="seg" role="group" aria-label="Số câu">
           {COUNTS.map((c) => (
-            <button key={c} type="button" className="btn btn--sm btn--ghost" aria-pressed={Number(count) === c} onClick={() => setCount(String(c))}>
+            <button key={c} type="button" className="btn btn--sm" aria-pressed={Number(count) === c} onClick={() => setCount(String(c))}>
               {c}
             </button>
           ))}
@@ -63,7 +63,7 @@ function RandomSetup() {
             <button
               key={c.id}
               type="button"
-              className="btn btn--sm btn--ghost"
+              className="btn btn--sm"
               aria-pressed={chapters.includes(c.id)}
               onClick={() => toggle(c.id)}
               title={c.title}
@@ -71,7 +71,7 @@ function RandomSetup() {
               {c.roman}
             </button>
           ))}
-          <button type="button" className="btn btn--sm btn--soft" onClick={() => setChapters(CHAPTERS.map((c) => c.id))}>
+          <button type="button" className="btn btn--sm" onClick={() => setChapters(CHAPTERS.map((c) => c.id))}>
             Tất cả
           </button>
         </div>
@@ -80,11 +80,11 @@ function RandomSetup() {
         <input type="checkbox" checked={skipUncertain} onChange={(e) => setSkipUncertain(e.target.checked)} />
         Bỏ qua các câu có đáp án chưa chắc
       </label>
-      <p className="muted" style={{ fontSize: 13, marginBottom: 16 }}>
-        Ngân hàng phù hợp: <b>{pool}</b> câu → sẽ bốc <b>{Math.min(n, pool)}</b> câu.
+      <p className="form-note">
+        Có <b>{pool}</b> câu phù hợp, sẽ bốc <b>{Math.min(n, pool)}</b> câu.
       </p>
-      <button type="submit" className="btn" disabled={pool === 0}>
-        <Shuffle /> Bắt đầu trộn <ArrowRight />
+      <button type="submit" className="btn btn--primary" disabled={pool === 0}>
+        <Shuffle /> Bắt đầu {Math.min(n, pool)} câu
       </button>
     </form>
   )
@@ -146,11 +146,11 @@ function MockSetup() {
         />
         <input id="mock-min" className="input" type="number" min={1} max={180} value={minutes} onChange={(e) => setMinutes(e.target.value)} />
       </div>
-      <p className="muted" style={{ fontSize: 13, marginBottom: 16 }}>
-        Giống đề thật: {MOCK_DEFAULTS.questions} câu, {MOCK_DEFAULTS.minutes} phút. Không hiện đúng/sai cho đến khi nộp bài; hết giờ sẽ tự nộp.
+      <p className="form-note">
+        Đề thật có {MOCK_DEFAULTS.questions} câu trong {MOCK_DEFAULTS.minutes} phút. Hết giờ bài sẽ tự nộp.
       </p>
-      <button type="submit" className="btn">
-        <Clock /> Bắt đầu thi <ArrowRight />
+      <button type="submit" className="btn btn--primary">
+        <Clock /> Bắt đầu thi
       </button>
     </form>
   )
@@ -159,25 +159,21 @@ function MockSetup() {
 export function SetupPage({ params }: { params: URLSearchParams }) {
   const mode = params.get('mode') === 'mock' ? 'mock' : 'random'
   return (
-    <div className="container setup">
-      <Decor
-        items={[
-          { name: 'sparkle', top: '20px', right: '-12px', size: 22, anim: 'twinkle', wide: true },
-          { name: 'flower-4', top: '240px', left: '-40px', size: 34, wide: true },
-        ]}
-      />
-      <a className="btn btn--sm btn--ghost" href={href('/')} style={{ marginBottom: 18 }}>
+    <div className="container page">
+      <a className="btn btn--quiet btn--sm back-link" href={href('/')}>
         <ArrowLeft /> Trang chủ
       </a>
-      <div className="setup__layout">
-        <PixelWindow title={mode === 'mock' ? 'Thi thử hẹn giờ' : 'Trộn ngẫu nhiên'} icon={mode === 'mock' ? <Clock /> : <Shuffle />}>
-          <span className="tag">{mode === 'mock' ? 'Thi thử' : 'Ôn tập'}</span>
-          <h2 style={{ margin: '12px 0 22px' }}>{mode === 'mock' ? 'Cấu hình bài thi' : 'Trộn N câu'}</h2>
+      <div className="setup">
+        <Panel>
+          <h1 className="page__title">{mode === 'mock' ? 'Thi thử hẹn giờ' : 'Trộn câu ngẫu nhiên'}</h1>
+          <p className="page__lead">
+            {mode === 'mock'
+              ? 'Làm như phòng thi: không hiện đúng sai cho đến khi nộp bài.'
+              : 'Bốc ngẫu nhiên từ ngân hàng câu hỏi, có đáp án ngay sau mỗi câu.'}
+          </p>
           {mode === 'mock' ? <MockSetup /> : <RandomSetup />}
-        </PixelWindow>
-        <div className="card setup__cat" aria-hidden="true">
-          <Cat mood={mode === 'mock' ? 'read' : 'sit'} className="bob" />
-        </div>
+        </Panel>
+        <Cat mood={mode === 'mock' ? 'read' : 'sit'} className="setup__cat" />
       </div>
     </div>
   )

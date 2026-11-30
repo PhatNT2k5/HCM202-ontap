@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Cat } from '../../components/art'
 import { Close, Download, Laptop, Reload, Share, Tablet, Wifi } from '../../components/icons'
-import { PixelWindow } from '../../components/PixelWindow'
+import { Panel } from '../../components/Panel'
 import { applyUpdate, dismissOfflineReady, dismissUpdate, promptInstall, usePwa } from './pwa'
 
 /** "Cài app" button: native prompt when the browser offers one, otherwise a how-to guide. */
-export function InstallButton({ className = 'btn btn--ghost' }: { className?: string }) {
+export function InstallButton({ className = 'btn' }: { className?: string }) {
   const pwa = usePwa()
   const [guide, setGuide] = useState(false)
   if (pwa.standalone) return null
@@ -35,7 +35,7 @@ function InstallGuide({ platform, onClose }: { platform: string; onClose: () => 
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-label="Hướng dẫn cài app" onClick={onClose}>
       <div onClick={(e) => e.stopPropagation()} style={{ width: 'min(620px, 100%)' }}>
-        <PixelWindow title="Cài HCM202 thành app" icon={<Download />} onClose={onClose}>
+        <Panel title="Cài HCM202 thành app" icon={<Download />} onClose={onClose}>
           <div className="install">
             <div className="install__cat">
               <Cat mood="read" />
@@ -76,12 +76,12 @@ function InstallGuide({ platform, onClose }: { platform: string; onClose: () => 
                   <li>App mở trong cửa sổ riêng, có icon ở Start menu / Dock.</li>
                 </ol>
               </section>
-              <p className="muted" style={{ fontSize: 12 }}>
+              <p className="muted">
                 <Wifi className="inline-ico" /> Sau khi cài, app vẫn chạy khi mất mạng. Tiến độ lưu riêng trên từng máy.
               </p>
             </div>
           </div>
-        </PixelWindow>
+        </Panel>
       </div>
     </div>
   )
@@ -103,10 +103,10 @@ export function PwaToast() {
       <div className="toast" role="status">
         <Reload />
         <span>Có phiên bản mới của app.</span>
-        <button type="button" className="btn btn--sm" onClick={() => void applyUpdate()}>
+        <button type="button" className="btn btn--primary btn--sm" onClick={() => void applyUpdate()}>
           Cập nhật
         </button>
-        <button type="button" className="btn btn--sm btn--ghost icon-btn" onClick={dismissUpdate} aria-label="Để sau">
+        <button type="button" className="icon-btn" onClick={dismissUpdate} aria-label="Để sau">
           <Close />
         </button>
       </div>
@@ -117,7 +117,7 @@ export function PwaToast() {
       <div className="toast" role="status">
         <Wifi />
         <span>App đã sẵn sàng dùng offline.</span>
-        <button type="button" className="btn btn--sm btn--ghost icon-btn" onClick={dismissOfflineReady} aria-label="Đóng">
+        <button type="button" className="icon-btn" onClick={dismissOfflineReady} aria-label="Đóng">
           <Close />
         </button>
       </div>
