@@ -1,6 +1,5 @@
 import { Decor, Ground, Sprite, type SpriteName } from '../../components/art'
 import { ArrowRight, BookOpen, Clock, Shuffle, Undo } from '../../components/icons'
-import { Marquee } from '../../components/Marquee'
 import { InstallButton } from '../pwa/InstallApp'
 import { PixelWindow } from '../../components/PixelWindow'
 import { ProgressBar } from '../../components/ProgressBar'
@@ -46,7 +45,6 @@ const CHAPTER_SPRITES: SpriteName[] = ['sprout', 'pot', 'crystal', 'book', 'hear
 
 export function HomePage() {
   const progress = useProgress()
-  const totalDone = Object.keys(progress.stats).length
   const resumable = Object.values(progress.active)
     .filter((s) => !s.finished)
     .sort((a, b) => b.startedAt - a.startedAt)[0]
@@ -114,18 +112,6 @@ export function HomePage() {
         </div>
         <Ground />
       </section>
-
-      <div className="container">
-        <Marquee
-          items={[
-            'Lofi beats để ôn thi ♪',
-            `${QUESTIONS.length} câu · ${EXAMS.length} đề · 6 chương`,
-            `Bạn đã làm ${totalDone} câu`,
-            'Phím tắt: A B C D + Enter',
-            'Cố lên, sắp qua môn rồi!',
-          ]}
-        />
-      </div>
 
       <section className="section" id="modes">
         <div className="container">
