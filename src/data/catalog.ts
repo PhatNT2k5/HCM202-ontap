@@ -1,0 +1,82 @@
+import examsJson from './exams.json'
+import questionsJson from './questions.json'
+import type { Chapter, Exam, Letter, Question } from './types'
+
+export const QUESTIONS = questionsJson as Question[]
+export const QUESTION_BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]))
+
+const TERM_ORDER: Record<string, number> = { SP: 0, SU: 1, FA: 2 }
+
+function examSortKey(code: string): number {
+  const match = /^(SP|SU|FA)(\d{2})/.exec(code)
+  if (!match) return 0
+  return Number(match[2]) * 10 + TERM_ORDER[match[1]]
+}
+
+/** Exams ordered oldest → newest, then by code. */
+export const EXAMS: Exam[] = (examsJson as Exam[])
+  .slice()
+  .sort((a, b) => examSortKey(a.code) - examSortKey(b.code) || a.code.localeCompare(b.code))
+
+export const EXAM_BY_ID = new Map(EXAMS.map((e) => [e.id, e]))
+
+export const CHAPTERS: Chapter[] = [
+  {
+    id: 1,
+    roman: 'I',
+    title: 'Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập',
+    topics: ['Khái niệm tư tưởng Hồ Chí Minh', 'Đối tượng & phương pháp nghiên cứu', 'Ý nghĩa học tập môn học'],
+  },
+  {
+    id: 2,
+    roman: 'II',
+    title: 'Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh',
+    topics: ['Cơ sở hình thành', 'Quá trình hình thành & phát triển', 'Giá trị tư tưởng Hồ Chí Minh'],
+  },
+  {
+    id: 3,
+    roman: 'III',
+    title: 'Độc lập dân tộc và chủ nghĩa xã hội',
+    topics: ['Độc lập dân tộc & cách mạng giải phóng dân tộc', 'Chủ nghĩa xã hội & thời kỳ quá độ', 'Quan hệ độc lập dân tộc – CNXH'],
+  },
+  {
+    id: 4,
+    roman: 'IV',
+    title: 'Đảng Cộng sản Việt Nam và Nhà nước của dân, do dân, vì dân',
+    topics: ['Tính tất yếu, vai trò của Đảng', 'Nhà nước dân chủ, pháp quyền, trong sạch', 'Xây dựng Đảng & Nhà nước hiện nay'],
+  },
+  {
+    id: 5,
+    roman: 'V',
+    title: 'Đại đoàn kết toàn dân tộc và đoàn kết quốc tế',
+    topics: ['Vai trò, lực lượng, điều kiện đại đoàn kết', 'Mặt trận dân tộc thống nhất', 'Đoàn kết quốc tế'],
+  },
+  {
+    id: 6,
+    roman: 'VI',
+    title: 'Văn hóa, đạo đức, con người',
+    topics: ['Tư tưởng về văn hóa', 'Tư tưởng về đạo đức', 'Tư tưởng về con người'],
+  },
+]
+
+export const CHAPTER_BY_ID = new Map(CHAPTERS.map((c) => [c.id, c]))
+
+export function questionsOfChapter(chapter: number): Question[] {
+  return QUESTIONS.filter((q) => q.chapter === chapter)
+}
+
+export function isCorrect(question: Question, picked: readonly Letter[]): boolean {
+  if (picked.length !== question.answer.length) return false
+  return question.answer.every((l) => picked.includes(l))
+}
+
+export function optionLetters(question: Question): Letter[] {
+  return (['A', 'B', 'C', 'D'] as const).filter((l) => question.options[l] !== undefined)
+}
+
+export function assetUrl(path: string): string {
+  return `${import.meta.env.BASE_URL}${path}`
+}
+
+/** Real FE format used for the timed mock exam. */
+export const MOCK_DEFAULTS = { questions: 60, minutes: 60 } as const

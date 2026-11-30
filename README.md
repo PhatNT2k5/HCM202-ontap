@@ -1,0 +1,74 @@
+# HCM202 Ôn Thi
+
+Web ôn thi trắc nghiệm **Tư tưởng Hồ Chí Minh (HCM202)** từ 18 đề FE (SP24 → FA26), phong cách pixel‑art "digital garden". Web tĩnh (React + Vite + TypeScript), không cần backend, deploy được lên GitHub Pages hoặc Vercel.
+
+## Tính năng
+
+- **602 câu duy nhất** gộp từ 1.040 câu của 18 đề (câu trùng giữa các đề được gộp, kể cả khi thứ tự A/B/C/D khác nhau — đáp án được ánh xạ lại).
+- Chế độ ôn: **theo đề** (đúng thứ tự đề gốc), **theo chương** (I–VI), **trộn ngẫu nhiên N câu** (lọc theo chương, bỏ câu chưa chắc), **thi thử hẹn giờ** (mặc định 60 câu / 60 phút, chỉ hiện đáp án khi nộp, hết giờ tự nộp), **ôn câu sai**.
+- Chọn đáp án là biết ngay đúng/sai, mèo pixel vui/buồn; nút **xem ảnh gốc** (mỗi đề chứa câu đó một tab).
+- Câu **chưa chắc** (20 câu) có nhãn cảnh báo; ghi chú chỉ hiện sau khi trả lời để không lộ đáp án.
+- Hỗ trợ câu **nhiều đáp án** (10 câu "Choose 2/3 answers") và câu chỉ có 3 lựa chọn.
+- Tiến độ, câu sai, điểm, bài làm dở lưu trong **localStorage**; reload giữa bài vẫn tiếp tục được. Trang **thống kê** theo đề, theo chương, lịch sử làm bài.
+- Phím tắt: `A` `B` `C` `D` (hoặc `1`–`4`) chọn, `Enter` kiểm tra / câu tiếp, `←` `→` chuyển câu, `I` xem ảnh gốc, `Esc` đóng ảnh.
+- Dark mode (theo hệ thống + nút chuyển), dùng tốt trên điện thoại.
+
+## Chạy
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # xuất ra dist/
+```
+
+## Deploy
+
+- **Vercel** (đang dùng): import repo, Vercel tự nhận Vite (`vercel.json`).
+- **GitHub Pages** (tùy chọn): bật *Settings → Pages → Source: GitHub Actions*, rồi chạy tay workflow `.github/workflows/deploy.yml` ở tab Actions.
+
+Web dùng hash routing (`#/quiz?...`) và `base: './'` nên chạy được ở mọi đường dẫn con, không cần cấu hình rewrite.
+
+## Cấu trúc
+
+```
+src/
+  data/            questions.json, exams.json (sinh tự động), catalog.ts, types.ts
+  features/
+    home/          trang chủ: hero, chế độ, 18 đề, 6 chương
+    quiz/          làm bài, thi thử, kết quả, logic phiên (session.ts)
+    setup/         cấu hình trộn N câu / thi thử
+    stats/         thống kê theo đề, chương, lịch sử
+    progress/      store localStorage (useSyncExternalStore)
+    theme/         dark mode
+  components/      PixelWindow, Cat/Sprite/Decor, Marquee, ImageModal, ProgressBar, icons
+  styles/global.css  token màu (chỉ 4 màu), font, toàn bộ style pixel
+public/
+  q/<đề>/          ảnh gốc từng câu
+  art/             asset mèo, cảnh, dải đất, icon pixel (đã cắt từ sheet)
+scripts/           pipeline dữ liệu (Python)
+```
+
+## Dữ liệu & pipeline
+
+Dữ liệu trong `src/data/` được sinh từ thư mục `HCM202_FE_DeThi_DapAn` (ảnh câu hỏi + `dap_an.csv`):
+
+1. `scripts/ocr_extract.py` — OCR ảnh bằng Tesseract (`vie`, tessdata_best), tự cắt bỏ cột checkbox của ảnh FAP cũ (theo vạch đỏ), thử nhiều chế độ phân trang, tách câu hỏi + lựa chọn. Kết quả cache ở `.cache/ocr_raw.json`.
+2. `scripts/build_data.py` — ghép với đáp án CSV, lọc rác giao diện, sửa dấu theo ngữ cảnh (bigram của chính kho câu), gộp câu trùng (so khớp mờ câu hỏi + tập lựa chọn), bầu đáp án theo độ tin cậy, áp `scripts/overrides.json` (các câu sửa tay).
+3. `scripts/classify_chapters.py` — gán chương I–VI bằng TF‑IDF so với slide bài giảng + từ khóa. Sửa tay chương ở `scripts/chapter_overrides.json` (`{"<id>": 3}`).
+
+Chạy lại toàn bộ (cần Python có `pillow numpy rapidfuzz` và Tesseract + `vie.traineddata`):
+
+```bash
+PY=python TESS=tesseract TESSDATA=/path/to/tessdata npm run data
+```
+
+Nếu đã có `.cache/ocr_raw.json` thì bước OCR được bỏ qua.
+
+> Lưu ý: chữ được OCR từ ảnh nên vẫn có thể sai chính tả nhỏ; luôn có nút xem ảnh gốc. Đáp án tổng hợp từ cộng đồng (fuexam) — câu chưa chắc đã được gắn nhãn.
+
+## Thiết kế
+
+- Bảng màu duy nhất: `#FAF7F0` (nền kem), `#1E2A5A` (navy), `#A9C1EC`, `#6F8FD6` (xanh pastel). Đúng/sai phân biệt bằng nền + icon + chữ + hoa văn sọc, không dùng màu ngoài bảng.
+- Font: **VT323** cho tiêu đề / chữ pixel (Pixelify Sans không có bộ ký tự tiếng Việt), **JetBrains Mono** cho nội dung.
+- Card viền navy 2px, bóng pixel lệch cứng, nút nhấn xuống khi hover; cửa sổ kiểu OS cũ `_ □ ✕`; dải "Đang phát" chạy ngang; ảnh dùng `image-rendering: pixelated`.
+- Icon: asset tự vẽ + [pixelarticons](https://pixelarticons.com/).
