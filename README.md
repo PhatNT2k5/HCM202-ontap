@@ -10,7 +10,8 @@ Web ôn thi trắc nghiệm **Tư tưởng Hồ Chí Minh (HCM202)** từ 18 đ�
 - Câu **chưa chắc** (20 câu) có nhãn cảnh báo; ghi chú chỉ hiện sau khi trả lời để không lộ đáp án.
 - Hỗ trợ câu **nhiều đáp án** (10 câu "Choose 2/3 answers") và câu chỉ có 3 lựa chọn.
 - Tiến độ, câu sai, điểm, bài làm dở lưu trong **localStorage**; reload giữa bài vẫn tiếp tục được. Trang **thống kê** theo đề, theo chương, lịch sử làm bài.
-- Phím tắt: `A` `B` `C` `D` (hoặc `1`–`4`) chọn, `Enter` kiểm tra / câu tiếp, `←` `→` chuyển câu, `I` xem ảnh gốc, `Esc` đóng ảnh.
+- Phím tắt: `A` `B` `C` `D` (hoặc `1`–`4`) chọn, `Enter` kiểm tra / câu tiếp, `←` `→` chuyển câu, `I` xem ảnh gốc, `M` bật/tắt nhạc, `Esc` đóng ảnh.
+- **Âm thanh chiptune** tự tổng hợp bằng Web Audio API (không dùng file nhạc): tiếng chọn, đúng, sai, chuyển câu, đếm ngược 10 giây cuối khi thi thử, nhạc kết thúc theo điểm, và **nhạc nền lo‑fi** (bấm ▶ ở dải "Đang phát" hoặc phím `M`). Nút loa trên header tắt/bật hiệu ứng; cài đặt được lưu lại.
 - Dark mode (theo hệ thống + nút chuyển), dùng tốt trên điện thoại.
 
 ## Chạy
@@ -40,6 +41,7 @@ src/
     stats/         thống kê theo đề, chương, lịch sử
     progress/      store localStorage (useSyncExternalStore)
     theme/         dark mode
+    sound/         engine âm thanh Web Audio (SFX + nhạc nền)
   components/      PixelWindow, Cat/Sprite/Decor, Marquee, ImageModal, ProgressBar, icons
   styles/global.css  token màu (chỉ 4 màu), font, toàn bộ style pixel
 public/

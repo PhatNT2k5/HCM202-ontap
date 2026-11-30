@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Cat, Decor, type CatMood } from '../../components/art'
 import { Home, Image as ImageIcon, Reload, Trophy, Undo } from '../../components/icons'
 import { ImageModal } from '../../components/ImageModal'
@@ -7,6 +7,7 @@ import { isCorrect } from '../../data/catalog'
 import type { Question } from '../../data/types'
 import { href } from '../../lib/router'
 import type { SavedSession } from '../progress/progressStore'
+import { playSfx } from '../sound/sound'
 
 export interface QuizResult {
   session: SavedSession
@@ -38,6 +39,13 @@ export function ResultView({ result, onRetry }: { result: QuizResult; onRetry: (
   const v = verdict(pct)
   const missed = questions.filter((q) => !session.answers[q.id] || !isCorrect(q, session.answers[q.id]))
   const isMock = session.mode === 'mock'
+
+  const played = useRef(false)
+  useEffect(() => {
+    if (played.current) return
+    played.current = true
+    playSfx(pct >= 80 ? 'finish-great' : pct >= 50 ? 'finish-ok' : 'finish-bad')
+  }, [pct])
 
   return (
     <div className="container setup">

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Cat, Decor } from '../../components/art'
-import { ArrowLeft, ArrowRight, Clock, Flag, Image as ImageIcon, Keyboard, Undo } from '../../components/icons'
+import { ArrowLeft, ArrowRight, Clock, Flag, Image as ImageIcon, Keyboard, Music, Undo, Volume3, VolumeX } from '../../components/icons'
 import { ImageModal } from '../../components/ImageModal'
 import { PixelWindow } from '../../components/PixelWindow'
 import { ProgressBar } from '../../components/ProgressBar'
@@ -17,6 +17,7 @@ import {
   saveSession,
   type SavedSession,
 } from '../progress/progressStore'
+import { playSfx, toggleMusic, toggleSfx, useSoundSettings } from '../sound/sound'
 import { ResultView, type QuizResult } from './ResultView'
 import { QuestionView } from './QuestionView'
 import { configFromParams, createSession, formatClock, sessionKey, type QuizConfig } from './session'
@@ -44,7 +45,7 @@ function initialPhase(params: URLSearchParams): Phase {
   }
   const fresh = createSession(config)
   if (!fresh) return { kind: 'empty', config }
-  saveSession(fresh)
+  // persisted by QuizRunner's effect — never write to the store during render
   return { kind: 'playing', session: fresh }
 }
 
@@ -78,7 +79,6 @@ export function QuizPage({ params }: { params: URLSearchParams }) {
       setPhase({ kind: 'empty', config })
       return
     }
-    saveSession(fresh)
     setPhase({ kind: 'playing', session: fresh })
   }
 
@@ -174,12 +174,13 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
   const multi = question.answer.length > 1
 
   const update = useCallback((patch: Partial<SavedSession>) => {
-    setSession((prev) => {
-      const next = { ...prev, ...patch }
-      saveSession(next)
-      return next
-    })
+    setSession((prev) => ({ ...prev, ...patch }))
   }, [])
+
+  // persist every change (and the fresh session on mount) outside of render
+  useEffect(() => {
+    if (!finishedRef.current) saveSession(session)
+  }, [session])
 
   // pending multi-select picks belong to one question; moving away discards them
   const pending = useMemo(
@@ -238,6 +239,13 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
     if (session.deadline && now >= session.deadline) finish('timeout')
   }, [now, session.deadline, finish])
 
+  const secondsLeft = session.deadline ? Math.ceil((session.deadline - now) / 1000) : null
+  useEffect(() => {
+    if (secondsLeft === null || secondsLeft <= 0) return
+    if (secondsLeft <= 10) playSfx('tick')
+    else if (secondsLeft === 300 || secondsLeft === 60) playSfx('warning')
+  }, [secondsLeft])
+
   // keep the current number visible inside the scrollable navigator
   useEffect(() => {
     const grid = navRef.current
@@ -249,12 +257,26 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
     }
   }, [index])
 
-  const goTo = useCallback((i: number) => update({ index: Math.max(0, Math.min(total - 1, i)) }), [update, total])
+  const goTo = useCallback(
+    (i: number) => {
+      const target = Math.max(0, Math.min(total - 1, i))
+      if (target !== index) playSfx('nav')
+      update({ index: target })
+    },
+    [update, total, index],
+  )
+
+  const openImage = useCallback(() => {
+    playSfx('open')
+    setShowImage(true)
+  }, [])
 
   const grade = useCallback(
     (letters: Letter[]) => {
       if (session.answers[question.id] || letters.length === 0) return
-      recordAnswer(question.id, isCorrect(question, letters))
+      const correct = isCorrect(question, letters)
+      playSfx(correct ? 'correct' : 'wrong')
+      recordAnswer(question.id, correct)
       update({ answers: { ...session.answers, [question.id]: letters } })
     },
     [question, session.answers, update],
@@ -273,12 +295,14 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
         const answers = { ...session.answers }
         if (next.length) answers[question.id] = next
         else delete answers[question.id]
+        playSfx(next.includes(letter) ? 'select' : 'deselect')
         update({ answers })
         return
       }
       if (graded) return
       if (multi) {
         const next = pending.includes(letter) ? pending.filter((l) => l !== letter) : [...pending, letter].sort()
+        playSfx(next.includes(letter) ? 'select' : 'deselect')
         setPendingState({ id: question.id, letters: next })
       } else {
         grade([letter])
@@ -304,9 +328,9 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
   }, [isMock, multi, graded, pending, grade, isLast, finish, goTo, index])
 
   // keyboard shortcuts: A-D / 1-4 choose, Enter confirm/next, ←/→ move, I image
-  const handlers = useRef({ pick, primary, goTo, index, showImage, confirmSubmit })
+  const handlers = useRef({ pick, primary, goTo, index, showImage, confirmSubmit, openImage })
   useEffect(() => {
-    handlers.current = { pick, primary, goTo, index, showImage, confirmSubmit }
+    handlers.current = { pick, primary, goTo, index, showImage, confirmSubmit, openImage }
   })
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -330,7 +354,9 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
       } else if (e.key === 'ArrowLeft') {
         h.goTo(h.index - 1)
       } else if (key === 'I') {
-        setShowImage(true)
+        h.openImage()
+      } else if (key === 'M') {
+        toggleMusic()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -377,7 +403,7 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
           <PixelWindow
             title={`Câu ${index + 1} / ${total}`}
             actions={
-              <button type="button" className="btn btn--sm btn--ghost" onClick={() => setShowImage(true)} title="Xem ảnh gốc (phím I)">
+              <button type="button" className="btn btn--sm btn--ghost" onClick={openImage} data-silent="1" title="Xem ảnh gốc (phím I)">
                 <ImageIcon /> <span className="nav__label">Ảnh gốc</span>
               </button>
             }
@@ -506,6 +532,10 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
             <div>
               <span className="kbd">I</span> xem ảnh gốc
             </div>
+            <div>
+              <span className="kbd">M</span> bật/tắt nhạc nền
+            </div>
+            <SoundControls />
           </div>
         </aside>
       </div>
@@ -536,3 +566,17 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
   )
 }
 
+
+function SoundControls() {
+  const { sfx, music } = useSoundSettings()
+  return (
+    <div className="sound-row">
+      <button type="button" className="btn btn--sm btn--ghost" onClick={toggleSfx} aria-pressed={sfx} data-silent="1">
+        {sfx ? <Volume3 /> : <VolumeX />} Hiệu ứng
+      </button>
+      <button type="button" className="btn btn--sm btn--ghost" onClick={toggleMusic} aria-pressed={music} data-silent="1">
+        <Music /> Nhạc
+      </button>
+    </div>
+  )
+}

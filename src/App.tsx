@@ -1,17 +1,19 @@
 import { useEffect } from 'react'
 import { Cat, Decor } from './components/art'
-import { ArrowRight, Chart, Home, Moon, Sun, Undo } from './components/icons'
+import { ArrowRight, Chart, Home, Moon, Sun, Undo, Volume3, VolumeX } from './components/icons'
 import { EXAMS, QUESTIONS, assetUrl } from './data/catalog'
 import { HomePage } from './features/home/HomePage'
 import { useProgress } from './features/progress/progressStore'
 import { QuizPage } from './features/quiz/QuizPage'
 import { SetupPage } from './features/setup/SetupPage'
 import { StatsPage } from './features/stats/StatsPage'
+import { initSound, toggleSfx, useSoundSettings } from './features/sound/sound'
 import { useTheme } from './features/theme/theme'
 import { href, useRoute } from './lib/router'
 
 function Header() {
   const { theme, toggle } = useTheme()
+  const { sfx } = useSoundSettings()
   const { path } = useRoute()
   const progress = useProgress()
   return (
@@ -37,6 +39,17 @@ function Header() {
             <Chart width={18} height={18} /> <span className="nav__label">Thống kê</span>
           </a>
         </nav>
+        <button
+          type="button"
+          className="btn btn--sm btn--ghost icon-btn"
+          onClick={toggleSfx}
+          aria-pressed={sfx}
+          data-silent="1"
+          aria-label={sfx ? 'Tắt âm thanh' : 'Bật âm thanh'}
+          title={sfx ? 'Tắt âm thanh' : 'Bật âm thanh'}
+        >
+          {sfx ? <Volume3 /> : <VolumeX />}
+        </button>
         <button
           type="button"
           className="btn btn--sm btn--ghost icon-btn"
@@ -90,6 +103,8 @@ function Footer() {
 
 export default function App() {
   const route = useRoute()
+
+  useEffect(() => initSound(), [])
 
   // "#modes"-style anchors: show home and scroll to the section
   const anchor = route.path.startsWith('/') ? null : route.path
