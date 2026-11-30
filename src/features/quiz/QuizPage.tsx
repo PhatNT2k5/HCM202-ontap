@@ -96,7 +96,7 @@ export function QuizPage({ params }: { params: URLSearchParams }) {
     case 'prompt': {
       const answered = Object.keys(phase.saved.answers).length
       return (
-        <div className="container setup">
+        <div className="container notice">
           <Panel title={phase.saved.label} icon={<Undo />} bodyClassName="empty">
             <Cat mood="read" />
             <h3>Tiếp tục bài đang làm?</h3>
@@ -138,7 +138,7 @@ export function QuizPage({ params }: { params: URLSearchParams }) {
 
 function Notice({ mood, title, text }: { mood: 'sad' | 'sleep'; title: string; text: string }) {
   return (
-    <div className="container setup">
+    <div className="container notice">
       <Panel title="Thông báo" bodyClassName="empty">
         <Cat mood={mood} />
         <h3>{title}</h3>

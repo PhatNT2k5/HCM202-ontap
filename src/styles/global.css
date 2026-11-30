@@ -851,6 +851,12 @@ a.sr-only:focus {
   padding-block: 32px 0;
 }
 
+/* standalone prompts (resume a quiz, empty set): a narrow centred card */
+.notice {
+  max-width: 600px;
+  padding-block: 48px 0;
+}
+
 .back-link {
   margin: 0 0 16px -12px;
 }
