@@ -25,3 +25,6 @@ dist-ssr
 
 # local tooling
 .claude/
+
+__pycache__/
+.cache/review/flagged.json

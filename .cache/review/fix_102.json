@@ -1,0 +1,29 @@
+{
+ "fa24-re-049": {
+  "question": "“Tinh thần yêu nước chân chính khác hẳn với tinh thần “vị quốc” của bọn đế quốc phản động. Nó là một bộ phận của tinh thần quốc tế” là câu nói được Hồ Chí Minh khẳng định trong Báo cáo chính trị của Đại hội đại biểu toàn quốc lần thứ mấy?",
+  "options": {
+   "A": "Lần thứ I",
+   "B": "Lần thứ II",
+   "C": "Lần thứ III",
+   "D": "Lần thứ IV"
+  }
+ },
+ "fa24-re-056": {
+  "question": "Hồ Chí Minh cho rằng giải phóng dân tộc là sự nghiệp của ai?"
+ },
+ "fa25-007": {
+  "question": "Từ nào còn thiếu trong khẳng định sau? Hồ Chí Minh cho rằng: “Người cách mạng phải có (...) làm nền tảng, mới hoàn thành được nhiệm vụ cách mạng vẻ vang”."
+ },
+ "fa25-009": {
+  "question": "Luận điểm “Đoàn kết, đoàn kết, đại đoàn kết; Thành công, thành công, đại thành công” của Chủ tịch Hồ Chí Minh được trích từ tác phẩm nào?",
+  "replace": [
+   [
+    "Bể mạc",
+    "Bế mạc"
+   ]
+  ]
+ },
+ "fa25-017": {
+  "question": "Đại hội đại biểu toàn quốc lần thứ IX của Đảng Cộng sản Việt Nam đưa ra định nghĩa: “Tư tưởng Hồ Chí Minh là ... toàn diện, sâu sắc về những vấn đề cơ bản của cách mạng Việt Nam.” Từ nào còn thiếu trong dấu ...?"
+ }
+}

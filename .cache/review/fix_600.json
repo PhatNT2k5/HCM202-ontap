@@ -1,0 +1,57 @@
+{
+ "fa24-re-034": {
+  "options": {
+   "C": "Phương pháp làm việc biện chứng"
+  }
+ },
+ "fa24-047": {
+  "options": {
+   "A": "Tranh thủ sự viện trợ của các nước bên ngoài"
+  }
+ },
+ "sp24-023": {
+  "options": {
+   "A": "Tài sản tinh thần quý báu của Đảng và của cả dân tộc",
+   "D": "Tài sản tinh thần không gì có thể sánh được của cả dân tộc ta"
+  }
+ },
+ "su25-017": {
+  "question": "Theo quan điểm của Đảng Cộng sản Việt Nam tại Đại hội đại biểu toàn quốc lần thứ VII, Tư tưởng Hồ Chí Minh là gì?",
+  "options": {
+   "C": "Tài sản tinh thần vô cùng to lớn và quý giá của Đảng và dân tộc ta",
+   "D": "Tài sản tinh thần không gì có thể sánh được của cả dân tộc ta"
+  }
+ },
+ "su24-032": {
+  "options": {
+   "D": "1908 đến 1911"
+  }
+ },
+ "sp26-b5-re-004": {
+  "options": {
+   "C": "Chủ nghĩa Lênin",
+   "D": "Chủ nghĩa Găngđi"
+  }
+ },
+ "sp26-b5-re-014": {
+  "options": {
+   "B": "Xây dựng đội ngũ cán bộ, công chức đủ phẩm chất"
+  }
+ },
+ "fa26-re-017": {
+  "options": {
+   "D": "Xây dựng đội ngũ cán bộ, công chức đủ tốt"
+  }
+ },
+ "sp24-re-023": [
+  [
+   "Chuẩn mục",
+   "Chuẩn mực"
+  ]
+ ],
+ "fa24-033": {
+  "options": {
+   "B": "Năm 1909-1911"
+  }
+ }
+}

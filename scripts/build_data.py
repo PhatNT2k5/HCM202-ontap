@@ -13,6 +13,7 @@ import csv
 import json
 import math
 import re
+import sys
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
@@ -34,6 +35,173 @@ CONFIDENCE_RANK = [
 # Frequent OCR slips in this corpus (applied to whole words / phrases)
 FIXES = [
     (r"\bcông nhãn\b", "công nhân"),
+    # recurring OCR slips found while proof-reading against the screenshots
+    (r"\b([Tt])[ìỉĩ]nh thần", r"\1inh thần"),
+    (r"\b([Dd])ãn\b", r"\1ân"),
+    (r"(?<!hàng )(?<!ban )(?<!Hàng )\b([Đđ])ầu là\b", r"\1âu là"),
+    (r"\bhiểu với (dân|đồng bào|cách mạng|xã hội|nhân dân)", r"hiếu với \1"),
+    (r"khoa học Kỹ thuật", "khoa học kỹ thuật"),
+    (r"\b([Đđ])ề (thực hiện|kiểm|kiếm|xây dựng|làm|lãnh đạo|có thể|có|giải phóng|cải tạo|tiến lên|bảo đảm|đảm bảo|phát triển|tập hợp|đánh|cổ vũ|giáo dục|chống|giữ|bảo vệ|đạt|khắc phục|thực hành|đoàn kết|nâng cao|phục vụ|tạo)\b", r"\1ể \2"),
+    (r"thực tiến", "thực tiễn"),
+    (r"cụ thế\b", "cụ thể"),
+    (r"bộ phần\b", "bộ phận"),
+    (r"kiếm soát", "kiểm soát"),
+    (r"\b([Nn])hân mạnh", r"\1hấn mạnh"),
+    (r"nhuän", "nhuần"),
+    (r"vì vây\b", "vì vậy"),
+    (r"\bmạng tính", "mang tính"),
+    (r"\bcầu (trả lời|nói|ấy|hỏi)\b", r"câu \1"),
+    (r"\bvõ sản", "vô sản"),
+    (r"\btiền tiến", "tiên tiến"),
+    (r"\bTử năm\b", "Từ năm"),
+    (r"viện trò\b", "viện trợ"),
+    (r"\bngọn cỡ\b", "ngọn cờ"),
+    (r"Khống Tử", "Khổng Tử"),
+    (r"tập thế\b", "tập thể"),
+    (r"\bvị [kK][ỹỳ]\b", "vị kỷ"),
+    (r"chỉnh thế\b", "chỉnh thể"),
+    (r"\bdân áp\b", "đàn áp"),
+    (r"\bgiảnh\b", "giành"),
+    (r"\bbê ngoài", "bề ngoài"),
+    (r"Uruquay", "Uruguay"),
+    (r"Đồng mình\b", "Đồng minh"),
+    (r"trái tìm\b", "trái tim"),
+    (r"\bchú không phải", "chứ không phải"),
+    (r"Hoa Kỹ\b", "Hoa Kỳ"),
+    (r"triệt đề\b", "triệt để"),
+    (r"\bkiến định", "kiên định"),
+    (r"\bthần lĩnh", "thần linh"),
+    (r"Trung tãm", "Trung tâm"),
+    (r"\b([Tt])ính thần", r"\1inh thần"),
+    (r"đồng bảo\b", "đồng bào"),
+    (r"đại biếu\b", "đại biểu"),
+    (r"hạ tăng\b", "hạ tầng"),
+    (r"\btản tích", "tàn tích"),
+    (r"\bToản (quân|dân|Đảng)", r"Toàn \1"),
+    (r"nguyên tác\b", "nguyên tắc"),
+    (r"pháp quyên\b", "pháp quyền"),
+    (r"\bcác quyên\b", "các quyền"),
+    (r"\b([Cc]hủ|[Kk]hách) thế\b", r"\1 thể"),
+    (r"\bHồ chí Minh", "Hồ Chí Minh"),
+    (r"tôn giáo\. nào", "tôn giáo nào"),
+    (r"Ấn Độ\. giáo", "Ấn Độ giáo"),
+    (r"bản thần\b", "bản thân"),
+    (r"\bbản bạc\b", "bàn bạc"),
+    (r"\b([Đđ])ề đi\b", r"\1ể đi"),
+    (r"tự nguyên\b", "tự nguyện"),
+    (r"\bđoản kết", "đoàn kết"),
+    (r"[Ss]ẵn sảng", "Sẵn sàng"),
+    (r"\bG\. ?Mác\b", "C. Mác"),
+    (r"\bV\.\s?[IL]\.?\s?L?Lênin", "V.I. Lênin"),
+    (r"(\d)năm\b", r"\1 năm"),
+    (r"đường lõi\b", "đường lối"),
+    (r"thời kỹ\b", "thời kỳ"),
+    (r"\b([Mm])ẫu thuẫn", r"\1âu thuẫn"),
+    (r"không thế (điều|nào|thực)", r"không thể \1"),
+    (r"thể giới\b", "thế giới"),
+    (r"\bTăng lớp", "Tầng lớp"),
+    (r"\btăng lớp", "tầng lớp"),
+    (r"\bthế hiện", "thể hiện"),
+    (r"\b([Đđ])ề cho\b", r"\1ể cho"),
+    (r"\btử (nhân dân|dân|đâu)\b", r"từ \1"),
+    (r"\bchỉ phối", "chi phối"),
+    (r"Tân Hỏi\b", "Tân Hợi"),
+    (r"cách mang\b", "cách mạng"),
+    (r"lưu ÿ", "lưu ý"),
+    # OCR reads many commas as periods: "xã hội. theo" -> "xã hội, theo"
+    (r"(\w)\. (?=[a-zà-ỹđ])", r"\1, "),
+    (r"\b([Đđ])ế (đoàn kết|tiến|thực hiện|xây dựng|có|giải phóng|làm|bảo vệ|lãnh đạo|cho|đi)\b", r"\1ể \2"),
+    (r"\btiên đề\b", "tiền đề"),
+    (r"vũng chắc", "vững chắc"),
+    (r"đặc trung\b", "đặc trưng"),
+    (r"\bbất cú\b", "bất cứ"),
+    (r"\bTu sản\b", "Tư sản"),
+    (r"nghiệm cấm", "nghiêm cấm"),
+    (r"\blõi sống", "lối sống"),
+    (r"\bphần biệt", "phân biệt"),
+    (r"cuối củng\b", "cuối cùng"),
+    (r"Tham õ\b", "Tham ô"),
+    (r"\bvả\b(?! lại)", "và"),
+    (r"Đoàn Kết", "Đoàn kết"),
+    (r"\btin dần\b", "tin dân"),
+    (r"\b([Ss])ửa đối\b", r"\1ửa đổi"),
+    (r"\bLưỡi biếng", "Lười biếng"),
+    (r"\blưỡi biếng", "lười biếng"),
+    (r"kỹ niệm", "kỷ niệm"),
+    (r"xây dụng", "xây dựng"),
+    (r"\bnên độc lập", "nền độc lập"),
+    (r"\blần thú\b", "lần thứ"),
+    (r"chính quyên\b", "chính quyền"),
+    (r"\bTiên đề\b", "Tiền đề"),
+    (r"\btư do\b", "tự do"),
+    (r"Phan Ohâu", "Phan Châu"),
+    (r"\bđê cập", "đề cập"),
+    (r"vũng mạnh", "vững mạnh"),
+    (r"thực thị\b", "thực thi"),
+    (r"\btrùng (trị|phạt)", r"trừng \1"),
+    (r"vấn để\b", "vấn đề"),
+    (r"kế thửa", "kế thừa"),
+    (r"\bQuyên (thiêng|lợi|lực)", r"Quyền \1"),
+    (r"đoàn Kết", "đoàn kết"),
+    (r"nghiệm mình\b", "nghiêm minh"),
+    (r"lao động Khác", "lao động khác"),
+    (r"triệt đế\b", "triệt để"),
+    (r"\bnhãm\b", "nhằm"),
+    (r"\b(sinh|trường) tôn\b", r"\1 tồn"),
+    (r"nhu câu\b", "nhu cầu"),
+    (r"\bvấn hóa", "văn hóa"),
+    (r"cố điền", "cổ điển"),
+    (r"\bthú mấy", "thứ mấy"),
+    (r"Thứtư", "Thứ tư"),
+    (r"\bđông sáng lập", "đồng sáng lập"),
+    (r"thửa nhận", "thừa nhận"),
+    (r"\bTử nào\b", "Từ nào"),
+    (r"\bcầu trên\b", "câu trên"),
+    (r"\b([Vv])ùa\b", r"\1ừa"),
+    (r"\bdù tốt\b", "đủ tốt"),
+    (r"\bt[ìí]nh hoa\b", "tinh hoa"),
+    (r"\bhãng\b", "hằng"),
+    (r"phần quyền", "phân quyền"),
+    (r"T[ốô]ng tuy[ểế]n c[ửủ]", "Tổng tuyển cử"),
+    (r"\bnôi dung", "nội dung"),
+    (r"\bChia khóa", "Chìa khóa"),
+    (r"\b([Đđ])ề xem\b", r"\1ể xem"),
+    (r"\blõi làm việc", "lối làm việc"),
+    (r"\bDichúc\b", "Di chúc"),
+    (r"\bv[ẫă]n tắt\b", "vắn tắt"),
+    (r"thay đối\b", "thay đổi"),
+    (r"^Ohủ\b", "Chủ"),
+    (r"^Oó\b", "Có"),
+    (r"^Gon\b", "Con"),
+    (r"cốt lối\b", "cốt lõi"),
+    (r"\btế bảo\b", "tế bào"),
+    (r"cần phái\b", "cần phải"),
+    (r"\bthực chúng\b", "thực chứng"),
+    (r"\bKhối phục", "Khôi phục"),
+    (r"\bkẻ thủ\b", "kẻ thù"),
+    (r"^Đầu không phải", "Đâu không phải"),
+    (r"\bTư do là\b", "Tự do là"),
+    (r"có thế (trị|thực|làm|giành|biến)", r"có thể \1"),
+    (r"chuẩn mục", "chuẩn mực"),
+    (r"sau đầy", "sau đây"),
+    (r"\bNhân định", "Nhận định"),
+    (r"hãng ngày", "hằng ngày"),
+    (r"\bnhãn\b", "nhân"),
+    (r"\bđể quốc", "đế quốc"),
+    (r"\bHô Chí Minh", "Hồ Chí Minh"),
+    (r"\bnên (tảng|văn h|kinh tế|dân chủ)", r"nền \1"),
+    (r"\bNên (tảng|văn h|kinh tế|dân chủ)", r"Nền \1"),
+    (r"gắn liên\b", "gắn liền"),
+    (r"\bcúu\b", "cứu"),
+    (r"Đảng Công sản", "Đảng Cộng sản"),
+    (r"\b(?:tụ|tủ|tu|tứ) tưởng", "tư tưởng"),
+    (r"\bLê nin\b|\bLênn\b", "Lênin"),
+    (r"\bchú nghĩa", "chủ nghĩa"),
+    (r"\bgï\b", "gì"),
+    (r"\bquốo\b", "quốc"),
+    (r"\btộo\b", "tộc"),
+    (r"liên mình", "liên minh"),
+    (r"^\S*(?:ering|wering)\s+is\b\s*", ""),
     (r"\bHồ Chỉ Minh\b", "Hồ Chí Minh"),
     (r"\bHỗ Chí Minh\b", "Hồ Chí Minh"),
     (r"\bHồ Chi Minh\b", "Hồ Chí Minh"),
@@ -71,6 +239,16 @@ def clean_question(text: str) -> str:
         if found:
             t = t[found[-1].end():]
     t = re.sub(r"^Câu \d+\s*", "", t)
+    # garbled FAP header ("FOSS OÏ OnSveering IS", "T42: Vớ ti ...") before the real stem
+    opener = re.search(
+        r"['‘“\"]?\b(Theo|Hồ|Đâu|Nguyễn|Quan|Trong|Giai|Khi|Một|Tư|Chủ|Luận|Hãy|Chọn|Vì|Để|Điền|Từ|Cách|Nội|"
+        r"Lực|Đại|Mặt|Văn|Con|Đảng|Nhà|Những|Phạm|Thực|Sức|Điểm|Bản|Đối|Tại|Các|Năm|Việt|Trước|Mục|Nguyên)\b",
+        t[:90],
+    )
+    if opener and opener.start() > 0:
+        prefix = t[: opener.start()]
+        if re.search(r"[0-9:;|©ÏÌÃÄ]|\b[A-Z]{2,}\b|\b(?:is|IS|I5|Is)\b|[A-Z][a-z]+[A-Z]", prefix):
+            t = t[opener.start():].lstrip("'‘\"")
     # garbled "Choose 1 answer - Multiple Choice" headers near the start
     head = list(re.finditer(r"\b\w*[CO][hn][oe]\w{1,9}\b|\bMul\w+\b", t[:70]))
     if head:
@@ -125,6 +303,8 @@ def clean(text: str) -> str:
     half = len(text) // 2
     if len(text) > 20 and text[:half].strip() == text[half:].strip():
         text = text[:half].strip()
+    # "1911-1915. 1911-1915" / "„ Chủ nghĩa Mác.„ Chủ nghĩa Mác": the same line read twice
+    text = re.sub(r"^[„\s]*(.+?)\.?[„\s]+\1\.?$", r"\1", text)
     for pattern, repl in FIXES:
         text = re.sub(pattern, repl, text)
     return text.strip(" -–_~")
@@ -353,12 +533,99 @@ def build_speller(variants: list[Variant]):
     return fix
 
 
+def apply_fixes(questions: list[dict], fixes: dict) -> None:
+    """Proof-reading corrections made against the original screenshots.
+
+    Value forms: [["old", "new"], ...] replaces in the stem and every option;
+    {"question": str, "options": {"A": str}, "replace": [[old, new]]} sets fields.
+    """
+    by_id = {q["id"]: q for q in questions}
+    missing = [qid for qid in fixes if qid not in by_id]
+    if missing:
+        print(f"  WARNING fixes for unknown ids: {missing}")
+    for qid, fix in fixes.items():
+        q = by_id.get(qid)
+        if q is None:
+            continue
+        pairs = fix if isinstance(fix, list) else fix.get("replace", [])
+        if isinstance(fix, dict):
+            if "question" in fix:
+                q["question"] = fix["question"]
+            for letter, text in fix.get("options", {}).items():
+                q["options"][letter] = text
+        for old, new in pairs:
+            if old not in q["question"] and not any(old in v for v in q["options"].values()):
+                print(f"  WARNING {qid}: {old!r} not found")
+            q["question"] = q["question"].replace(old, new)
+            q["options"] = {k: v.replace(old, new) for k, v in q["options"].items()}
+
+
+def tidy_text(text: str) -> str:
+    """Drop OCR leftovers that survive every other pass: a stray leading dot and a
+    line read twice ("1951. 1951", "X.. X")."""
+    text = re.sub(r"^[.„\s]+", "", text).strip()
+    m = re.fullmatch(r"(.+?)[.\s]+\1\.?", text)
+    return m.group(1) if m else text
+
+
+def _dedup_key(text: str) -> str:
+    """Case/punctuation-insensitive form that keeps Vietnamese diacritics (binh ≠ bính)."""
+    text = unicodedata.normalize("NFC", text.lower()).replace("“", '"').replace("”", '"')
+    return re.sub(r"\s+", " ", re.sub(r"[^\w]+", " ", text)).strip()
+
+
+def merge_duplicates(questions: list[dict]) -> list[dict]:
+    """Merge questions that only became identical after proof-reading.
+
+    OCR noise kept some copies of the same question apart during grouping; once the
+    text is fixed they share the option set and (nearly) the same stem. Answers are
+    remapped by option text, and disagreement marks the merged question uncertain.
+    """
+    kept: list[dict] = []
+    for q in questions:
+        opt_keys = {_dedup_key(t): k for k, t in q["options"].items()}
+        twin = next(
+            (
+                k
+                for k in kept
+                if len(k["options"]) == len(q["options"])
+                and {_dedup_key(t) for t in k["options"].values()} == set(opt_keys)
+                and fuzz.ratio(_dedup_key(k["question"]), _dedup_key(q["question"])) >= 85
+            ),
+            None,
+        )
+        if twin is None:
+            kept.append(q)
+            continue
+        to_twin = _letter_map(q, twin)
+        mapped = sorted(to_twin[ch] for ch in q["answer"])
+        twin["sources"].extend(q["sources"])
+        twin["exams"] = list(dict.fromkeys(twin["exams"] + q["exams"]))
+        notes = [twin["note"], q["note"]]
+        if mapped == sorted(twin["answer"]):
+            twin["uncertain"] = twin["uncertain"] and q["uncertain"]
+        else:
+            if twin["uncertain"] and not q["uncertain"]:
+                twin["answer"] = mapped
+            twin["uncertain"] = True
+            notes.append(f"Các đề ghi đáp án khác nhau; chọn {''.join(twin['answer'])}.")
+        twin["note"] = " ".join(dict.fromkeys(n for n in notes if n))
+    return kept
+
+
+def _letter_map(src: dict, dst: dict) -> dict[str, str]:
+    by_text = {_dedup_key(t): k for k, t in dst["options"].items()}
+    return {k: by_text[_dedup_key(t)] for k, t in src["options"].items()}
+
+
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
     ap = argparse.ArgumentParser()
     ap.add_argument("source")
     ap.add_argument("ocr")
     ap.add_argument("out")
     ap.add_argument("--overrides", default="")
+    ap.add_argument("--fixes", default="", help="per-question proof-reading fixes keyed by final id")
     args = ap.parse_args()
 
     variants = load_variants(Path(args.source), Path(args.ocr))
@@ -417,6 +684,15 @@ def main() -> None:
                 "sources": sources,
             }
         )
+
+    if args.fixes and Path(args.fixes).is_file():
+        apply_fixes(questions, json.loads(Path(args.fixes).read_text(encoding="utf-8")))
+    for q in questions:
+        q["question"] = tidy_text(q["question"])
+        q["options"] = {k: tidy_text(v) for k, v in q["options"].items()}
+    before = len(questions)
+    questions = merge_duplicates(questions)
+    print(f"  merged {before - len(questions)} duplicates revealed by proof-reading")
 
     # Exam-ordered lists (original numbering) so "ôn theo đề" follows the paper
     exams = []

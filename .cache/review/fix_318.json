@@ -1,0 +1,90 @@
+{
+ "sp24-b5-024": {
+  "question": "Con đường quá độ lên chủ nghĩa xã hội ở nước ta được Hồ Chí Minh vạch ra dựa trên:"
+ },
+ "sp24-b5-027": {
+  "question": "Con người trong quan điểm của Hồ Chí Minh được nhìn nhận như một:",
+  "options": {
+   "B": "Tế bào"
+  }
+ },
+ "sp24-b5-028": {
+  "question": "Khi nói về mặt trận, Hồ Chí Minh cho rằng:",
+  "options": {
+   "C": "Mặt trận phải được xây dựng trên nền tảng khối liên minh công - nông - trí thức, đặt dưới sự lãnh đạo của giai cấp công nhân"
+  }
+ },
+ "sp24-b5-029": {
+  "question": "Nguyễn Ái Quốc vào Đảng Xã hội Pháp năm nào?"
+ },
+ "sp24-b5-030": {
+  "question": "Pháp quyền nhân nghĩa được hiểu là:",
+  "replace": [
+   [
+    "chấm lo",
+    "chăm lo"
+   ],
+   [
+    "nhũng quyền",
+    "những quyền"
+   ]
+  ]
+ },
+ "sp24-b5-031": {
+  "question": "Mặt trận Liên Việt được thành lập vào thời gian nào?"
+ },
+ "sp24-b5-032": {
+  "question": "Lựa chọn nào là đúng nhất theo tư tưởng Hồ Chí Minh, động lực của chủ nghĩa xã hội gồm:"
+ },
+ "sp24-b5-033": {
+  "question": "Theo Hồ Chí Minh, xây dựng khối đại đoàn kết toàn dân để tập hợp lực lượng, không được phép bỏ sót một lực lượng nào miễn không là Việt gian, không phản bội lại quyền lợi của dân chúng phải:",
+  "options": {
+   "A": "Đứng vững trên lập trường nhân dân lao động, giải quyết hài hoà mối quan hệ giai cấp - dân tộc",
+   "B": "Đứng vững trên lập trường giai cấp nông dân, giải quyết hài hoà mối quan hệ giai cấp - dân tộc",
+   "C": "Đứng vững trên lập trường giai cấp công nhân, giải quyết hài hoà mối quan hệ giai cấp - dân tộc"
+  }
+ },
+ "sp24-b5-034": {
+  "question": "Theo Hồ Chí Minh, Mặt trận dân tộc thống nhất phải được xây dựng trên nền tảng khối liên minh công - nông - trí thức, đặt dưới:",
+  "options": {
+   "B": "Sự lãnh đạo của tổ chức"
+  }
+ },
+ "sp24-b5-035": {
+  "question": "Hồ Chí Minh xác định huy hiệu của thanh niên là:",
+  "options": {
+   "A": "Tay cầm cờ đỏ sao vàng tiến lên",
+   "B": "Tay cầm súng tiến lên"
+  }
+ },
+ "sp24-b5-040": {
+  "question": "Theo Hồ Chí Minh, quyền lãnh đạo Mặt trận của Đảng không phải do Đảng tự phong cho mình, mà phải được thực hiện như thế nào?",
+  "options": {
+   "C": "Nhân dân thừa nhận"
+  }
+ },
+ "sp24-b5-045": {
+  "question": "Theo Hồ Chí Minh, vi trùng rất độc này đẻ ra... không dám đổi mới sáng tạo. Người đang đề cập đến vấn đề gì?"
+ },
+ "sp24-b5-047": {
+  "question": "Theo Hồ Chí Minh, ưu điểm lớn nhất của học thuyết Khổng Tử là gì?",
+  "options": {
+   "A": "Tinh thần hiếu học",
+   "C": "Sự tu dưỡng đạo đức cá nhân"
+  }
+ },
+ "sp24-b5-048": {
+  "question": "Hồ Chí Minh nhắc cán bộ nhà nước phải như thế nào?"
+ },
+ "sp24-b5-052": {
+  "question": "Theo Hồ Chí Minh, nhà nước vì dân là:"
+ },
+ "sp24-b5-054": {
+  "options": {
+   "B": "Máu thịt"
+  }
+ },
+ "sp24-b5-055": {
+  "question": "Theo Hồ Chí Minh, để thực hiện được đoàn kết, cần xoá bỏ hết mọi thành kiến, cần phải (....) và giúp đỡ lẫn nhau cùng tiến bộ."
+ }
+}

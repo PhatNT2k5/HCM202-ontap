@@ -1,0 +1,91 @@
+{
+ "su25-043": {
+  "options": {
+   "A": "Đoàn thể chính trị quần chúng",
+   "D": "Đoàn thanh niên Cộng sản"
+  }
+ },
+ "su25-045": {
+  "question": "Từ nào còn thiếu trong câu nói sau của Hồ Chí Minh? “Ai có tài, có đức, có sức, có lòng phụng sự Tổ quốc và phục vụ nhân dân thì ta (...) với họ”",
+  "options": {
+   "C": "Bắt tay"
+  }
+ },
+ "su25-054": {
+  "question": "Luận điểm sáng tạo của Hồ Chí Minh về cách mạng thuộc địa dựa trên cơ sở nào?",
+  "options": {
+   "C": "Sự thức tỉnh của các dân tộc thuộc địa"
+  }
+ },
+ "su25-055": {
+  "options": {
+   "A": "Hãy xóa bỏ tình trạng người bóc lột người thì tình trạng dân tộc này bóc lột dân tộc khác sẽ bị xóa bỏ.",
+   "B": "Khi mà sự đối kháng giữa các giai cấp trong nội bộ dân tộc không còn nữa thì sự thù địch giữa các dân tộc cũng đồng thời mất theo."
+  }
+ },
+ "su26-b5-001": {
+  "options": {
+   "D": "Chủ nghĩa Găngđi"
+  }
+ },
+ "su26-b5-005": {
+  "options": {
+   "B": "19/5/1930",
+   "C": "26/3/1941",
+   "D": "3/9/1945"
+  }
+ },
+ "su26-b5-011": {
+  "question": "Nội dung quá độ lên chủ nghĩa xã hội theo Hồ Chí Minh phải tiến hành như thế nào?",
+  "options": {
+   "A": "Chủ yếu là lĩnh vực kinh tế",
+   "B": "Chủ yếu là lĩnh vực văn hóa",
+   "D": "Chủ yếu là lĩnh vực chính trị"
+  }
+ },
+ "su26-b5-012": {
+  "question": "Theo tư tưởng Hồ Chí Minh, độc lập, tự do được hiểu là gì?"
+ },
+ "su26-b5-014": {
+  "options": {
+   "D": "Giải phóng dân tộc tạo tiền đề giải phóng xã hội"
+  }
+ },
+ "su26-b5-020": {
+  "question": "Theo Hồ Chí Minh, trong quá trình hoạt động, Đảng ta phải chú ý học tập, kế thừa những kinh nghiệm tốt của các đảng cộng sản khác, đồng thời Đảng ta phải tổng kết kinh nghiệm của mình để làm gì?",
+  "options": {
+   "A": "Bổ sung lý luận về Đảng Cộng sản cầm quyền",
+   "D": "Bổ sung chủ nghĩa Mác - Lênin"
+  }
+ },
+ "su26-b5-021": {
+  "options": {
+   "B": "Là sự phát triển chủ nghĩa Mác- Lênin trong điều kiện thay đổi"
+  }
+ },
+ "su26-b5-030": {
+  "question": "Theo Hồ Chí Minh, để đánh bại các thế lực đế quốc thực dân chỉ có tinh thần yêu nước là chưa đủ, cách mạng muốn đến nơi cần phải tập hợp được tất cả mọi lực lượng có thể tập hợp đồng thời xây dựng được nội dung nào trong các nội dung sau đây?",
+  "options": {
+   "A": "Khối đại đoàn kết dân tộc bền vững",
+   "C": "Chính sách dân tộc phù hợp"
+  }
+ },
+ "su26-b5-044": {
+  "options": {
+   "B": "Đảng phải có kế hoạch tốt để phát triển kinh tế, chính trị"
+  }
+ },
+ "su26-b5-045": {
+  "question": "Người cho rằng: “Trước mặt quần chúng, không phải ta cứ viết lên trán chữ “cộng sản” mà ta được họ yêu mến. Quần chúng chỉ quý mến những người có...”. Từ nào còn thiếu trong câu trên?"
+ },
+ "su26-b5-048": {
+  "question": "Trong tác phẩm “Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân” viết trên báo Nhân dân, năm 1969, Hồ Chí Minh ví chủ nghĩa cá nhân như thế nào?"
+ },
+ "su26-b5-051": {
+  "question": "Điền cụm từ thích hợp vào dấu ba chấm. Trong câu của Hồ Chí Minh: “xây dựng đạo đức mới, trước hết là thực hành đạo đức cách mạng, thực hành ...”, từ còn thiếu trong dấu ... là gì?",
+  "options": {
+   "C": "Trung với nước, hiếu với dân",
+   "D": "Cần, kiệm, liêm, chính, chí công vô tư"
+  }
+ }
+}
