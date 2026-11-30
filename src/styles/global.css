@@ -362,6 +362,7 @@ a.sr-only:focus {
 .brand img {
   width: 36px;
   height: 36px;
+  image-rendering: auto;
 }
 
 .brand__text {

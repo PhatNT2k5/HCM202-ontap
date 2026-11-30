@@ -67,9 +67,7 @@ def main() -> None:
             icon = trim(sheet.crop(box), pad=2)
             fit(icon, 96).save(out / "icons" / f"{slug}.webp", quality=92, method=6)
 
-    logo = trim(Image.open(src / "10.webp").convert("RGBA"))
-    logo.resize((32, 32), Image.LANCZOS).save(out / "favicon-32.png")
-    # app icons (192/512/maskable/apple-touch) come from scripts/make_icons.py
+    # app icons, favicon and header mark come from scripts/make_icons.py (uses cat-read.webp)
     print("assets written to", out)
 
 

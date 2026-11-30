@@ -20,7 +20,7 @@ function Header() {
     <header className="site-header">
       <div className="container site-header__inner">
         <a className="brand" href={href('/')} aria-label="HCM202 Ôn thi — trang chủ">
-          <img src={assetUrl('art/logo.webp')} alt="" />
+          <img src={assetUrl('art/mark.png')} alt="" />
           <span className="brand__text">
             <span className="brand__name">HCM202</span>
             <span className="brand__sub">Ôn thi trắc nghiệm</span>

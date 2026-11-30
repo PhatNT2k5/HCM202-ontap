@@ -26,14 +26,14 @@ export default defineConfig({
         theme_color: '#2F4FB5',
         categories: ['education'],
         icons: [
-          { src: 'art/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: 'art/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: 'art/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'art/app-icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'art/app-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'art/app-icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
         shortcuts: [
-          { name: 'Ôn câu sai', url: './#/quiz?mode=wrong', icons: [{ src: 'art/icon-192.png', sizes: '192x192' }] },
-          { name: 'Thi thử 60 phút', url: './#/setup?mode=mock', icons: [{ src: 'art/icon-192.png', sizes: '192x192' }] },
-          { name: 'Thống kê', url: './#/stats', icons: [{ src: 'art/icon-192.png', sizes: '192x192' }] },
+          { name: 'Ôn câu sai', url: './#/quiz?mode=wrong', icons: [{ src: 'art/app-icon-192.png', sizes: '192x192' }] },
+          { name: 'Thi thử 60 phút', url: './#/setup?mode=mock', icons: [{ src: 'art/app-icon-192.png', sizes: '192x192' }] },
+          { name: 'Thống kê', url: './#/stats', icons: [{ src: 'art/app-icon-192.png', sizes: '192x192' }] },
         ],
       },
       workbox: {
