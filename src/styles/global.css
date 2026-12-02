@@ -1520,11 +1520,53 @@ a.stat__note {
   height: 20px;
 }
 
-.explain p {
+.explain__body {
+  display: grid;
+  gap: 12px;
   max-width: 70ch;
   padding: 0 16px 14px;
   font-size: 15px;
   line-height: 1.7;
+}
+
+.explain__part {
+  display: grid;
+  gap: 4px;
+  padding-left: 12px;
+  border-left: 3px solid var(--rule);
+}
+
+.explain__part--bad {
+  border-left-color: var(--bad);
+}
+
+.explain__part--good {
+  border-left-color: var(--good);
+}
+
+.explain__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.explain__head svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+}
+
+.explain__part--bad .explain__head svg {
+  color: var(--bad);
+}
+
+.explain__part--good .explain__head svg {
+  color: var(--good);
+}
+
+.explain__note {
+  color: var(--bad);
 }
 
 .review-item .explain {

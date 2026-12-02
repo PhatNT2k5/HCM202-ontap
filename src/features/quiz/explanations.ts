@@ -1,16 +1,36 @@
-type Explanations = Record<string, string>
+import type { Letter } from '../../data/types'
 
-let pending: Promise<Explanations> | null = null
+/** Why the keyed answer is right, plus why each distractor is wrong. */
+export interface QuestionExplanation {
+  why: string | undefined
+  wrong: Partial<Record<Letter, string>>
+}
 
-/** Explanations (~120 KB) load on first use instead of shipping in the main bundle. */
-export function loadExplanations(): Promise<Explanations> {
-  pending ??= import('../../data/explanations.json')
-    .then((mod) => mod.default as Explanations)
-    .catch((error: unknown) => {
-      console.warn('[explanations] failed to load', error)
-      pending = null
-      return {}
-    })
+type ExplanationIndex = Record<string, QuestionExplanation>
+
+let pending: Promise<ExplanationIndex> | null = null
+
+async function fetchExplanations(): Promise<ExplanationIndex> {
+  const [whyModule, notesModule] = await Promise.all([
+    import('../../data/explanations.json'),
+    import('../../data/option_notes.json'),
+  ])
+  const why = whyModule.default as Record<string, string>
+  const notes = notesModule.default as Record<string, Partial<Record<Letter, string>>>
+  const index: ExplanationIndex = {}
+  for (const id of new Set([...Object.keys(why), ...Object.keys(notes)])) {
+    index[id] = { why: why[id], wrong: notes[id] ?? {} }
+  }
+  return index
+}
+
+/** Explanations (~300 KB) load on first use instead of shipping in the main bundle. */
+export function loadExplanations(): Promise<ExplanationIndex> {
+  pending ??= fetchExplanations().catch((error: unknown) => {
+    console.warn('[explanations] failed to load', error)
+    pending = null
+    return {}
+  })
   return pending
 }
 

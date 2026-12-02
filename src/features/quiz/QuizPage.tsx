@@ -410,7 +410,7 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
               </div>
             </div>
           )}
-          {graded && <Explanation key={question.id} questionId={question.id} />}
+          {graded && <Explanation key={question.id} question={question} picked={submitted} />}
 
           <div className="quiz__actions" ref={feedbackRef}>
             <button type="button" className="btn btn--quiet" onClick={() => goTo(index - 1)} disabled={index === 0}>
