@@ -11,11 +11,12 @@ type ExplanationIndex = Record<string, QuestionExplanation>
 let pending: Promise<ExplanationIndex> | null = null
 
 async function fetchExplanations(): Promise<ExplanationIndex> {
-  const [whyModule, notesModule] = await Promise.all([
+  const [whyModule, notesModule, teacherModule] = await Promise.all([
     import('../../data/explanations.json'),
     import('../../data/option_notes.json'),
+    import('../../data/teacher_explanations.json'),
   ])
-  const why = whyModule.default as Record<string, string>
+  const why = { ...(whyModule.default as Record<string, string>), ...(teacherModule.default as Record<string, string>) }
   const notes = notesModule.default as Record<string, Partial<Record<Letter, string>>>
   const index: ExplanationIndex = {}
   for (const id of new Set([...Object.keys(why), ...Object.keys(notes)])) {

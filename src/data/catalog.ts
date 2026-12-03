@@ -1,9 +1,42 @@
 import examsJson from './exams.json'
 import questionsJson from './questions.json'
-import type { Chapter, Exam, Letter, Question } from './types'
+import teacherJson from './teacher.json'
+import type { Chapter, Exam, Letter, Question, TeacherSet } from './types'
 
+/** FE exam bank. Teacher questions are kept apart so FE stats, random and mock modes stay FE-only. */
 export const QUESTIONS = questionsJson as Question[]
-export const QUESTION_BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]))
+
+/** "Đề của thầy": questions extracted from the teacher's mini-games (scripts/extract_teacher.py). */
+export const TEACHER_QUESTIONS = teacherJson.questions as Question[]
+const TEACHER_QUESTION_IDS = new Set(TEACHER_QUESTIONS.map((q) => q.id))
+
+/** Virtual set id that plays every teacher question, shuffled. */
+export const TEACHER_ALL_ID = 'thay-all'
+
+export const TEACHER_SETS: TeacherSet[] = teacherJson.sets as TeacherSet[]
+export const TEACHER_SET_BY_ID = new Map<string, TeacherSet>([
+  ...TEACHER_SETS.map((s): [string, TeacherSet] => [s.id, s]),
+  [
+    TEACHER_ALL_ID,
+    {
+      id: TEACHER_ALL_ID,
+      title: 'Tất cả đề của thầy',
+      subtitle: `Trộn ${TEACHER_QUESTIONS.length} câu từ ${TEACHER_SETS.length} trò chơi`,
+      questionIds: TEACHER_QUESTIONS.map((q) => q.id),
+    },
+  ],
+])
+
+export const QUESTION_BY_ID = new Map([...QUESTIONS, ...TEACHER_QUESTIONS].map((q) => [q.id, q]))
+
+export function isTeacherQuestion(question: Question): boolean {
+  return TEACHER_QUESTION_IDS.has(question.id)
+}
+
+/** Teacher questions have no screenshot of an original exam paper. */
+export function hasSourceImage(question: Question): boolean {
+  return question.image !== ''
+}
 
 const TERM_ORDER: Record<string, number> = { SP: 0, SU: 1, FA: 2 }
 

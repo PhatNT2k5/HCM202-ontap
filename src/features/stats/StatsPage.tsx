@@ -43,6 +43,7 @@ const MODE_LABEL: Record<SessionRecord['mode'], string> = {
   random: 'Trộn',
   mock: 'Thi thử',
   wrong: 'Câu sai',
+  teacher: 'Đề của thầy',
 }
 
 export function StatsPage() {

@@ -1,0 +1,4324 @@
+{
+ "sets": [
+  {
+   "id": "thay-1",
+   "title": "Giải Mã Bức Tranh",
+   "subtitle": "Chương I và tiểu sử Hồ Chí Minh",
+   "questionIds": [
+    "thay1-c1-01",
+    "thay1-c1-01-b",
+    "thay1-c1-02",
+    "thay1-c1-02-b",
+    "thay1-c1-03",
+    "thay1-c1-03-b",
+    "thay1-c1-04",
+    "thay1-c1-04-b",
+    "thay1-c1-05",
+    "thay1-c1-05-b",
+    "thay1-c1-06",
+    "thay1-c1-06-b",
+    "thay1-c1-07",
+    "thay1-c1-07-b",
+    "thay1-c1-08",
+    "thay1-c1-08-b",
+    "thay1-c1-09",
+    "thay1-c1-09-b",
+    "thay1-c1-11",
+    "thay1-c1-11-b",
+    "thay1-c1-12",
+    "thay1-c1-12-b",
+    "thay1-c1-13",
+    "thay1-c1-13-b",
+    "thay1-c1-14",
+    "thay1-c1-14-b",
+    "thay1-c1-15",
+    "thay1-c1-15-b",
+    "thay1-c1-16",
+    "thay1-c1-16-b",
+    "thay1-c1-17",
+    "thay1-c1-17-b",
+    "thay1-c1-18",
+    "thay1-c1-18-b",
+    "thay1-c1-19",
+    "thay1-c1-19-b",
+    "thay1-ts-08",
+    "thay1-ts-08-b",
+    "thay1-ts-01",
+    "thay1-ts-01-b",
+    "thay1-ts-02",
+    "thay1-ts-02-b",
+    "thay1-ts-03",
+    "thay1-ts-03-b",
+    "thay1-ts-04",
+    "thay1-ts-04-b",
+    "thay1-ts-05",
+    "thay1-ts-05-b",
+    "thay1-ts-06",
+    "thay1-ts-06-b",
+    "thay1-ts-07",
+    "thay1-ts-07-b"
+   ]
+  },
+  {
+   "id": "thay-2",
+   "title": "Người đi tìm hình của nước",
+   "subtitle": "Chương II: các mốc năm 1911–1941",
+   "questionIds": [
+    "thay2-01",
+    "thay2-02",
+    "thay2-03",
+    "thay2-04",
+    "thay2-05",
+    "thay2-06",
+    "thay2-07",
+    "thay2-08",
+    "thay2-09",
+    "thay2-10",
+    "thay2-11",
+    "thay2-12",
+    "thay2-13",
+    "thay2-14",
+    "thay2-15",
+    "thay2-16",
+    "thay2-17",
+    "thay2-18",
+    "thay2-19",
+    "thay2-20",
+    "thay2-21",
+    "thay2-22",
+    "thay2-23",
+    "thay2-24",
+    "thay2-25",
+    "thay2-26",
+    "thay2-27",
+    "thay2-28",
+    "thay2-final"
+   ]
+  },
+  {
+   "id": "thay-3",
+   "title": "Sứ Mệnh Thời Đại",
+   "subtitle": "Chương III: độc lập dân tộc và CNXH",
+   "questionIds": [
+    "thay3-mattham-01",
+    "thay3-mattham-02",
+    "thay3-mattham-03",
+    "thay3-mattham-04",
+    "thay3-mattham-05",
+    "thay3-mattham-06",
+    "thay3-mattham-07",
+    "thay3-mattham-08",
+    "thay3-camap-01",
+    "thay3-camap-02",
+    "thay3-camap-03",
+    "thay3-camap-04",
+    "thay3-camap-05",
+    "thay3-camap-06",
+    "thay3-dieuhau-01",
+    "thay3-dieuhau-02",
+    "thay3-dieuhau-03",
+    "thay3-dieuhau-04",
+    "thay3-dieuhau-05",
+    "thay3-dieuhau-06",
+    "thay3-dieuhau-07",
+    "thay3-dieuhau-08",
+    "thay3-dieuhau-09",
+    "thay3-bachtuoc-01",
+    "thay3-bachtuoc-02",
+    "thay3-bachtuoc-03",
+    "thay3-bachtuoc-04",
+    "thay3-bachtuoc-05",
+    "thay3-bachtuoc-06",
+    "thay3-bachtuoc-07",
+    "thay3-bachtuoc-08",
+    "thay3-bachtuoc-09",
+    "thay3-bachtuoc-10",
+    "thay3-dia-01",
+    "thay3-dia-02",
+    "thay3-dia-03",
+    "thay3-dia-04",
+    "thay3-dia-05",
+    "thay3-dia-06",
+    "thay3-dia-07",
+    "thay3-dia-08",
+    "thay3-dia-09",
+    "thay3-dia-10",
+    "thay3-dia-11",
+    "thay3-dia-12",
+    "thay3-ran-01",
+    "thay3-ran-02",
+    "thay3-ran-03",
+    "thay3-ran-04",
+    "thay3-ran-05",
+    "thay3-ran-06",
+    "thay3-ran-07",
+    "thay3-ran-08",
+    "thay3-ran-09",
+    "thay3-ran-10",
+    "thay3-ran-11",
+    "thay3-ran-12",
+    "thay3-ran-13",
+    "thay3-ran-boss"
+   ]
+  },
+  {
+   "id": "thay-4",
+   "title": "Lá Thư Từ Hương Cảng",
+   "subtitle": "Chương IV: Đảng Cộng sản Việt Nam",
+   "questionIds": [
+    "thay4-m1-01",
+    "thay4-m1-02",
+    "thay4-m1-03",
+    "thay4-m1-04",
+    "thay4-m1-05",
+    "thay4-m1-06",
+    "thay4-m1-07",
+    "thay4-m1-08",
+    "thay4-m1-09",
+    "thay4-m1-10",
+    "thay4-m1-11",
+    "thay4-m1-12",
+    "thay4-m1-13",
+    "thay4-m1-14",
+    "thay4-m1-15",
+    "thay4-m1-16",
+    "thay4-m1-17",
+    "thay4-m1-18",
+    "thay4-m2-01",
+    "thay4-m2-02",
+    "thay4-m2-03",
+    "thay4-m2-04",
+    "thay4-m2-05",
+    "thay4-m2-06",
+    "thay4-m2-07",
+    "thay4-m2-08",
+    "thay4-m2-09",
+    "thay4-m2-10",
+    "thay4-m2-11",
+    "thay4-m2-12",
+    "thay4-m2-13",
+    "thay4-m2-14",
+    "thay4-m2-15",
+    "thay4-m2-16",
+    "thay4-m2-17",
+    "thay4-m2-18",
+    "thay4-m2-19",
+    "thay4-m2-20",
+    "thay4-m3-01",
+    "thay4-m3-02",
+    "thay4-m3-03",
+    "thay4-m3-04",
+    "thay4-m3-05",
+    "thay4-m3-06",
+    "thay4-m3-07",
+    "thay4-m3-08",
+    "thay4-m3-09",
+    "thay4-m3-10",
+    "thay4-m3-11",
+    "thay4-m3-12",
+    "thay4-m3-13",
+    "thay4-m3-14",
+    "thay4-m3-15",
+    "thay4-m3-16",
+    "thay4-m3-17"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "thay1-c1-01",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Theo giáo trình, Đại hội nào của Đảng là “một mốc lớn khi nêu cao tư tưởng Hồ Chí Minh”, khẳng định: “Đảng lấy chủ nghĩa Mác - Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho hành động”?",
+   "options": {
+    "A": "Đại hội IX (năm 2001)",
+    "B": "Đại hội VII (năm 1991)",
+    "C": "Đại hội VIII (năm 1996)",
+    "D": "Đại hội VI (năm 1986)"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-01-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Đại hội nào của Đảng đã nhận thức về tư tưởng Hồ Chí Minh “một cách đầy đủ hơn”, nêu rõ tư tưởng Hồ Chí Minh “là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của cách mạng Việt Nam”?",
+   "options": {
+    "A": "Đại hội X (năm 2006)",
+    "B": "Đại hội VIII (năm 1996)",
+    "C": "Đại hội IX (năm 2001)",
+    "D": "Đại hội VII (năm 1991)"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-02",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Theo khái niệm của Đại hội XI, tư tưởng Hồ Chí Minh là kết quả của sự vận dụng và phát triển sáng tạo học thuyết nào vào điều kiện cụ thể của nước ta?",
+   "options": {
+    "A": "Chủ nghĩa Mác - Lênin",
+    "B": "Học thuyết của Nho giáo",
+    "C": "Tư tưởng các nhà khai sáng phương Tây",
+    "D": "Chủ nghĩa Tam dân của Tôn Trung Sơn"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-02-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụm từ nào hoàn thành câu trong khái niệm tư tưởng Hồ Chí Minh của Đại hội XI: “…kế thừa và phát triển các giá trị truyền thống tốt đẹp của dân tộc, tiếp thu …”?",
+   "options": {
+    "A": "tinh hoa văn hóa nhân loại",
+    "B": "tinh hoa văn hóa phương Tây",
+    "C": "tinh hoa văn hóa phương Đông",
+    "D": "kinh nghiệm cách mạng thế giới"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-03",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụm từ nào hoàn thành câu trong khái niệm của Đại hội XI: tư tưởng Hồ Chí Minh “là tài sản tinh thần vô cùng to lớn và quý giá của …”?",
+   "options": {
+    "A": "Đảng và cách mạng Việt Nam",
+    "B": "giai cấp công nhân và nhân dân ta",
+    "C": "Đảng và dân tộc ta",
+    "D": "toàn Đảng, toàn quân, toàn dân"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-03-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Tư tưởng Hồ Chí Minh là một hệ thống quan điểm … về những vấn đề cơ bản của cách mạng Việt Nam”?",
+   "options": {
+    "A": "khoa học và cách mạng",
+    "B": "toàn diện và hệ thống",
+    "C": "lý luận và thực tiễn",
+    "D": "toàn diện và sâu sắc"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-04",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Theo giáo trình, đối tượng nghiên cứu của môn học Tư tưởng Hồ Chí Minh là gì?",
+   "options": {
+    "A": "Quá trình ra đời, phát triển và lãnh đạo cách mạng Việt Nam của Đảng Cộng sản Việt Nam",
+    "B": "Các quan hệ xã hội của sản xuất và trao đổi trong mối liên hệ với lực lượng sản xuất",
+    "C": "Những quy luật chung nhất về sự vận động, phát triển của tự nhiên, xã hội và tư duy",
+    "D": "Những quan điểm của Hồ Chí Minh trong di sản của Người và quá trình hiện thực hóa các quan điểm đó"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-04-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Nghiên cứu quá trình Đảng lãnh đạo cách mạng Việt Nam là đối tượng chủ yếu của môn học nào?",
+   "options": {
+    "A": "Tư tưởng Hồ Chí Minh",
+    "B": "Kinh tế chính trị Mác - Lênin",
+    "C": "Chủ nghĩa xã hội khoa học",
+    "D": "Lịch sử Đảng Cộng sản Việt Nam"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-05",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Nguyên tắc “thống nhất tính đảng và tính khoa học” đòi hỏi người nghiên cứu tư tưởng Hồ Chí Minh phải làm gì?",
+   "options": {
+    "A": "Quán triệt mối liên hệ qua lại giữa các bộ phận trong hệ thống tư tưởng Hồ Chí Minh",
+    "B": "Đứng trên lập trường giai cấp công nhân, quan điểm Mác - Lênin và bảo đảm tính khách quan, khoa học",
+    "C": "Xem xét tư tưởng đã xuất hiện trong lịch sử như thế nào, trải qua những giai đoạn phát triển nào",
+    "D": "Kế thừa, vận dụng và phát triển sáng tạo tư tưởng của Người trong điều kiện lịch sử mới"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-05-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Theo giáo trình, việc tách rời một yếu tố nào đó khỏi hệ thống tư tưởng Hồ Chí Minh là vi phạm nguyên tắc phương pháp luận nào?",
+   "options": {
+    "A": "Quan điểm toàn diện và hệ thống",
+    "B": "Quan điểm kế thừa và phát triển",
+    "C": "Thống nhất lý luận và thực tiễn",
+    "D": "Quan điểm lịch sử - cụ thể"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-06",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Nguyên tắc “thống nhất lý luận và thực tiễn” trong nghiên cứu tư tưởng Hồ Chí Minh dựa trên quan điểm nào của Người?",
+   "options": {
+    "A": "Con người phải luôn tự đổi mới để thích nghi với mọi hoàn cảnh",
+    "B": "Cách mạng Việt Nam được xem xét trong quan hệ tổng thể với cách mạng thế giới",
+    "C": "Thực tiễn khái quát nên lý luận và chính lý luận lại chỉ đạo thực tiễn",
+    "D": "Sự vật, hiện tượng luôn ở trạng thái vận động, biến đổi không ngừng"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-06-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụm từ nào hoàn thành câu của Hồ Chí Minh: “Lý luận cũng như cái tên (hoặc viên đạn). Thực hành cũng như …”?",
+   "options": {
+    "A": "cái kim chỉ nam",
+    "B": "cái đích để bắn",
+    "C": "một mắt sáng, một mắt mờ",
+    "D": "cái hòm đựng sách"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-07",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Phương pháp nghiên cứu nào kết hợp việc nghiên cứu sự vật theo trình tự thời gian với việc tìm ra bản chất vốn có và khái quát thành lý luận?",
+   "options": {
+    "A": "Phương pháp chuyên ngành và liên ngành",
+    "B": "Phân tích văn bản kết hợp nghiên cứu hoạt động thực tiễn",
+    "C": "Kết hợp phương pháp lôgíc với phương pháp lịch sử",
+    "D": "Phương pháp điều tra xã hội học"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-07-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Tác phẩm “Đường Kách mệnh” (1927) tập hợp những bài giảng của Nguyễn Ái Quốc cho các lớp huấn luyện cán bộ tại đâu?",
+   "options": {
+    "A": "Hương Cảng (Trung Quốc)",
+    "B": "Thượng Hải (Trung Quốc)",
+    "C": "Quảng Châu (Trung Quốc)",
+    "D": "Mátxcơva (Liên Xô)"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-08",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Nội dung nào sau đây thuộc ý nghĩa “góp phần nâng cao năng lực tư duy lý luận” của việc học tập môn Tư tưởng Hồ Chí Minh?",
+   "options": {
+    "A": "Trang bị tri thức khoa học, biết vận dụng tư tưởng Hồ Chí Minh vào giải quyết các vấn đề cuộc sống",
+    "B": "Hiểu biết sâu sắc và toàn diện về cuộc đời và sự nghiệp của Hồ Chí Minh",
+    "C": "Xây dựng phong cách tư duy, phong cách diễn đạt, phong cách ứng xử",
+    "D": "Nâng cao lòng tự hào về đất nước, về chế độ xã hội chủ nghĩa, về Đảng"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-08-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụm từ nào hoàn thành tên ý nghĩa thứ hai của việc học tập môn học: “Giáo dục và định hướng thực hành đạo đức cách mạng, củng cố niềm tin khoa học gắn liền với trau dồi …, bồi dưỡng lòng yêu nước”?",
+   "options": {
+    "A": "năng lực tư duy lý luận",
+    "B": "phong cách công tác",
+    "C": "bản lĩnh chính trị",
+    "D": "tình cảm cách mạng"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-09",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Ý nghĩa nào của việc học tập môn Tư tưởng Hồ Chí Minh giúp người học xây dựng phong cách tư duy, phong cách diễn đạt, phong cách làm việc, phong cách ứng xử?",
+   "options": {
+    "A": "Giáo dục và định hướng thực hành đạo đức cách mạng",
+    "B": "Kế thừa và phát triển tư tưởng của Người trong điều kiện mới",
+    "C": "Góp phần nâng cao năng lực tư duy lý luận",
+    "D": "Xây dựng, rèn luyện phương pháp và phong cách công tác"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-09-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: người học vận dụng kiến thức đã học vào việc xây dựng phương pháp học tập, tu dưỡng, rèn luyện phù hợp với “…”?",
+   "options": {
+    "A": "xu thế chung của cách mạng thế giới",
+    "B": "trọng điểm của từng giai đoạn",
+    "C": "điều kiện cụ thể của bản thân",
+    "D": "điều kiện lịch sử mới của đất nước"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-11",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụm từ nào hoàn thành lời kêu gọi của Đại hội II của Đảng (tháng 2/1951): “Toàn Đảng hãy ra sức học tập đường lối chính trị, … của Hồ Chủ tịch”?",
+   "options": {
+    "A": "tác phong và đạo đức cách mạng",
+    "B": "tư tưởng, đạo đức, tác phong",
+    "C": "tư tưởng và lý luận cách mạng",
+    "D": "tư tưởng, đạo đức, phong cách"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-11-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Đại hội nào của Đảng nhấn mạnh: “Đảng phải đặc biệt coi trọng việc tổ chức học tập một cách có hệ thống tư tưởng, đạo đức, tác phong của Chủ tịch Hồ Chí Minh trong toàn Đảng”?",
+   "options": {
+    "A": "Đại hội VI (tháng 12/1986)",
+    "B": "Đại hội IV (tháng 12/1976)",
+    "C": "Đại hội V (tháng 3/1983)",
+    "D": "Đại hội III (tháng 9/1960)"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-12",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Nghị quyết của Đại hội đồng UNESCO khóa 24 (năm 1987) tôn vinh Chủ tịch Hồ Chí Minh bằng danh hiệu nào?",
+   "options": {
+    "A": "Người chiến sĩ lỗi lạc của phong trào cộng sản và công nhân quốc tế",
+    "B": "Anh hùng dân tộc vĩ đại của dân tộc Việt Nam",
+    "C": "Lãnh tụ thiên tài của giai cấp công nhân và nhân dân ta",
+    "D": "Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất của Việt Nam"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-12-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Nghị quyết tôn vinh Chủ tịch Hồ Chí Minh được thông qua tại khóa họp lần thứ 24 của Đại hội đồng UNESCO diễn ra ở đâu?",
+   "options": {
+    "A": "Niu Oóc",
+    "B": "Pari",
+    "C": "Giơnevơ",
+    "D": "Viên"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-13",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Theo giáo trình, môn học Tư tưởng Hồ Chí Minh là một nội dung của chuyên ngành nào?",
+   "options": {
+    "A": "Lịch sử Đảng Cộng sản Việt Nam, thuộc ngành Lịch sử",
+    "B": "Xây dựng Đảng và chính quyền nhà nước, thuộc ngành Khoa học chính trị",
+    "C": "Hồ Chí Minh học, thuộc ngành Khoa học chính trị",
+    "D": "Chủ nghĩa xã hội khoa học, thuộc ngành Triết học"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-13-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: hệ thống quan điểm của Hồ Chí Minh được phản ánh trong những bài nói, bài viết, trong hoạt động cách mạng và trong “…” của Người?",
+   "options": {
+    "A": "tổng kết thực tiễn",
+    "B": "phẩm chất cá nhân",
+    "C": "thực tiễn chỉ đạo",
+    "D": "cuộc sống hằng ngày"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-14",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Vì Hồ Chí Minh thể hiện tư tưởng của mình qua nhiều lĩnh vực như chính trị, triết học, kinh tế, quân sự, văn hóa, nghiên cứu tư tưởng của Người cần sử dụng phương pháp nào?",
+   "options": {
+    "A": "Phương pháp điều tra xã hội học",
+    "B": "Phương pháp chuyên ngành và liên ngành",
+    "C": "Kết hợp phương pháp lôgíc với phương pháp lịch sử",
+    "D": "Phân tích văn bản kết hợp nghiên cứu hoạt động thực tiễn"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-14-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Theo giáo trình, những bài viết, bài nói của Hồ Chí Minh về cơ bản được tập hợp trong bộ sách nào?",
+   "options": {
+    "A": "Hồ Chí Minh - Biên niên tiểu sử",
+    "B": "Văn kiện Đảng toàn tập",
+    "C": "Hồ Chí Minh: Toàn tập",
+    "D": "Chủ tịch Hồ Chí Minh - Tiểu sử sự nghiệp"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-15",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Theo giáo trình, phương pháp luận Hồ Chí Minh lấy phương pháp luận nào làm cơ sở?",
+   "options": {
+    "A": "Chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử Mác - Lênin",
+    "B": "Phương pháp luận thực chứng của khoa học xã hội phương Tây",
+    "C": "Phép biện chứng duy tâm trong triết học cổ điển Đức",
+    "D": "Tư tưởng “trung dung” và lối tư duy biện chứng của Nho giáo"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-15-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Theo giáo trình, phương pháp luận Hồ Chí Minh chỉ đạo suy nghĩ và hành động nhằm “cuối cùng đi đến” mục tiêu nào?",
+   "options": {
+    "A": "Giải phóng giai cấp",
+    "B": "Giải phóng con người",
+    "C": "Giải phóng xã hội",
+    "D": "Giải phóng dân tộc"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-16",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: môn học góp phần củng cố cho sinh viên lập trường, quan điểm cách mạng trên nền tảng chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh; kiên định mục tiêu “…”?",
+   "options": {
+    "A": "độc lập, tự do, dân chủ",
+    "B": "giải phóng dân tộc, giải phóng giai cấp",
+    "C": "độc lập dân tộc và chủ nghĩa xã hội",
+    "D": "hòa bình, hữu nghị, hợp tác"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-16-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: sinh viên tích cực, chủ động đấu tranh phê phán những quan điểm sai trái để “…” của chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh?",
+   "options": {
+    "A": "nắm vững bản chất cách mạng và khoa học",
+    "B": "kế thừa di sản quý báu",
+    "C": "bảo vệ sự trong sáng",
+    "D": "vận dụng và phát triển sáng tạo"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-17",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Theo giáo trình, nghiên cứu môn học Tư tưởng Hồ Chí Minh góp phần rèn luyện đạo đức của sinh viên như thế nào?",
+   "options": {
+    "A": "Biết vận dụng tư tưởng Hồ Chí Minh vào giải quyết các vấn đề trong cuộc sống",
+    "B": "Xây dựng phương pháp học tập phù hợp với điều kiện cụ thể của bản thân",
+    "C": "Thực hành đạo đức cách mạng, chống chủ nghĩa cá nhân, sống có ích cho xã hội",
+    "D": "Hình thành năng lực, phương pháp làm việc, niềm tin và lập trường cách mạng"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-17-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: thông qua môn học, sinh viên thường xuyên tu dưỡng, rèn luyện bản thân mình theo “…”?",
+   "options": {
+    "A": "trung với nước, hiếu với dân",
+    "B": "cần, kiệm, liêm, chính, chí công vô tư",
+    "C": "tư tưởng, đạo đức, phong cách Hồ Chí Minh",
+    "D": "tinh thần quốc tế trong sáng"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-18",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Theo giáo trình, phương châm “Dĩ bất biến, ứng vạn biến” được Hồ Chí Minh vận dụng như thế nào trong giai đoạn 1945 - 1946?",
+   "options": {
+    "A": "Giữ vững mục tiêu độc lập dân tộc, tự do, ấm no, hạnh phúc bằng các sách lược linh hoạt, mềm dẻo",
+    "B": "Điều chỉnh mục tiêu đấu tranh theo sự thay đổi của tương quan lực lượng",
+    "C": "Lựa chọn nguyên tắc hoạt động phù hợp với lợi ích trước mắt của từng thời điểm",
+    "D": "Kiên trì kế hoạch đã định, không điều chỉnh sách lược trước diễn biến của tình hình"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-18-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Năm 1946, trước khi sang Pháp, Chủ tịch Hồ Chí Minh căn dặn ai câu “Dĩ bất biến, ứng vạn biến”?",
+   "options": {
+    "A": "Cụ Bùi Bằng Đoàn",
+    "B": "Đồng chí Võ Nguyên Giáp",
+    "C": "Đồng chí Trường Chinh",
+    "D": "Cụ Huỳnh Thúc Kháng"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-19",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụm từ nào hoàn thành vế cuối khái niệm tư tưởng Hồ Chí Minh của Đại hội XI: tư tưởng Hồ Chí Minh “…”?",
+   "options": {
+    "A": "mãi mãi soi đường cho sự nghiệp cách mạng của nhân dân ta giành thắng lợi",
+    "B": "đã dẫn dắt chúng ta trên mỗi chặng đường xây dựng đất nước",
+    "C": "là ngọn cờ thắng lợi của cách mạng Việt Nam",
+    "D": "là sức mạnh tập hợp và đoàn kết toàn dân tộc"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-c1-19-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Khái niệm tư tưởng Hồ Chí Minh nêu trong giáo trình do Đại hội đại biểu toàn quốc lần thứ XI của Đảng đưa ra vào năm nào?",
+   "options": {
+    "A": "Năm 2006",
+    "B": "Năm 2001",
+    "C": "Năm 2011",
+    "D": "Năm 2016"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 1
+  },
+  {
+   "id": "thay1-ts-08",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cuối tháng 8/1945, Chủ tịch Hồ Chí Minh soạn thảo bản Tuyên ngôn Độc lập tại đâu?",
+   "options": {
+    "A": "Nhà số 48 phố Hàng Ngang, Hà Nội",
+    "B": "Nhà số 5D phố Hàm Long, Hà Nội",
+    "C": "Đình Tân Trào, Sơn Dương, Tuyên Quang",
+    "D": "Hang Cốc Bó, Pác Bó, Cao Bằng"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-08-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Bản Tuyên ngôn Độc lập năm 1945 mở đầu bằng câu trích từ văn kiện nào?",
+   "options": {
+    "A": "Hiến pháp năm 1787 của nước Mỹ",
+    "B": "Tuyên ngôn Độc lập năm 1776 của nước Mỹ",
+    "C": "Tuyên ngôn của Đảng Cộng sản năm 1848",
+    "D": "Tuyên ngôn Nhân quyền và Dân quyền năm 1791 của Cách mạng Pháp"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-01",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Chủ tịch Hồ Chí Minh sinh ngày 19/5/1890 tại địa danh nào?",
+   "options": {
+    "A": "Làng Kim Liên (làng Sen), xã Kim Liên, huyện Nam Đàn – quê nội",
+    "B": "Làng Hoàng Trù (làng Chùa), xã Kim Liên, huyện Hưng Nguyên – quê ngoại",
+    "C": "Làng Hoàng Trù (làng Chùa), xã Kim Liên, huyện Nam Đàn – quê ngoại",
+    "D": "Làng Kim Liên (làng Sen), xã Kim Liên, huyện Thanh Chương – quê nội"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-01-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Tên khai sinh của Chủ tịch Hồ Chí Minh là gì?",
+   "options": {
+    "A": "Nguyễn Sinh Khiêm",
+    "B": "Nguyễn Sinh Huy",
+    "C": "Nguyễn Tất Thành",
+    "D": "Nguyễn Sinh Cung"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-02",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cụ Nguyễn Sinh Sắc, thân sinh của Chủ tịch Hồ Chí Minh, đỗ Phó bảng vào năm nào?",
+   "options": {
+    "A": "1906",
+    "B": "1894",
+    "C": "1901",
+    "D": "1909"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-02-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Năm 1909, cụ Nguyễn Sinh Sắc được bổ nhiệm làm Tri huyện ở huyện nào?",
+   "options": {
+    "A": "Tuy Phước (Bình Định)",
+    "B": "An Nhơn (Bình Định)",
+    "C": "Bình Khê (Bình Định)",
+    "D": "Bồng Sơn (Bình Định)"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-03",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Nguyễn Tất Thành rời bến cảng Nhà Rồng ra đi tìm đường cứu nước trên con tàu nào, vào ngày nào?",
+   "options": {
+    "A": "Tàu Admiral Kersaint, ngày 5/6/1911",
+    "B": "Tàu Amiral Latouche-Tréville, ngày 19/5/1911",
+    "C": "Tàu Amiral Latouche-Tréville, ngày 5/6/1911",
+    "D": "Tàu Amiral Latouche-Tréville, ngày 6/5/1911"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-03-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Khi xin làm phụ bếp trên tàu năm 1911, Nguyễn Tất Thành lấy tên là gì?",
+   "options": {
+    "A": "Văn Ba",
+    "B": "Tống Văn Sơ",
+    "C": "Nguyễn Ái Quốc",
+    "D": "Lý Thụy"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-04",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Ngày 18/6/1919, Nguyễn Ái Quốc gửi bản “Yêu sách của nhân dân An Nam” tới hội nghị nào?",
+   "options": {
+    "A": "Hội nghị Quốc tế Nông dân",
+    "B": "Đại hội V Quốc tế Cộng sản",
+    "C": "Hội nghị Vécxây",
+    "D": "Đại hội Tua của Đảng Xã hội Pháp"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-04-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Tháng 7/1920, Nguyễn Ái Quốc đọc tác phẩm nào của V.I. Lênin?",
+   "options": {
+    "A": "Chủ nghĩa duy vật và chủ nghĩa kinh nghiệm phê phán",
+    "B": "Bệnh ấu trĩ “tả khuynh” trong phong trào cộng sản",
+    "C": "Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa",
+    "D": "Chủ nghĩa đế quốc, giai đoạn tột cùng của chủ nghĩa tư bản"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-05",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Cuối tháng 1/1941, sau 30 năm hoạt động ở nước ngoài, Nguyễn Ái Quốc trở về nước, đặt chân đến địa danh nào?",
+   "options": {
+    "A": "Pác Bó (Hà Quảng, Cao Bằng)",
+    "B": "Lũng Cú (Đồng Văn, Hà Giang)",
+    "C": "Tân Trào (Sơn Dương, Tuyên Quang)",
+    "D": "Pác Bó (Trùng Khánh, Cao Bằng)"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-05-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Hội nghị Trung ương 8 (5/1941) do Nguyễn Ái Quốc chủ trì đã quyết định thành lập tổ chức nào?",
+   "options": {
+    "A": "Mặt trận Dân chủ Đông Dương",
+    "B": "Mặt trận Phản đế Đông Dương",
+    "C": "Mặt trận Liên Việt",
+    "D": "Mặt trận Việt Minh"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-06",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Người bắt đầu sử dụng tên Hồ Chí Minh vào thời điểm nào?",
+   "options": {
+    "A": "Tháng 8/1942, khi sang Trung Quốc tranh thủ sự giúp đỡ",
+    "B": "Tháng 2/1941, khi về sống và làm việc tại Pác Bó",
+    "C": "Tháng 6/1925, khi lập Hội Việt Nam Cách mạng Thanh niên",
+    "D": "Tháng 9/1945, khi đọc bản Tuyên ngôn Độc lập"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-06-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Tập thơ Người viết trong thời gian bị chính quyền Tưởng Giới Thạch giam giữ (1942 - 1943) là tập thơ nào?",
+   "options": {
+    "A": "Nhật ký trong tù",
+    "B": "Đường Kách mệnh",
+    "C": "Con rồng tre",
+    "D": "Bản án chế độ thực dân Pháp"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-07",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Chủ tịch Hồ Chí Minh từ trần vào ngày nào?",
+   "options": {
+    "A": "2/9/1945",
+    "B": "3/9/1969",
+    "C": "2/9/1969",
+    "D": "19/5/1969"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay1-ts-07-b",
+   "exams": [
+    "Giải Mã Bức Tranh"
+   ],
+   "question": "Chủ tịch Hồ Chí Minh bắt đầu viết bản Di chúc vào năm nào?",
+   "options": {
+    "A": "1966",
+    "B": "1969",
+    "C": "1968",
+    "D": "1965"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-01",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Tất Thành lấy tên Văn Ba, làm phụ bếp trên tàu Amiral Latouche Tréville, ra đi tìm đường cứu nước.",
+   "options": {
+    "A": "1909",
+    "B": "1912",
+    "C": "1911",
+    "D": "1910"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-02",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Người đến nơi đặt tượng Nữ thần Tự Do ở Mỹ, ghi lại suy ngẫm về sự bất bình đẳng giữa các chủng tộc.",
+   "options": {
+    "A": "1911",
+    "B": "1914",
+    "C": "1912",
+    "D": "1910"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-03",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Người từ Anh trở lại Pháp, bắt đầu tham gia phong trào công nhân Pháp đấu tranh chống chủ nghĩa thực dân.",
+   "options": {
+    "A": "1917",
+    "B": "1916",
+    "C": "1914",
+    "D": "1918"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-04",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc thay mặt những người Việt Nam yêu nước tại Pháp gửi Yêu sách của nhân dân An Nam tới Hội nghị Vécxây.",
+   "options": {
+    "A": "1922",
+    "B": "1918",
+    "C": "1921",
+    "D": "1919"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-05",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm đánh dấu bước ngoặt quyết định trong tư tưởng Hồ Chí Minh: từ chủ nghĩa yêu nước đến với chủ nghĩa Mác – Lênin.",
+   "options": {
+    "A": "1918",
+    "B": "1917",
+    "C": "1922",
+    "D": "1920"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-06",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc cùng các nhà cách mạng thuộc địa thành lập Hội Liên hiệp các dân tộc thuộc địa tại Pháp.",
+   "options": {
+    "A": "1918",
+    "B": "1920",
+    "C": "1924",
+    "D": "1921"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-07",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm ra đời vở kịch trào phúng \"Con rồng tre\", vạch trần bản chất bù nhìn của vua Khải Định.",
+   "options": {
+    "A": "1925",
+    "B": "1920",
+    "C": "1922",
+    "D": "1919"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-08",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc dự Đại hội lần thứ nhất Quốc tế Nông dân và được bầu vào Đoàn Chủ tịch.",
+   "options": {
+    "A": "1920",
+    "B": "1924",
+    "C": "1923",
+    "D": "1925"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-09",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm thành lập tổ chức tiền thân quan trọng nhất chuẩn bị cho sự ra đời của Đảng, có cơ quan ngôn luận là báo Thanh niên.",
+   "options": {
+    "A": "1925",
+    "B": "1924",
+    "C": "1926",
+    "D": "1922"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-10",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm xuất bản tác phẩm Đường cách mệnh, tập hợp các bài giảng của Nguyễn Ái Quốc tại các lớp huấn luyện ở Quảng Châu.",
+   "options": {
+    "A": "1930",
+    "B": "1925",
+    "C": "1924",
+    "D": "1927"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-11",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc chủ trì hội nghị chấm dứt cuộc khủng hoảng về đường lối cứu nước và tổ chức lãnh đạo cách mạng Việt Nam.",
+   "options": {
+    "A": "1927",
+    "B": "1931",
+    "C": "1930",
+    "D": "1932"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-12",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Người trở lại Liên Xô, vào học Trường Quốc tế Lênin.",
+   "options": {
+    "A": "1934",
+    "B": "1935",
+    "C": "1932",
+    "D": "1937"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-13",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Người sử dụng bút danh Lin, dự Đại hội VII Quốc tế Cộng sản với tư cách đại biểu tư vấn.",
+   "options": {
+    "A": "1936",
+    "B": "1932",
+    "C": "1935",
+    "D": "1938"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-14",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc gửi thư cho lãnh đạo Quốc tế Cộng sản xin về nước hoạt động, rồi rời Liên Xô sang Trung Quốc.",
+   "options": {
+    "A": "1937",
+    "B": "1938",
+    "C": "1935",
+    "D": "1939"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-15",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc trở về Tổ quốc, trực tiếp lãnh đạo cách mạng Việt Nam.",
+   "options": {
+    "A": "1941",
+    "B": "1943",
+    "C": "1938",
+    "D": "1944"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-16",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Cách mạng Tháng Mười Nga thành công, ảnh hưởng sâu sắc tới nhận thức của Người về con đường giải phóng dân tộc.",
+   "options": {
+    "A": "1918",
+    "B": "1917",
+    "C": "1920",
+    "D": "1919"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-17",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc dự Đại hội ở thành phố Tua, bỏ phiếu tán thành Quốc tế Cộng sản, tham gia thành lập Đảng Cộng sản Pháp.",
+   "options": {
+    "A": "1921",
+    "B": "1919",
+    "C": "1918",
+    "D": "1920"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-18",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm báo Le Paria (Người cùng khổ) ra số đầu tiên, do Nguyễn Ái Quốc làm chủ nhiệm kiêm chủ bút.",
+   "options": {
+    "A": "1922",
+    "B": "1925",
+    "C": "1921",
+    "D": "1923"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-19",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc phát biểu tại Đại hội V Quốc tế Cộng sản về mối quan hệ giữa cách mạng vô sản và cách mạng thuộc địa.",
+   "options": {
+    "A": "1927",
+    "B": "1924",
+    "C": "1922",
+    "D": "1923"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-20",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc từ Liên Xô đến Quảng Châu (Trung Quốc) với tên gọi Lý Thụy.",
+   "options": {
+    "A": "1924",
+    "B": "1926",
+    "C": "1922",
+    "D": "1923"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-21",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm tác phẩm Bản án chế độ thực dân Pháp được xuất bản lần đầu tiên ở Pari.",
+   "options": {
+    "A": "1925",
+    "B": "1927",
+    "C": "1924",
+    "D": "1928"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-22",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc từ châu Âu sang Thái Lan (Xiêm), hoạt động trong phong trào Việt kiều với tên gọi Thầu Chín.",
+   "options": {
+    "A": "1927",
+    "B": "1928",
+    "C": "1926",
+    "D": "1925"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-23",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm ở Việt Nam xuất hiện ba tổ chức cộng sản.",
+   "options": {
+    "A": "1929",
+    "B": "1932",
+    "C": "1928",
+    "D": "1927"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-24",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc bị chính quyền Anh bắt giam ở Hồng Kông (vụ án Tống Văn Sơ).",
+   "options": {
+    "A": "1932",
+    "B": "1933",
+    "C": "1931",
+    "D": "1930"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-25",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc đến Côn Minh (Trung Quốc), cuối năm về gần biên giới Việt – Trung, liên lạc với Trung ương Đảng.",
+   "options": {
+    "A": "1940",
+    "B": "1937",
+    "C": "1943",
+    "D": "1939"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-26",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm thành lập Mặt trận Việt Nam Độc lập đồng minh (Việt Minh) theo sáng kiến của Nguyễn Ái Quốc.",
+   "options": {
+    "A": "1944",
+    "B": "1939",
+    "C": "1941",
+    "D": "1943"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-27",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của V.I. Lênin.",
+   "options": {
+    "A": "1922",
+    "B": "1920",
+    "C": "1917",
+    "D": "1921"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-28",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Chọn năm đúng cho mốc sau: Năm Nguyễn Ái Quốc chủ trì Hội nghị Trung ương tại Pác Bó, khẳng định: “Trong lúc này quyền lợi dân tộc giải phóng cao hơn hết thảy”.",
+   "options": {
+    "A": "1939",
+    "B": "1941",
+    "C": "1938",
+    "D": "1942"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay2-final",
+   "exams": [
+    "Người đi tìm hình của nước"
+   ],
+   "question": "Con tàu đã về đến Tổ quốc. Nhưng hình của nước (bản đồ Việt Nam) đang thiếu gì?",
+   "options": {
+    "A": "Quần đảo Hoàng Sa và đảo Phú Quốc",
+    "B": "Quần đảo Hoàng Sa và quần đảo Trường Sa",
+    "C": "Đảo Phú Quốc và Côn Đảo",
+    "D": "Quần đảo Trường Sa và Côn Đảo"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay3-mattham-01",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Năm 1919, thay mặt những người Việt Nam yêu nước, Hồ Chí Minh gửi tới Hội nghị Vécxây văn kiện nào?",
+   "options": {
+    "A": "Bản án chế độ thực dân Pháp",
+    "B": "Bản Yêu sách của nhân dân An Nam",
+    "C": "Tuyên ngôn của Hội Liên hiệp thuộc địa",
+    "D": "Chánh cương vắn tắt của Đảng"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-mattham-02",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Hồ Chí Minh căn cứ vào những bản tuyên ngôn nào để khẳng định quyền bình đẳng, quyền sống, quyền sung sướng và quyền tự do của các dân tộc?",
+   "options": {
+    "A": "Tuyên ngôn của Hội Liên hiệp thuộc địa năm 1921 và Tuyên ngôn độc lập của Mỹ năm 1776",
+    "B": "Tuyên ngôn nhân quyền và dân quyền của Pháp năm 1791 và Tuyên ngôn của Đảng Cộng sản năm 1848",
+    "C": "Tuyên ngôn độc lập của Mỹ năm 1776 và Tuyên ngôn nhân quyền và dân quyền của Pháp năm 1791",
+    "D": "Tuyên ngôn của Đảng Cộng sản năm 1848 và Tuyên ngôn độc lập của Mỹ năm 1776"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-mattham-03",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Chân lý “Không có gì quý hơn độc lập, tự do” được Hồ Chí Minh nêu ra trong văn kiện nào?",
+   "options": {
+    "A": "Di chúc (năm 1969)",
+    "B": "Lời kêu gọi toàn quốc kháng chiến (19/12/1946)",
+    "C": "Tuyên ngôn độc lập (2/9/1945)",
+    "D": "Lời kêu gọi đồng bào và chiến sĩ cả nước (17/7/1966)"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-mattham-04",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Câu “Nước độc lập mà dân không hưởng hạnh phúc tự do, thì độc lập cũng chẳng có nghĩa lý gì” thể hiện quan điểm nào của Hồ Chí Minh?",
+   "options": {
+    "A": "Độc lập dân tộc phải là nền độc lập thật sự, hoàn toàn và triệt để",
+    "B": "Độc lập dân tộc gắn liền với thống nhất và toàn vẹn lãnh thổ",
+    "C": "Độc lập dân tộc phải gắn liền với tự do, hạnh phúc của nhân dân",
+    "D": "Độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm của các dân tộc"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-mattham-05",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Câu “Đồng bào Nam Bộ là dân nước Việt Nam. Sông có thể cạn, núi có thể mòn, song chân lý đó không bao giờ thay đổi” thể hiện quan điểm nào của Hồ Chí Minh?",
+   "options": {
+    "A": "Độc lập dân tộc gắn liền với thống nhất và toàn vẹn lãnh thổ",
+    "B": "Độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm của các dân tộc",
+    "C": "Độc lập dân tộc phải gắn liền với tự do, hạnh phúc của nhân dân",
+    "D": "Độc lập dân tộc phải là nền độc lập thật sự, hoàn toàn và triệt để"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-mattham-06",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Nhận định: độc lập mà không có quyền tự quyết về ngoại giao, không có quân đội riêng, không có nền tài chính riêng thì chẳng có ý nghĩa gì, thể hiện quan điểm nào của Hồ Chí Minh?",
+   "options": {
+    "A": "Độc lập dân tộc phải là nền độc lập thật sự, hoàn toàn và triệt để",
+    "B": "Độc lập dân tộc gắn liền với thống nhất và toàn vẹn lãnh thổ",
+    "C": "Độc lập dân tộc phải gắn liền với tự do, hạnh phúc của nhân dân",
+    "D": "Độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm của các dân tộc"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-mattham-07",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Câu “Không! Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ” trích từ văn kiện nào?",
+   "options": {
+    "A": "Thư gửi đồng bào Nam Bộ (năm 1946)",
+    "B": "Lời kêu gọi toàn quốc kháng chiến (19/12/1946)",
+    "C": "Tuyên ngôn độc lập (2/9/1945)",
+    "D": "Lời kêu gọi Liên hợp quốc (năm 1946)"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-mattham-08",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Trong Chánh cương vắn tắt của Đảng (năm 1930), Hồ Chí Minh xác định mục tiêu chính trị của Đảng là gì?",
+   "options": {
+    "A": "Bỏ sưu thuế cho dân cày nghèo, thi hành luật ngày làm 8 giờ",
+    "B": "Đánh đổ đế quốc chủ nghĩa Pháp và bọn phong kiến, làm cho nước Nam được hoàn toàn độc lập",
+    "C": "Thâu hết ruộng đất của đế quốc chủ nghĩa làm của công, chia cho dân cày nghèo",
+    "D": "Thủ tiêu hết các thứ quốc trái, thâu hết sản nghiệp lớn của tư bản đế quốc"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-camap-01",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Luận điệu của thực dân: “Nước Pháp mang sứ mệnh khai hóa văn minh tới Đông Dương.” Tác phẩm nào của Nguyễn Ái Quốc vạch trần bản chất thật đằng sau chiêu bài “khai hóa văn minh” của thực dân Pháp?",
+   "options": {
+    "A": "Con đường dẫn tôi đến chủ nghĩa Lênin",
+    "B": "Bản án chế độ thực dân Pháp",
+    "C": "Chánh cương vắn tắt của Đảng",
+    "D": "Đường Kách mệnh"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-camap-02",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Luận điệu của thực dân: “Chính quyền thuộc địa mở đại lý rượu và thuốc phiện để phục vụ nhu cầu của dân bản xứ.” Theo Nguyễn Ái Quốc, thực dân đầu độc nhân dân An Nam bằng những thứ gì để dễ bề bóc lột?",
+   "options": {
+    "A": "Rượu và thuốc phiện",
+    "B": "Muối và thuế thân",
+    "C": "Sưu dịch và thuế điền",
+    "D": "Phu phen và tạp dịch"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-camap-03",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Luận điệu của thực dân: “Trường học ở thuộc địa đã đủ cho người bản xứ, học nhiều chỉ thêm nguy hiểm.” Nguyễn Ái Quốc gọi chính sách giáo dục, văn hóa của thực dân ở thuộc địa là gì?",
+   "options": {
+    "A": "Chính sách chia để trị",
+    "B": "Chính sách “dùng người Việt trị người Việt”",
+    "C": "Chính sách đồng hóa",
+    "D": "Chính sách ngu dân"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-camap-04",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Luận điệu của thực dân: “Chế độ thuộc địa được lập ra để bảo hộ người bản xứ.” Theo Hồ Chí Minh, “Chế độ thực dân, tự bản thân nó, đã là …” điều gì?",
+   "options": {
+    "A": "một hành động bạo lực của kẻ mạnh đối với kẻ yếu rồi",
+    "B": "con rắn độc có nọc độc tập trung ở các thuộc địa",
+    "C": "một con đỉa có một cái vòi bám vào giai cấp vô sản",
+    "D": "cuộc “cách mệnh không đến nơi” của giai cấp tư sản"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-camap-05",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Luận điệu của thực dân: “Được sang Pháp bảo vệ chính quốc là một vinh dự lớn của người bản xứ.” Trong Bản án chế độ thực dân Pháp, Nguyễn Ái Quốc gọi việc bắt người thuộc địa sang làm bia đỡ đạn ở chiến trường châu Âu là gì?",
+   "options": {
+    "A": "Thuế điền",
+    "B": "Thuế muối",
+    "C": "Thuế thân",
+    "D": "Thuế máu"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-camap-06",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Luận điệu của thực dân: “Ở thuộc địa, xung đột chủ yếu chỉ là chuyện giàu nghèo trong nội bộ người bản xứ.” Đầu thế kỷ XX, mâu thuẫn mới nào trong xã hội Việt Nam đòi hỏi phải đặt nhiệm vụ giải phóng dân tộc lên hàng đầu?",
+   "options": {
+    "A": "Mâu thuẫn giữa giai cấp tư sản với giai cấp vô sản ở chính quốc",
+    "B": "Mâu thuẫn giữa giai cấp công nhân Việt Nam với giai cấp tư sản",
+    "C": "Mâu thuẫn giữa toàn thể nhân dân Việt Nam với thực dân Pháp",
+    "D": "Mâu thuẫn giữa giai cấp nông dân với địa chủ phong kiến"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dieuhau-01",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Xuất phát từ một nước thuộc địa, Hồ Chí Minh đặt nhiệm vụ nào lên hàng đầu?",
+   "options": {
+    "A": "Chống phong kiến, mang lại ruộng đất cho nông dân",
+    "B": "Thực hiện khẩu hiệu “người cày có ruộng”",
+    "C": "Xóa bỏ tàn tích của chế độ xã hội cũ",
+    "D": "Chống đế quốc, giải phóng dân tộc"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dieuhau-02",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, ở Việt Nam và các nước thuộc địa, con đường giải phóng phải đi theo trình tự nào?",
+   "options": {
+    "A": "Giải phóng giai cấp – giải phóng dân tộc – giải phóng xã hội – giải phóng con người",
+    "B": "Giải phóng xã hội – giải phóng dân tộc – giải phóng giai cấp – giải phóng con người",
+    "C": "Giải phóng giai cấp – giải phóng xã hội – giải phóng dân tộc – giải phóng con người",
+    "D": "Giải phóng dân tộc – giải phóng xã hội – giải phóng giai cấp – giải phóng con người"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dieuhau-03",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Nguyễn Ái Quốc nhận xét chủ trương dựa vào Nhật để đánh Pháp của Phan Bội Châu như thế nào?",
+   "options": {
+    "A": "Chẳng khác gì “đưa hổ cửa trước, rước beo cửa sau”",
+    "B": "Chẳng khác gì “xin giặc rủ lòng thương”",
+    "C": "Chẳng khác gì cuộc “cách mệnh không đến nơi”",
+    "D": "Chẳng khác gì “đánh chết rắn đằng đuôi”"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dieuhau-04",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Nguyễn Ái Quốc nhận xét chủ trương dựa vào Pháp để cải lương của Phan Châu Trinh như thế nào?",
+   "options": {
+    "A": "Chẳng khác gì cuộc “cách mệnh không đến nơi”",
+    "B": "Chẳng khác gì “xin giặc rủ lòng thương”",
+    "C": "Chẳng khác gì “đánh chết rắn đằng đuôi”",
+    "D": "Chẳng khác gì “đưa hổ cửa trước, rước beo cửa sau”"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dieuhau-05",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Vì sao Hồ Chí Minh không chọn con đường cách mạng tư sản?",
+   "options": {
+    "A": "Vì đó là “cách mệnh không đến nơi”: trong thì tước lục công nông, ngoài thì áp bức thuộc địa",
+    "B": "Vì các cuộc khởi nghĩa vũ trang dưới ngọn cờ “Cần Vương” cuối cùng đều thất bại",
+    "C": "Vì các phong trào Đông Du và Duy Tân theo khuynh hướng dân chủ tư sản đều thất bại",
+    "D": "Vì Quốc tế Cộng sản cho rằng cách mạng thuộc địa phải phụ thuộc vào cách mạng chính quốc"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dieuhau-06",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Năm 1917, sự kiện nào ảnh hưởng sâu sắc tới Hồ Chí Minh trong việc lựa chọn con đường cứu nước?",
+   "options": {
+    "A": "Chiến tranh thế giới thứ nhất kết thúc",
+    "B": "Hội nghị Vécxây được triệu tập",
+    "C": "Quốc tế Cộng sản được thành lập",
+    "D": "Cách mạng Tháng Mười Nga thắng lợi"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dieuhau-07",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Sự kiện nào giúp Hồ Chí Minh tìm thấy con đường cứu nước, giải phóng dân tộc: con đường cách mạng vô sản?",
+   "options": {
+    "A": "Đọc bản Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của V.I. Lênin (năm 1920)",
+    "B": "Thành lập Hội Việt Nam Cách mạng Thanh niên, ra báo Thanh niên (năm 1925)",
+    "C": "Gửi bản Yêu sách của nhân dân An Nam tới Hội nghị Vécxây (năm 1919)",
+    "D": "Tham gia phong trào công nhân Pháp đấu tranh chống chủ nghĩa thực dân (năm 1917)"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dieuhau-08",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Cụm từ nào hoàn thành câu của Hồ Chí Minh: “Muốn cứu nước và giải phóng dân tộc không có con đường nào khác con đường …”?",
+   "options": {
+    "A": "cách mạng dân tộc dân chủ nhân dân",
+    "B": "cách mạng xã hội chủ nghĩa",
+    "C": "cách mạng vô sản",
+    "D": "cách mạng tư sản dân quyền"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dieuhau-09",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, “Trong thế giới bây giờ chỉ có …” nào “là đã thành công, và thành công đến nơi”?",
+   "options": {
+    "A": "cách mệnh Nga",
+    "B": "cách mệnh Mỹ",
+    "C": "cách mệnh Tân Hợi",
+    "D": "cách mệnh Pháp"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-bachtuoc-01",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Trong tác phẩm Đường Kách mệnh (1927), câu “Dân khí mạnh thì quân lính nào, súng ống nào cũng không chống lại nổi” nhấn mạnh điều gì?",
+   "options": {
+    "A": "Vai trò lãnh đạo quyết định của Đảng cách mệnh",
+    "B": "Vị trí của công nông là người chủ, là gốc cách mệnh",
+    "C": "Sức mạnh to lớn của quần chúng nhân dân khi được giác ngộ, tập hợp",
+    "D": "Sự liên lạc với các dân tộc bị áp bức và vô sản mọi nơi"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-bachtuoc-02",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Trong tác phẩm Đường Kách mệnh, những ai được xem là “bầu bạn cách mệnh” của công nông?",
+   "options": {
+    "A": "Công nhân và dân cày nghèo",
+    "B": "Học trò, nhà buôn nhỏ, điền chủ nhỏ",
+    "C": "Phú nông, trung, tiểu địa chủ",
+    "D": "Tư sản mại bản và đại địa chủ"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-bachtuoc-03",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Trong tác phẩm Đường Kách mệnh (1927), Hồ Chí Minh khẳng định cách mệnh trước hết phải có cái gì?",
+   "options": {
+    "A": "Lực lượng vũ trang",
+    "B": "Mặt trận dân tộc thống nhất",
+    "C": "Khối liên minh công - nông",
+    "D": "Đảng cách mệnh"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-bachtuoc-04",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Cụm từ nào hoàn thành câu trong Đường Kách mệnh: “Đảng có vững cách mệnh mới thành công, cũng như …”?",
+   "options": {
+    "A": "cây phải có gốc, không có gốc thì cây héo",
+    "B": "sông thì có nguồn mới có nước",
+    "C": "người cầm lái có vững thuyền mới chạy",
+    "D": "ngọc càng mài càng sáng"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-bachtuoc-05",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc phải dựa trên lực lượng nào?",
+   "options": {
+    "A": "Liên minh công nhân – nông dân – trí thức, lấy trí thức làm nòng cốt",
+    "B": "Giai cấp vô sản ở chính quốc và các dân tộc bị áp bức",
+    "C": "Đại đoàn kết toàn dân tộc, lấy liên minh công - nông làm nền tảng",
+    "D": "Giai cấp công nhân và đội tiên phong của giai cấp công nhân"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-bachtuoc-06",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Cụm từ nào hoàn thành câu của Hồ Chí Minh: “cách mệnh là việc chung cả dân chúng chứ không phải việc …”?",
+   "options": {
+    "A": "một hai người",
+    "B": "riêng tầng lớp trí thức",
+    "C": "riêng giai cấp công nhân",
+    "D": "riêng các bậc tiền bối"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-bachtuoc-07",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Trong Lời kêu gọi toàn quốc kháng chiến (tháng 12/1946), Hồ Chí Minh kêu gọi ai đứng lên đánh thực dân Pháp?",
+   "options": {
+    "A": "Hễ là người Việt Nam thì phải đứng lên",
+    "B": "Thanh niên, học sinh, sinh viên cả nước",
+    "C": "Đảng viên và cán bộ các cấp",
+    "D": "Giai cấp công nhân và giai cấp nông dân"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-bachtuoc-08",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Sách lược vắn tắt của Đảng (1930), đối với phú nông, trung, tiểu địa chủ và tư sản Việt Nam mà chưa rõ mặt phản cách mạng thì Đảng phải làm gì?",
+   "options": {
+    "A": "Phải thu phục đại bộ phận để làm lực lượng nòng cốt",
+    "B": "Phải liên lạc để lôi kéo họ về phía vô sản giai cấp",
+    "C": "Phải dựa vào họ để làm thổ địa cách mạng",
+    "D": "Phải lợi dụng, ít ra cũng làm cho họ trung lập"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-bachtuoc-09",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Khi xác định lực lượng cách mạng là toàn dân, Hồ Chí Minh lưu ý không được quên công nông là gì?",
+   "options": {
+    "A": "Đội tiên phong của dân tộc",
+    "B": "Người chủ cách mệnh, là gốc cách mệnh",
+    "C": "Lực lượng trung lập cần tranh thủ",
+    "D": "Bạn đồng minh của cách mệnh"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-bachtuoc-10",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, Đảng Cộng sản Việt Nam là đội tiên phong của giai cấp nào?",
+   "options": {
+    "A": "Giai cấp nông dân",
+    "B": "Giai cấp tư sản dân tộc",
+    "C": "Giai cấp công nhân",
+    "D": "Tầng lớp tiểu tư sản"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dia-01",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Trong kháng chiến chống thực dân Pháp, Đảng do Hồ Chí Minh làm lãnh tụ đã đề ra đường lối kháng chiến như thế nào?",
+   "options": {
+    "A": "Kháng chiến lâu dài, toàn dân, toàn diện, tự lực cánh sinh",
+    "B": "Tổng khởi nghĩa, chủ yếu dựa vào lực lượng chính trị",
+    "C": "Chủ động, sáng tạo, giành thắng lợi trước cách mạng chính quốc",
+    "D": "Kết hợp đấu tranh chính trị với đấu tranh nghị trường"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dia-02",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Chủ nghĩa tư bản là một con đỉa có một cái vòi bám vào giai cấp vô sản ở chính quốc và một cái vòi khác bám vào …”?",
+   "options": {
+    "A": "nhân dân các nước phụ thuộc",
+    "B": "giai cấp tư sản ở thuộc địa",
+    "C": "giai cấp nông dân ở chính quốc",
+    "D": "giai cấp vô sản ở thuộc địa"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dia-03",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, muốn giết con đỉa hai vòi thì phải làm gì?",
+   "options": {
+    "A": "Cắt một vòi rồi chờ vòi kia yếu đi",
+    "B": "Cắt vòi bám vào thuộc địa trước",
+    "C": "Đồng thời cắt cả hai vòi",
+    "D": "Cắt vòi bám vào chính quốc trước"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dia-04",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, cách mạng thuộc địa và cách mạng vô sản ở chính quốc có mối quan hệ như thế nào?",
+   "options": {
+    "A": "Cách mạng thuộc địa phụ thuộc vào cách mạng vô sản ở chính quốc",
+    "B": "Cách mạng chính quốc phải thắng lợi trước rồi giúp các thuộc địa",
+    "C": "Hai nhiệm vụ chống đế quốc và chống phong kiến thực hiện đồng thời",
+    "D": "Khăng khít, tác động qua lại lẫn nhau, bình đẳng, không lệ thuộc"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dia-05",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Tuyên ngôn của Hội Liên hiệp thuộc địa viết: “công cuộc giải phóng anh em chỉ có thể thực hiện được bằng …” điều gì?",
+   "options": {
+    "A": "những cải cách của chính quyền thuộc địa",
+    "B": "sự lãnh đạo của Quốc tế Cộng sản",
+    "C": "sự nỗ lực của bản thân anh em",
+    "D": "sự giúp đỡ của giai cấp vô sản chính quốc"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dia-06",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Đại hội VI Quốc tế Cộng sản (năm 1928) nêu quan điểm nào về cách mạng thuộc địa?",
+   "options": {
+    "A": "Công cuộc giải phóng thuộc địa phải bằng sự nỗ lực của bản thân các dân tộc",
+    "B": "Chỉ giải phóng hoàn toàn thuộc địa khi giai cấp vô sản thắng lợi ở các nước tư bản tiên tiến",
+    "C": "Cách mạng thuộc địa có thể giành thắng lợi trước cách mạng vô sản ở chính quốc",
+    "D": "Cách mạng giải phóng dân tộc phải đặt nhiệm vụ chống đế quốc lên hàng đầu"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dia-07",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc ở thuộc địa cần được tiến hành như thế nào?",
+   "options": {
+    "A": "Phụ thuộc vào thắng lợi của cách mạng vô sản ở các nước tư bản tiên tiến",
+    "B": "Thực hiện đồng thời, ngang nhau hai nhiệm vụ chống đế quốc và chống phong kiến",
+    "C": "Chủ động, sáng tạo, có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc",
+    "D": "Tiến hành sau khi giai cấp vô sản ở chính quốc đã giành được chính quyền"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dia-08",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, cách mạng giải phóng dân tộc phải được tiến hành bằng phương pháp nào?",
+   "options": {
+    "A": "Đấu tranh nghị trường",
+    "B": "Bạo lực cách mạng",
+    "C": "Cải cách từng bước",
+    "D": "Thương lượng ngoại giao"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dia-09",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, bạo lực cách mạng là bạo lực của ai và được thực hiện với những lực lượng nào?",
+   "options": {
+    "A": "Bạo lực của quân đội chính quy, với lực lượng vũ trang tập trung",
+    "B": "Bạo lực của quần chúng, với hai lực lượng chính trị và quân sự",
+    "C": "Bạo lực của quần chúng, chỉ dựa vào lực lượng chính trị",
+    "D": "Bạo lực của giai cấp công nhân, với lực lượng tự vệ công nhân"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dia-10",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Tại Đại hội V Quốc tế Cộng sản (1924), Nguyễn Ái Quốc ví việc xem nhẹ vấn đề cách mạng ở thuộc địa như thế nào?",
+   "options": {
+    "A": "Như cuộc “cách mệnh không đến nơi”",
+    "B": "Như “đánh chết rắn đằng đuôi”",
+    "C": "Như “xin giặc rủ lòng thương”",
+    "D": "Như “đưa hổ cửa trước, rước beo cửa sau”"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dia-11",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Trong Cách mạng Tháng Tám năm 1945, nhân dân ta giành chính quyền bằng hình thức nào?",
+   "options": {
+    "A": "Tổng khởi nghĩa, chủ yếu dựa vào lực lượng chính trị, kết hợp với lực lượng vũ trang",
+    "B": "Tổng khởi nghĩa, chủ yếu dựa vào lực lượng vũ trang, kết hợp với lực lượng chính trị",
+    "C": "Đấu tranh chính trị hòa bình, đòi chính quyền thực dân trao trả",
+    "D": "Kháng chiến lâu dài, toàn dân, toàn diện, tự lực cánh sinh"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-dia-12",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Hồ Chí Minh dự báo: khi hàng trăm triệu nhân dân châu Á bị áp bức thức tỉnh, họ có thể làm gì?",
+   "options": {
+    "A": "Phụ thuộc vào sự giúp đỡ của giai cấp vô sản ở các nước chính quốc",
+    "B": "Tham gia cải cách cùng chính quyền thuộc địa để từng bước tự trị",
+    "C": "Giúp đỡ những người anh em ở phương Tây trong nhiệm vụ giải phóng hoàn toàn",
+    "D": "Chờ giai cấp vô sản phương Tây giành thắng lợi rồi mới tự giải phóng"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-01",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, nói một cách tóm tắt, mộc mạc, chủ nghĩa xã hội trước hết nhằm điều gì?",
+   "options": {
+    "A": "Xây dựng nền văn hóa có tính chất dân tộc, khoa học và đại chúng",
+    "B": "Lấy nhà máy, xe lửa, ngân hàng làm của chung, tư liệu sản xuất thuộc về nhân dân",
+    "C": "Xây dựng nền kinh tế phát triển cao với công nghiệp và nông nghiệp hiện đại",
+    "D": "Làm cho nhân dân lao động thoát nạn bần cùng, mọi người có công ăn việc làm, được ấm no và sống một đời hạnh phúc"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-02",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, đặc trưng về chính trị của xã hội xã hội chủ nghĩa là gì?",
+   "options": {
+    "A": "Xã hội do nhân dân làm chủ",
+    "B": "Xã hội có trình độ cao về văn hóa, đạo đức",
+    "C": "Xã hội có nền kinh tế phát triển cao",
+    "D": "Công trình tập thể của nhân dân"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-03",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, đặc trưng về kinh tế của xã hội xã hội chủ nghĩa là gì?",
+   "options": {
+    "A": "Công trình tập thể của nhân dân dưới sự lãnh đạo của Đảng Cộng sản",
+    "B": "Xã hội do nhân dân làm chủ dưới sự lãnh đạo của Đảng Cộng sản trên nền tảng liên minh công - nông",
+    "C": "Xã hội có trình độ phát triển cao về văn hóa và đạo đức, bảo đảm công bằng, hợp lý trong các quan hệ xã hội",
+    "D": "Nền kinh tế phát triển cao dựa trên lực lượng sản xuất hiện đại và chế độ công hữu về tư liệu sản xuất chủ yếu"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-04",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, chủ thể xây dựng chủ nghĩa xã hội là ai?",
+   "options": {
+    "A": "Xã hội có trình độ phát triển cao về văn hóa và đạo đức",
+    "B": "Xã hội do nhân dân lao động làm chủ trên nền tảng liên minh công - nông",
+    "C": "Công trình tập thể của nhân dân dưới sự lãnh đạo của Đảng Cộng sản",
+    "D": "Nền kinh tế phát triển cao dựa trên lực lượng sản xuất hiện đại"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-05",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Cụm từ nào hoàn thành câu của Hồ Chí Minh: “Muốn xây dựng chủ nghĩa xã hội, trước hết cần có …”?",
+   "options": {
+    "A": "những con người xã hội chủ nghĩa",
+    "B": "chế độ công hữu về tư liệu sản xuất",
+    "C": "sức sản xuất phát triển cao",
+    "D": "sự lãnh đạo của Đảng Cộng sản"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-06",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, đặc điểm lớn nhất của thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam là gì?",
+   "options": {
+    "A": "Trải qua giai đoạn phát triển tư bản chủ nghĩa rồi đi thẳng lên chủ nghĩa xã hội như Liên Xô",
+    "B": "Các yếu tố của xã hội cũ tồn tại đan xen bên cạnh các yếu tố của xã hội mới trên mọi lĩnh vực",
+    "C": "Từ một nước nông nghiệp lạc hậu tiến thẳng lên chủ nghĩa xã hội, không phải kinh qua giai đoạn phát triển tư bản chủ nghĩa",
+    "D": "Là thời kỳ cải biến sâu sắc nhất nhưng phức tạp, lâu dài, khó khăn, gian khổ"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-07",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, tính chất của thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam là gì?",
+   "options": {
+    "A": "Cải biến sâu sắc nhất nhưng phức tạp, lâu dài, khó khăn, gian khổ",
+    "B": "Đấu tranh cải tạo, xóa bỏ tàn tích của chế độ xã hội cũ",
+    "C": "Từ một nước nông nghiệp lạc hậu tiến thẳng lên chủ nghĩa xã hội",
+    "D": "Xây phải đi đôi với chống trong mọi lĩnh vực"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-08",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, kẻ địch bên trong mà mỗi người phải đánh thắng khi xây dựng chủ nghĩa xã hội là gì?",
+   "options": {
+    "A": "Chủ nghĩa đế quốc",
+    "B": "Phong kiến tay sai",
+    "C": "Chủ nghĩa thực dân",
+    "D": "Chủ nghĩa cá nhân"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-09",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Trong mối quan hệ giữa độc lập dân tộc và chủ nghĩa xã hội, độc lập dân tộc là gì?",
+   "options": {
+    "A": "Nền tảng tư tưởng và kim chỉ nam cho hành động",
+    "B": "Điều kiện để bảo đảm nền độc lập vững chắc",
+    "C": "Động lực hàng đầu của chủ nghĩa xã hội",
+    "D": "Cơ sở, tiền đề để tiến lên chủ nghĩa xã hội"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-10",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Trong mối quan hệ giữa độc lập dân tộc và chủ nghĩa xã hội, chủ nghĩa xã hội là gì?",
+   "options": {
+    "A": "Nền tảng tư tưởng và kim chỉ nam cho hành động",
+    "B": "Mục tiêu đầu tiên của cách mạng Việt Nam",
+    "C": "Cơ sở, tiền đề để giành độc lập dân tộc",
+    "D": "Điều kiện để bảo đảm nền độc lập dân tộc vững chắc"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-11",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Trong Chánh cương vắn tắt của Đảng (năm 1930), Hồ Chí Minh xác định phương hướng chiến lược của cách mạng Việt Nam là gì?",
+   "options": {
+    "A": "Làm cách mạng tư sản dân quyền rồi bỏ qua thời kỳ tư bổn mà tranh đấu thẳng lên con đường xã hội chủ nghĩa",
+    "B": "Làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản",
+    "C": "Đánh đổ đế quốc chủ nghĩa Pháp và bọn phong kiến, làm cho nước Nam được hoàn toàn độc lập",
+    "D": "Thâu hết ruộng đất của đế quốc chủ nghĩa làm của công, chia cho dân cày nghèo"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-12",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Năm 1960, Hồ Chí Minh khẳng định chỉ có gì mới giải phóng được các dân tộc bị áp bức và những người lao động trên thế giới khỏi ách nô lệ?",
+   "options": {
+    "A": "Con đường cải cách theo phong trào Duy Tân",
+    "B": "Chủ nghĩa Tam dân của Tôn Trung Sơn",
+    "C": "Chủ nghĩa dân tộc theo khuynh hướng dân chủ tư sản",
+    "D": "Chủ nghĩa xã hội, chủ nghĩa cộng sản"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-13",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Theo Hồ Chí Minh, điều kiện để bảo đảm độc lập dân tộc gắn liền với chủ nghĩa xã hội là gì?",
+   "options": {
+    "A": "Bảo đảm vai trò lãnh đạo tuyệt đối của Đảng; củng cố khối đại đoàn kết dân tộc mà nền tảng là liên minh công - nông; đoàn kết, gắn bó chặt chẽ với cách mạng thế giới",
+    "B": "Bảo đảm lợi ích của dân, dân chủ của dân và sức mạnh đoàn kết toàn dân",
+    "C": "Giữ vững độc lập dân tộc; đoàn kết, học tập kinh nghiệm của các nước anh em; xây phải đi đôi với chống",
+    "D": "Xây dựng chế độ dân chủ, nền kinh tế phát triển cao và nền văn hóa dân tộc, khoa học, đại chúng"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay3-ran-boss",
+   "exams": [
+    "Sứ Mệnh Thời Đại"
+   ],
+   "question": "Điền vào chỗ trống (Nguyễn Ái Quốc, Đại hội V Quốc tế Cộng sản, 1924): “…nọc độc và sức sống của con rắn độc tư bản chủ nghĩa đang tập trung ở các …… hơn là ở chính quốc.”",
+   "options": {
+    "A": "nước tư bản phát triển",
+    "B": "thuộc địa",
+    "C": "nước đế quốc",
+    "D": "nước nửa phong kiến"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay4-m1-01",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Trong Báo cáo gửi Quốc tế Cộng sản ngày 18/2/1930, Nguyễn Ái Quốc ví tổ chức nào là “quả trứng”?",
+   "options": {
+    "A": "Hội Liên hiệp các dân tộc bị áp bức",
+    "B": "Tân Việt Cách mạng Đảng",
+    "C": "Hội Việt Nam Cách mệnh Thanh niên",
+    "D": "Việt Nam Quốc dân Đảng"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-02",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Trong Báo cáo ngày 18/2/1930, “con chim non cộng sản” nở ra từ “quả trứng” là tổ chức nào?",
+   "options": {
+    "A": "Đảng Cộng sản Việt Nam",
+    "B": "Đông Dương Cộng sản Đảng",
+    "C": "Đông Dương CS Liên đoàn",
+    "D": "An Nam Cộng sản Đảng"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-03",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo Hồ Chí Minh, sự ra đời của Đảng Cộng sản Việt Nam là kết quả của sự kết hợp nào?",
+   "options": {
+    "A": "Chủ nghĩa Mác – Lênin, phong trào công nhân và phong trào yêu nước",
+    "B": "Chủ nghĩa Mác – Lênin với liên minh công – nông – trí",
+    "C": "Truyền thống yêu nước với tinh hoa văn hóa nhân loại",
+    "D": "Chủ nghĩa xã hội khoa học với phong trào công nhân ở các nước"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-04",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, vì sao quan điểm của Hồ Chí Minh về sự ra đời của Đảng phù hợp với xã hội Việt Nam?",
+   "options": {
+    "A": "Phong trào giải phóng dân tộc lan rộng ở các nước thuộc địa phương Đông",
+    "B": "Giai cấp công nhân Việt Nam ra đời trước giai cấp tư sản dân tộc Việt Nam",
+    "C": "Chủ nghĩa tư bản thế giới đã chuyển sang giai đoạn chủ nghĩa đế quốc",
+    "D": "Các giai cấp, tầng lớp, trừ tư sản mại bản và đại địa chủ, đều có mâu thuẫn dân tộc"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-05",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, một số người Việt Nam yêu nước chuyển sang xu hướng cộng sản rõ nhất từ năm nào?",
+   "options": {
+    "A": "Từ năm 1920 trở đi",
+    "B": "Từ năm 1911 trở đi",
+    "C": "Từ năm 1925 trở đi",
+    "D": "Từ năm 1930 trở đi"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-06",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu trong “Đường Kách mệnh”: “Trước hết phải có …, để trong thì vận động và tổ chức dân chúng”?",
+   "options": {
+    "A": "đảng cách mệnh",
+    "B": "quân đội nhân dân",
+    "C": "mặt trận dân tộc",
+    "D": "chính quyền nhân dân"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-07",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Đảng có vững, cách mệnh mới thành công, cũng như … có vững thuyền mới chạy”?",
+   "options": {
+    "A": "người thầy",
+    "B": "người lính",
+    "C": "người đầy tớ",
+    "D": "người cầm lái"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-08",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Đảng mà không có chủ nghĩa cũng như người không có trí khôn, tàu không có …”?",
+   "options": {
+    "A": "người cầm lái",
+    "B": "bàn chỉ nam",
+    "C": "nền tảng",
+    "D": "cái gốc"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-09",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Đảng muốn vững thì phải có …, trong đảng ai cũng phải hiểu, ai cũng phải theo chủ nghĩa ấy”?",
+   "options": {
+    "A": "dân chủ rộng rãi",
+    "B": "tập thể lãnh đạo",
+    "C": "kỷ luật sắt",
+    "D": "chủ nghĩa làm cốt"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-10",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Bây giờ học thuyết nhiều, chủ nghĩa nhiều, nhưng chủ nghĩa chân chính nhất, chắc chắn nhất, cách mệnh nhất là …”?",
+   "options": {
+    "A": "chủ nghĩa nhân văn",
+    "B": "chủ nghĩa Tam dân",
+    "C": "chủ nghĩa yêu nước",
+    "D": "chủ nghĩa Lênin"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-11",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, tác phẩm “Đường Kách mệnh” (1927) có ý nghĩa gì đối với sự ra đời của Đảng?",
+   "options": {
+    "A": "Chuẩn bị mọi mặt về chính trị, tư tưởng, tổ chức",
+    "B": "Hợp nhất ba tổ chức cộng sản trong nước",
+    "C": "Là Cương lĩnh chính trị đầu tiên của Đảng",
+    "D": "Tố cáo tội ác của chế độ thực dân Pháp"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-12",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, từ hình thức đấu tranh thô sơ như đốt lán trại, bỏ trốn tập thể, công nhân Việt Nam đầu thế kỷ XX đã nhanh chóng tiến tới hình thức nào?",
+   "options": {
+    "A": "Biểu tình đòi tự trị",
+    "B": "Khởi nghĩa vũ trang",
+    "C": "Đình công, bãi công",
+    "D": "Lập chiến khu cách mạng"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-13",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Chỉ có giai cấp công nhân là …, luôn luôn gan góc đương đầu với bọn đế quốc thực dân”?",
+   "options": {
+    "A": "dũng cảm nhất, cách mạng nhất",
+    "B": "trong sạch nhất, tận tâm nhất",
+    "C": "chân chính nhất, chắc chắn nhất",
+    "D": "kiên quyết nhất, hăng hái nhất"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-14",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, phong trào công nhân và phong trào yêu nước tuy khác nhau về lực lượng, phương thức nhưng có chung mục tiêu nào?",
+   "options": {
+    "A": "Dân giàu, nước mạnh, dân chủ, công bằng",
+    "B": "Thực hiện khẩu hiệu người cày có ruộng",
+    "C": "Giành độc lập, tự do cho dân tộc",
+    "D": "Xây dựng thành công chủ nghĩa xã hội"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-15",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, việc sáng lập Đảng Cộng sản Việt Nam đã chấm dứt sự khủng hoảng nào?",
+   "options": {
+    "A": "Khủng hoảng của chế độ phong kiến",
+    "B": "Khủng hoảng của hệ thống thuộc địa",
+    "C": "Khủng hoảng về đường lối cách mạng",
+    "D": "Khủng hoảng kinh tế thế giới 1929 – 1933"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-16",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Hội Việt Nam Cách mệnh Thanh niên được thành lập năm 1925 tại đâu?",
+   "options": {
+    "A": "Hương Cảng",
+    "B": "Thượng Hải",
+    "C": "Ma Cao",
+    "D": "Quảng Châu"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-17",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Hội nghị hợp nhất các tổ chức cộng sản đầu năm 1930 họp tại đâu?",
+   "options": {
+    "A": "Ma Cao, Trung Quốc",
+    "B": "Quảng Châu, Trung Quốc",
+    "C": "Cửu Long, Hương Cảng",
+    "D": "Thượng Hải, Trung Quốc"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m1-18",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Ai chủ trì Hội nghị hợp nhất các tổ chức cộng sản thành Đảng Cộng sản Việt Nam đầu năm 1930?",
+   "options": {
+    "A": "Nguyễn Văn Cừ",
+    "B": "Hà Huy Tập",
+    "C": "Nguyễn Ái Quốc",
+    "D": "Lê Hồng Phong"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-01",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, Đảng Cộng sản Việt Nam là đội tiên phong của những lực lượng nào?",
+   "options": {
+    "A": "Giai cấp công nhân và giai cấp nông dân",
+    "B": "Liên minh công nhân, nông dân và trí thức",
+    "C": "Giai cấp công nhân, nhân dân lao động và dân tộc",
+    "D": "Giai cấp công nhân và vô sản quốc tế"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-02",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Đảng Lao động Việt Nam là Đảng của giai cấp công nhân và nhân dân lao động, cho nên nó phải là Đảng của …”?",
+   "options": {
+    "A": "liên minh công nông",
+    "B": "vô sản quốc tế",
+    "C": "mặt trận dân tộc",
+    "D": "dân tộc Việt Nam"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-03",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Đảng Cộng sản Việt Nam không phải trên trời sa xuống. Nó …”?",
+   "options": {
+    "A": "ở trong xã hội mà ra",
+    "B": "như người cầm lái con thuyền",
+    "C": "là đạo đức, là văn minh",
+    "D": "của dân, do dân, vì dân"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-04",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu trong Di chúc: “Phải giữ gìn Đảng ta thật trong sạch, phải xứng đáng là người lãnh đạo, là … thật trung thành của nhân dân”?",
+   "options": {
+    "A": "người lính",
+    "B": "người đầy tớ",
+    "C": "người thầy",
+    "D": "người bạn"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-05",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Ngoài lợi ích của dân tộc, của Tổ quốc, thì Đảng …”?",
+   "options": {
+    "A": "là một bộ phận của dân tộc",
+    "B": "là đội tiên phong dân tộc",
+    "C": "là đảng vì dân, vì nước",
+    "D": "không có lợi ích gì khác"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-06",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Hồ Chí Minh cho rằng, một đảng giấu giếm khuyết điểm của mình là một đảng …”?",
+   "options": {
+    "A": "kém",
+    "B": "yếu",
+    "C": "hỏng",
+    "D": "tồi"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-07",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Dễ trăm lần không dân cũng chịu, khó vạn lần …”?",
+   "options": {
+    "A": "đồng lòng cũng xong",
+    "B": "góp sức cũng xong",
+    "C": "dân liệu cũng xong",
+    "D": "quyết chí cũng xong"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-08",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Một tấm gương sống còn có giá trị hơn …”?",
+   "options": {
+    "A": "mười cuốn sách lý luận chính trị",
+    "B": "một trăm cuộc mít tinh sôi nổi",
+    "C": "một nghìn lời hứa hẹn tốt đẹp",
+    "D": "một trăm bài diễn văn tuyên truyền"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-09",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Đảng không phải là một tổ chức để làm …”?",
+   "options": {
+    "A": "việc học thuật",
+    "B": "việc từ thiện",
+    "C": "quan phát tài",
+    "D": "nghề buôn bán"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-10",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, mối quan hệ giữa Đảng Cộng sản – giai cấp công nhân – nhân dân Việt Nam là mối quan hệ như thế nào?",
+   "options": {
+    "A": "Lãnh đạo, quản lý",
+    "B": "Đoàn kết, hữu nghị",
+    "C": "Khăng khít, máu thịt",
+    "D": "Hợp tác, bình đẳng"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-11",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, sức mạnh của một đảng cộng sản bắt nguồn từ đâu?",
+   "options": {
+    "A": "Truyền thống lịch sử lâu đời",
+    "B": "Sự ủng hộ của các đảng anh em",
+    "C": "Số lượng đảng viên đông đảo",
+    "D": "Kỷ luật, muôn người như một"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-12",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo Hồ Chí Minh, Đảng cầm quyền trước hết bằng phương thức nào?",
+   "options": {
+    "A": "Hiến pháp và hệ thống pháp luật",
+    "B": "Đường lối, quan điểm, chủ trương",
+    "C": "Bộ máy quản lý của Nhà nước",
+    "D": "Sức mạnh khối đại đoàn kết"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-13",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Đông Dương Cộng sản Đảng ra đời vào ngày nào?",
+   "options": {
+    "A": "3/2/1930",
+    "B": "18/2/1930",
+    "C": "17/6/1929",
+    "D": "24/2/1930"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-14",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "An Nam Cộng sản Đảng ra đời vào thời gian nào?",
+   "options": {
+    "A": "Tháng 9/1929",
+    "B": "Tháng 6/1929",
+    "C": "Tháng 8/1929",
+    "D": "Tháng 2/1930"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-15",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Đông Dương Cộng sản Liên đoàn ra đời vào thời gian nào?",
+   "options": {
+    "A": "Tháng 6/1929",
+    "B": "Tháng 8/1929",
+    "C": "Tháng 2/1930",
+    "D": "Tháng 9/1929"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-16",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Đông Dương Cộng sản Liên đoàn ra đời từ lực lượng nào?",
+   "options": {
+    "A": "Hội viên ở Tổng bộ của Hội",
+    "B": "Đảng viên tiên tiến của Tân Việt",
+    "C": "Hội viên Kỳ bộ Bắc Kỳ của Hội",
+    "D": "Hội viên Hội Liên hiệp thuộc địa"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-17",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Tổ chức nào sau đây không thuộc ba tổ chức cộng sản ra đời năm 1929?",
+   "options": {
+    "A": "Đảng Lao động Việt Nam",
+    "B": "An Nam Cộng sản Đảng",
+    "C": "Đông Dương CS Liên đoàn",
+    "D": "Đông Dương Cộng sản Đảng"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-18",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Hội nghị hợp nhất đầu năm 1930 quyết định lấy tên Đảng là gì?",
+   "options": {
+    "A": "Đảng Lao động Việt Nam",
+    "B": "Đảng Cộng sản Đông Dương",
+    "C": "An Nam Cộng sản Đảng",
+    "D": "Đảng Cộng sản Việt Nam"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-19",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Đông Dương Cộng sản Liên đoàn được chấp nhận gia nhập Đảng Cộng sản Việt Nam vào ngày nào?",
+   "options": {
+    "A": "3/2/1930",
+    "B": "7/2/1930",
+    "C": "18/2/1930",
+    "D": "24/2/1930"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m2-20",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Trong Báo cáo ngày 18/2/1930, Nguyễn Ái Quốc tin Đảng Cộng sản “sẽ tiến bộ nhanh chóng” nhờ điều gì?",
+   "options": {
+    "A": "Chính sách đúng và sự thống nhất",
+    "B": "Số đảng viên ngày càng đông",
+    "C": "Sự giúp đỡ của Quốc tế Cộng sản",
+    "D": "Cơ sở vững chắc ở nước ngoài"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-01",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Hồ Chí Minh khẳng định “Đảng ta là đạo đức, là văn minh” vào dịp nào?",
+   "options": {
+    "A": "Ban hành Hiến pháp năm 1946",
+    "B": "Lễ kỷ niệm 30 năm thành lập Đảng",
+    "C": "Đại hội đại biểu lần thứ II",
+    "D": "Viết bản Di chúc năm 1969"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-02",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, nội dung thứ nhất thể hiện Đảng văn minh là gì?",
+   "options": {
+    "A": "Là Đảng của giai cấp công nhân và nhân dân lao động",
+    "B": "Là một bộ phận của toàn thể dân tộc Việt Nam",
+    "C": "Là đội tiên phong của giai cấp công nhân",
+    "D": "Tiêu biểu cho lương tâm, trí tuệ và danh dự của dân tộc"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-03",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Luận đề “tập trung trên nền tảng dân chủ, dân chủ phải đi đến tập trung” thuộc nguyên tắc nào?",
+   "options": {
+    "A": "Đoàn kết thống nhất",
+    "B": "Tự phê bình, phê bình",
+    "C": "Tập trung dân chủ",
+    "D": "Kỷ luật nghiêm minh"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-04",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, Hồ Chí Minh có lúc coi “cá nhân phụ trách” là gì?",
+   "options": {
+    "A": "Dân chủ",
+    "B": "Tập trung",
+    "C": "Tự giác",
+    "D": "Kỷ luật"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-05",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu trong Di chúc: “Trong Đảng thực hành dân chủ rộng rãi, thường xuyên và nghiêm chỉnh tự phê bình và phê bình là …”?",
+   "options": {
+    "A": "cách tốt nhất để củng cố sự đoàn kết và thống nhất trong Đảng",
+    "B": "điều kiện để xây dựng khối đại đoàn kết toàn dân tộc",
+    "C": "điều kiện tiên quyết để thực hiện nguyên tắc tập trung dân chủ",
+    "D": "nhiệm vụ cực kỳ quan trọng trong công tác xây dựng Đảng"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-06",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo Hồ Chí Minh, tự phê bình và phê bình là “thang thuốc” tốt nhất để làm gì?",
+   "options": {
+    "A": "Nâng cao trình độ lý luận chính trị",
+    "B": "Tạo sức mạnh muôn người như một",
+    "C": "Phần tốt nảy nở, phần xấu mất dần đi",
+    "D": "Củng cố khối đại đoàn kết toàn dân"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-07",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo Hồ Chí Minh, kỷ luật của Đảng phải có những đặc tính nào?",
+   "options": {
+    "A": "Thường xuyên, nghiêm chỉnh",
+    "B": "Nghiêm khắc, độ lượng",
+    "C": "Trung thực, kiên quyết",
+    "D": "Nghiêm minh, tự giác"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-08",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu trong Di chúc: “Các đồng chí từ Trung ương đến các chi bộ cần phải giữ gìn sự đoàn kết nhất trí của Đảng như giữ gìn …”?",
+   "options": {
+    "A": "truyền thống quý báu",
+    "B": "lợi ích của dân tộc",
+    "C": "con ngươi của mắt mình",
+    "D": "danh dự của Tổ quốc"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-09",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, đoàn kết, thống nhất trong Đảng được xây dựng trên cơ sở nào?",
+   "options": {
+    "A": "Chủ nghĩa quốc tế vô sản, có lý có tình",
+    "B": "Liên minh công nhân, nông dân và trí thức",
+    "C": "Khuôn khổ Hiến pháp và pháp luật của Nhà nước",
+    "D": "Chủ nghĩa Mác – Lênin, cương lĩnh, đường lối của Đảng"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-10",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Cán bộ là … của mọi công việc”?",
+   "options": {
+    "A": "đầu",
+    "B": "đích",
+    "C": "nền",
+    "D": "gốc"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-11",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu: “Muôn việc thành công hoặc thất bại, đều do …”?",
+   "options": {
+    "A": "cán bộ tốt hoặc kém",
+    "B": "thời cơ thuận hoặc nghịch",
+    "C": "quần chúng theo hoặc không",
+    "D": "đường lối đúng hoặc sai"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-12",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo Hồ Chí Minh, đức và tài của người cán bộ có quan hệ như thế nào?",
+   "options": {
+    "A": "Vừa có đức vừa có tài, tài là gốc",
+    "B": "Đức và tài có vị trí ngang nhau",
+    "C": "Vừa có đức vừa có tài, đức là gốc",
+    "D": "Đặt tài lên trước, đức theo sau"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-13",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Cụm từ nào hoàn thành câu trong Di chúc: “Mỗi đảng viên và cán bộ phải thật sự thấm nhuần đạo đức cách mạng, thật sự cần kiệm liêm chính, …”?",
+   "options": {
+    "A": "chí công vô tư",
+    "B": "quốc tế trong sáng",
+    "C": "trung với nước",
+    "D": "thương yêu con người"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-14",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Hồ Chí Minh coi những tệ nạn nào của cán bộ, đảng viên là “giặc nội xâm”?",
+   "options": {
+    "A": "Trái phép, cậy thế, hủ hoá",
+    "B": "Tham danh, trục lợi, địa vị",
+    "C": "Giặc đói, giặc dốt, ngoại xâm",
+    "D": "Tham ô, lãng phí, quan liêu"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-15",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, chủ nghĩa cá nhân được ví như hình ảnh nào?",
+   "options": {
+    "A": "Một thứ vi trùng độc hại",
+    "B": "Một thang thuốc tốt nhất",
+    "C": "Con ngươi của mắt mình",
+    "D": "Bàn chỉ nam của con tàu"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-16",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, vì sao Đảng phải không ngừng tự chỉnh đốn bản thân mình?",
+   "options": {
+    "A": "Mâu thuẫn dân tộc là mâu thuẫn cơ bản của xã hội",
+    "B": "Đảng ra đời theo học thuyết về đảng kiểu mới",
+    "C": "Quyền lực của Đảng do nhân dân, dân tộc giao phó",
+    "D": "Cách mạng Việt Nam là bộ phận của cách mạng thế giới"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay4-m3-17",
+   "exams": [
+    "Lá Thư Từ Hương Cảng"
+   ],
+   "question": "Theo giáo trình, Hồ Chí Minh yêu cầu huấn luyện cán bộ như thế nào?",
+   "options": {
+    "A": "Thường xuyên, nghiêm chỉnh",
+    "B": "Có lý, có tình",
+    "C": "Thiết thực, có hiệu quả",
+    "D": "Trung thực, kiên quyết"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  }
+ ]
+}

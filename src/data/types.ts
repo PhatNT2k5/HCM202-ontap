@@ -32,6 +32,16 @@ export interface Exam {
   questionIds: string[]
 }
 
+/** A question set extracted from one of the teacher's review mini-games. */
+export interface TeacherSet {
+  id: string
+  /** the game's own title */
+  title: string
+  /** what the set covers, e.g. "Chương III: ..." */
+  subtitle: string
+  questionIds: string[]
+}
+
 export interface Chapter {
   id: number
   roman: string

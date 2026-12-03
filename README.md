@@ -30,6 +30,9 @@ Mở link Vercel của app rồi:
   - `src/data/explanations.json`: vì sao đáp án đúng là đúng (soạn theo đợt trong `.cache/explain/ex_*.json`).
   - `src/data/option_notes.json`: vì sao từng phương án sai là sai. Soạn theo đợt trong `.cache/option_notes/on_*.json`, gộp bằng `scripts/merge_option_notes.py` (bỏ ghi chú trỏ vào đáp án đúng hoặc id không còn tồn tại).
   - `scripts/check_explanations.py` báo câu hoặc phương án còn thiếu giải thích sau khi build lại dữ liệu.
+- **Đề của thầy**: 195 câu trích từ 4 trò chơi ôn tập thầy làm (Giải Mã Bức Tranh – Chương I + tiểu sử, Người đi tìm hình của nước – mốc năm Chương II, Sứ Mệnh Thời Đại – Chương III, Lá Thư Từ Hương Cảng – Chương IV), làm theo từng trò hoặc trộn tất cả. Câu của thầy tách riêng khỏi ngân hàng đề FE (không lẫn vào trộn ngẫu nhiên / thi thử), nhưng câu sai vẫn vào danh sách ôn câu sai.
+  - Dữ liệu: `src/data/teacher.json` + `src/data/teacher_explanations.json`, sinh bằng `python -I scripts/extract_teacher.py <game1.html> <game2.html> <game3.html> <game4.html>` từ HTML của 4 trò. Trong mã trò chơi đáp án đúng luôn đứng đầu, script xáo A/B/C/D theo id nên ổn định giữa các lần build.
+  - Câu "mốc năm" được chuyển thành trắc nghiệm với 3 năm nhiễu lân cận; 2 câu thử thách cuối (bản đồ thiếu Hoàng Sa, Trường Sa; "con rắn độc" tập trung ở thuộc địa) vốn là câu tự luận / bắn mục tiêu nên phương án nhiễu do script tự soạn.
 - **Âm thanh** chiptune tự tổng hợp bằng Web Audio API (không dùng file): tiếng đúng / sai khi chọn đáp án và nhạc khi hết chương / hết bài (vui, bình thường hoặc buồn theo điểm). Nút loa trên header để tắt/bật.
 - Dark mode (theo hệ thống + nút chuyển), dùng tốt trên điện thoại.
 

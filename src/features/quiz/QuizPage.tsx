@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Clock, Flag, Image as ImageIcon, Keyboard, Undo 
 import { ImageModal } from '../../components/ImageModal'
 import { Panel } from '../../components/Panel'
 import { ProgressBar } from '../../components/ProgressBar'
-import { QUESTION_BY_ID, isCorrect, optionLetters } from '../../data/catalog'
+import { QUESTION_BY_ID, hasSourceImage, isCorrect, optionLetters } from '../../data/catalog'
 import type { Letter, Question } from '../../data/types'
 import { LETTERS } from '../../data/types'
 import { href } from '../../lib/router'
@@ -22,7 +22,7 @@ import { ResultView, type QuizResult } from './ResultView'
 import { Explanation } from './Explanation'
 import { preloadExplanations } from './explanations'
 import { QuestionView } from './QuestionView'
-import { configFromParams, createSession, formatClock, sessionKey, type QuizConfig } from './session'
+import { configFromParams, createSession, formatClock, isFixedSet, sessionKey, type QuizConfig } from './session'
 
 type Phase =
   | { kind: 'invalid' }
@@ -37,12 +37,12 @@ function initialPhase(params: URLSearchParams): Phase {
   const saved = getProgress().active[sessionKey(config)]
   const resumable = saved && !saved.finished
   // an untouched saved session is simply reused — nothing to ask about
-  const untouchedFixedSet = (config.mode === 'exam' || config.mode === 'chapter') && Object.keys(saved?.answers ?? {}).length === 0
+  const untouchedFixedSet = isFixedSet(config.mode) && Object.keys(saved?.answers ?? {}).length === 0
   if (resumable && (params.get('resume') === '1' || untouchedFixedSet)) {
     return { kind: 'playing', session: saved }
   }
   const hasAnswers = Object.keys(saved?.answers ?? {}).length > 0
-  if (resumable && hasAnswers && (config.mode === 'exam' || config.mode === 'chapter' || config.mode === 'wrong')) {
+  if (resumable && hasAnswers && (isFixedSet(config.mode) || config.mode === 'wrong')) {
     return { kind: 'prompt', config, saved }
   }
   const fresh = createSession(config)
@@ -263,7 +263,10 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
     [update, total],
   )
 
-  const openImage = useCallback(() => setShowImage(true), [])
+  const canShowImage = hasSourceImage(question)
+  const openImage = useCallback(() => {
+    if (canShowImage) setShowImage(true)
+  }, [canShowImage])
 
   const grade = useCallback(
     (letters: Letter[]) => {
@@ -378,7 +381,9 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
           </a>
           <div className="quiz__title">
             <span className="quiz__label">{session.label}</span>
-            <span className="quiz__mode">{isMock ? 'Thi thử' : session.mode === 'wrong' ? 'Ôn câu sai' : 'Ôn tập'}</span>
+            <span className="quiz__mode">
+              {isMock ? 'Thi thử' : session.mode === 'wrong' ? 'Ôn câu sai' : session.mode === 'teacher' ? 'Đề của thầy' : 'Ôn tập'}
+            </span>
           </div>
           <span className="grow" />
           {session.deadline && (
@@ -416,9 +421,11 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
             <button type="button" className="btn btn--quiet" onClick={() => goTo(index - 1)} disabled={index === 0}>
               <ArrowLeft /> Câu trước
             </button>
-            <button type="button" className="btn btn--quiet" onClick={openImage} title="Xem ảnh gốc (phím I)">
-              <ImageIcon /> Ảnh gốc
-            </button>
+            {canShowImage && (
+              <button type="button" className="btn btn--quiet" onClick={openImage} title="Xem ảnh gốc (phím I)">
+                <ImageIcon /> Ảnh gốc
+              </button>
+            )}
             <span className="grow" />
             {isMock && (
               <button type="button" className="btn" onClick={() => setConfirmSubmit(true)}>

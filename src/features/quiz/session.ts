@@ -1,9 +1,19 @@
-import { CHAPTER_BY_ID, EXAM_BY_ID, MOCK_DEFAULTS, QUESTIONS, QUESTION_BY_ID, questionsOfChapter } from '../../data/catalog'
+import {
+  CHAPTER_BY_ID,
+  EXAM_BY_ID,
+  MOCK_DEFAULTS,
+  QUESTIONS,
+  QUESTION_BY_ID,
+  TEACHER_ALL_ID,
+  TEACHER_SET_BY_ID,
+  questionsOfChapter,
+} from '../../data/catalog'
 import { sample, shuffle } from '../../lib/random'
 import { getProgress, type QuizMode, type SavedSession } from '../progress/progressStore'
 
 export interface QuizConfig {
   mode: QuizMode
+  /** FE exam id, or the teacher set id in 'teacher' mode */
   examId?: string
   chapter?: number
   chapters?: number[]
@@ -12,7 +22,12 @@ export interface QuizConfig {
   skipUncertain?: boolean
 }
 
-const MODES: QuizMode[] = ['exam', 'chapter', 'random', 'mock', 'wrong']
+const MODES: QuizMode[] = ['exam', 'chapter', 'random', 'mock', 'wrong', 'teacher']
+
+/** Modes that replay a fixed question list, so a half-done run is worth resuming. */
+export function isFixedSet(mode: QuizMode): boolean {
+  return mode === 'exam' || mode === 'chapter' || mode === 'teacher'
+}
 
 export function configFromParams(params: URLSearchParams): QuizConfig | null {
   const mode = params.get('mode') as QuizMode | null
@@ -42,6 +57,8 @@ export function sessionKey(cfg: QuizConfig): string {
       return `exam:${cfg.examId}`
     case 'chapter':
       return `chapter:${cfg.chapter}`
+    case 'teacher':
+      return `teacher:${cfg.examId}`
     default:
       return cfg.mode
   }
@@ -61,6 +78,8 @@ export function sessionLabel(cfg: QuizConfig): string {
     }
     case 'wrong':
       return 'Ôn câu sai'
+    case 'teacher':
+      return TEACHER_SET_BY_ID.get(cfg.examId ?? '')?.title ?? 'Đề của thầy'
   }
 }
 
@@ -83,6 +102,10 @@ function pickIds(cfg: QuizConfig): string[] {
     }
     case 'wrong':
       return shuffle(getProgress().wrong.filter((id) => QUESTION_BY_ID.has(id)))
+    case 'teacher': {
+      const ids = TEACHER_SET_BY_ID.get(cfg.examId ?? '')?.questionIds ?? []
+      return cfg.examId === TEACHER_ALL_ID ? shuffle(ids) : ids
+    }
   }
 }
 

@@ -1,4 +1,4 @@
-import { CHAPTER_BY_ID, optionLetters } from '../../data/catalog'
+import { CHAPTER_BY_ID, isTeacherQuestion, optionLetters } from '../../data/catalog'
 import type { Letter, Question } from '../../data/types'
 import { Check, WarningDiamond, X } from '../../components/icons'
 
@@ -21,10 +21,14 @@ export function QuestionView({ question, picked, reveal, onPick }: QuestionViewP
     <div>
       <p className="q-meta">
         {chapter && <span>Chương {chapter.roman}</span>}
-        <span>
-          Đề {question.exams.slice(0, 4).join(', ')}
-          {question.exams.length > 4 && ` và ${question.exams.length - 4} đề khác`}
-        </span>
+        {isTeacherQuestion(question) ? (
+          <span>Đề của thầy: {question.exams.join(', ')}</span>
+        ) : (
+          <span>
+            Đề {question.exams.slice(0, 4).join(', ')}
+            {question.exams.length > 4 && ` và ${question.exams.length - 4} đề khác`}
+          </span>
+        )}
       </p>
 
       {question.uncertain && (

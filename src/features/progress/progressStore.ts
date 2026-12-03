@@ -5,7 +5,7 @@ import { readJson, removeKey, writeJson } from '../../lib/storage'
 
 const KEY = 'hcm202:progress:v1'
 
-export type QuizMode = 'exam' | 'chapter' | 'random' | 'mock' | 'wrong'
+export type QuizMode = 'exam' | 'chapter' | 'random' | 'mock' | 'wrong' | 'teacher'
 
 export interface QuestionStat {
   attempts: number

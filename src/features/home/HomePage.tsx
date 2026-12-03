@@ -4,6 +4,7 @@ import { ProgressBar } from '../../components/ProgressBar'
 import { CHAPTERS, EXAMS, MOCK_DEFAULTS, QUESTIONS, assetUrl, questionsOfChapter } from '../../data/catalog'
 import { href } from '../../lib/router'
 import { InstallButton } from '../pwa/InstallApp'
+import { TeacherSection } from '../teacher/TeacherSection'
 import { useProgress, type ProgressState } from '../progress/progressStore'
 
 function coverage(ids: string[], progress: ProgressState): { done: number; correct: number } {
@@ -125,6 +126,8 @@ export function HomePage() {
           <ProgressSummary progress={progress} />
         </div>
       </section>
+
+      <TeacherSection progress={progress} />
 
       <section className="section" id="modes" aria-labelledby="modes-title">
         <div className="container">

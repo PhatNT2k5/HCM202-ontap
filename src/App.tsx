@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Chart, Home, Moon, Sun, Undo, Volume3, VolumeX } from './components/icons'
+import { BookOpen, Chart, Home, Moon, Sun, Undo, Volume3, VolumeX } from './components/icons'
 import { EXAMS, QUESTIONS, assetUrl } from './data/catalog'
 import { HomePage } from './features/home/HomePage'
 import { useProgress } from './features/progress/progressStore'
@@ -29,6 +29,9 @@ function Header() {
         <nav className="nav" aria-label="Điều hướng chính">
           <a href={href('/')} aria-current={path === '/' ? 'page' : undefined}>
             <Home width={18} height={18} /> <span className="nav__label">Trang chủ</span>
+          </a>
+          <a href="#teacher">
+            <BookOpen width={18} height={18} /> <span className="nav__label">Đề của thầy</span>
           </a>
           <a href={href('/quiz', { mode: 'wrong' })}>
             <Undo width={18} height={18} /> <span className="nav__label">Câu sai</span>

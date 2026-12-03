@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Cat, type CatMood } from '../../components/art'
 import { Check, Home, Image as ImageIcon, Reload, Undo, X } from '../../components/icons'
 import { ImageModal } from '../../components/ImageModal'
-import { isCorrect } from '../../data/catalog'
+import { hasSourceImage, isCorrect } from '../../data/catalog'
 import type { Question } from '../../data/types'
 import { href } from '../../lib/router'
 import type { SavedSession } from '../progress/progressStore'
@@ -129,9 +129,11 @@ export function ResultView({ result, onRetry }: { result: QuizResult; onRetry: (
                     </span>
                   </p>
                   <Explanation question={q} picked={mine} />
-                  <button type="button" className="btn btn--quiet btn--sm" onClick={() => setImageFor(q)}>
-                    <ImageIcon /> Ảnh gốc
-                  </button>
+                  {hasSourceImage(q) && (
+                    <button type="button" className="btn btn--quiet btn--sm" onClick={() => setImageFor(q)}>
+                      <ImageIcon /> Ảnh gốc
+                    </button>
+                  )}
                 </li>
               )
             })}
