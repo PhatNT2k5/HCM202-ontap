@@ -1,44 +1,83 @@
 /**
  * "Tự qua câu khi đúng": after a right answer in practice, move to the next question
- * by itself. A per-browser preference, off by default, shared by every quiz screen.
+ * by itself after a delay the learner picks. A per-browser preference, off by default,
+ * shared by every quiz screen.
  */
 import { useSyncExternalStore } from 'react'
 
 const KEY = 'hcm202:auto-next'
 
+/** delays offered in the picker, in ms */
+export const AUTO_NEXT_DELAYS = [500, 800, 1200, 2000, 3000, 5000] as const
 /** long enough to see the green feedback and hear the jingle */
-export const AUTO_NEXT_DELAY_MS = 1200
+export const DEFAULT_DELAY_MS = 1200
 
-function load(): boolean {
+export interface AutoNextPref {
+  enabled: boolean
+  delayMs: number
+}
+
+const DEFAULT_PREF: AutoNextPref = { enabled: false, delayMs: DEFAULT_DELAY_MS }
+
+/** Reads the stored value; also accepts the first version's plain "1" / "0". */
+export function parseAutoNext(raw: string | null): AutoNextPref {
+  if (raw === null) return DEFAULT_PREF
+  if (raw === '1' || raw === '0') return { enabled: raw === '1', delayMs: DEFAULT_DELAY_MS }
   try {
-    return window.localStorage.getItem(KEY) === '1'
+    const data = JSON.parse(raw) as Partial<AutoNextPref>
+    const delay = Number(data.delayMs)
+    return {
+      enabled: data.enabled === true,
+      delayMs: (AUTO_NEXT_DELAYS as readonly number[]).includes(delay) ? delay : DEFAULT_DELAY_MS,
+    }
   } catch {
-    return false
+    return DEFAULT_PREF
   }
 }
 
-let enabled = load()
+function load(): AutoNextPref {
+  try {
+    return parseAutoNext(window.localStorage.getItem(KEY))
+  } catch {
+    return DEFAULT_PREF
+  }
+}
+
+let pref = load()
 const listeners = new Set<() => void>()
 
-export function useAutoNext(): boolean {
+export function useAutoNext(): AutoNextPref {
   return useSyncExternalStore(
     (fn) => {
       listeners.add(fn)
       return () => listeners.delete(fn)
     },
-    () => enabled,
-    () => false,
+    () => pref,
+    () => DEFAULT_PREF,
   )
 }
 
-export function setAutoNext(next: boolean): void {
-  enabled = next
+function save(next: AutoNextPref): void {
+  pref = next
   try {
-    window.localStorage.setItem(KEY, next ? '1' : '0')
+    window.localStorage.setItem(KEY, JSON.stringify(next))
   } catch {
     // still applies for this visit
   }
   listeners.forEach((fn) => fn())
+}
+
+export function setAutoNext(enabled: boolean): void {
+  save({ ...pref, enabled })
+}
+
+export function setAutoNextDelay(delayMs: number): void {
+  save({ ...pref, delayMs })
+}
+
+/** 1200 → "1,2 giây" */
+export function formatDelay(ms: number): string {
+  return `${(ms / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} giây`
 }
 
 /**

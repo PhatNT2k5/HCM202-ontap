@@ -11,7 +11,7 @@ import { cn } from '../../lib/cn'
 import { addSessionRecord, recordAnswer, recordAnswers, saveSession, type SavedSession } from '../progress/progressStore'
 import { masteryNow } from '../progress/useMastery'
 import { playSfx } from '../sound/sound'
-import { AUTO_NEXT_DELAY_MS, setAutoNext, shouldAutoAdvance, useAutoNext } from './autoNext'
+import { AUTO_NEXT_DELAYS, formatDelay, setAutoNext, setAutoNextDelay, shouldAutoAdvance, useAutoNext } from './autoNext'
 import { Explanation } from './Explanation'
 import { preloadExplanations } from './explanations'
 import { isCorrect } from './grading'
@@ -40,7 +40,7 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
   const [masteryBefore] = useState(masteryNow)
   /** the question graded last, so auto-advance only follows a fresh answer */
   const [justGradedId, setJustGradedId] = useState<string | null>(null)
-  const autoNext = useAutoNext()
+  const { enabled: autoNext, delayMs } = useAutoNext()
   const finishedRef = useRef(false)
   const feedbackRef = useRef<HTMLDivElement>(null)
 
@@ -199,9 +199,9 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
   // leaving the question (or switching the option off) cancels the pending move
   useEffect(() => {
     if (!advancing) return
-    const id = window.setTimeout(() => goTo(index + 1), AUTO_NEXT_DELAY_MS)
+    const id = window.setTimeout(() => goTo(index + 1), delayMs)
     return () => window.clearTimeout(id)
-  }, [advancing, goTo, index])
+  }, [advancing, goTo, index, delayMs])
 
   let primaryLabel = 'Câu tiếp'
   if (!isMock && !graded) primaryLabel = multi ? 'Kiểm tra' : 'Chọn một đáp án'
@@ -309,7 +309,7 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
               </div>
             )}
 
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap items-center gap-2">
               {canShowImage && (
                 <Button variant="ghost" size="sm" icon={<ImageIcon />} onClick={() => setImageOpen(true)} title="Xem ảnh gốc (phím I)">
                   Ảnh gốc
@@ -329,6 +329,23 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
                 >
                   Tự qua câu khi đúng: {autoNext ? 'bật' : 'tắt'}
                 </Button>
+              )}
+              {!isMock && autoNext && (
+                <label className="inline-flex items-center gap-2 text-sm text-ink-muted">
+                  <span>Chờ</span>
+                  <select
+                    value={delayMs}
+                    onChange={(e) => setAutoNextDelay(Number(e.target.value))}
+                    aria-label="Thời gian chờ trước khi tự qua câu"
+                    className="h-9 rounded-sm border border-line bg-surface px-2 text-sm font-medium text-ink focus-visible:outline-2 focus-visible:outline-focus"
+                  >
+                    {AUTO_NEXT_DELAYS.map((ms) => (
+                      <option key={ms} value={ms}>
+                        {formatDelay(ms)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
               )}
             </div>
           </Card>
