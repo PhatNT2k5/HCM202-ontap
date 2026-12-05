@@ -1,6 +1,7 @@
 import { Check, PlayCircle, Star, X } from 'lucide-react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
 import { resumeHref } from '../quiz/links'
+import { PartLinks } from '../quiz/PartLinks'
 import { CHAPTER_BY_ID, QUESTION_BY_ID, TEACHER_ALL_ID, TEACHER_QUESTIONS, TEACHER_SETS, TEACHER_SET_BY_ID } from '../../data/catalog'
 import type { TeacherSet } from '../../data/types'
 import { ButtonLink } from '../../design/components/Button'
@@ -64,6 +65,9 @@ function SetRow({ set, progress }: { set: TeacherSet; progress: ProgressState })
             {answered > 0 ? `Làm tiếp ${answered}/${saved.questionIds.length}` : 'Làm bộ này'}
           </ButtonLink>
         </div>
+        {set.id !== TEACHER_ALL_ID && (
+          <PartLinks mode="teacher" examId={set.id} ids={set.questionIds} name={`bộ ${set.title}`} progress={progress} className="sm:col-span-3" />
+        )}
       </Card>
     </li>
   )

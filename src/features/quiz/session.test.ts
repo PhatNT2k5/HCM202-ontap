@@ -147,3 +147,31 @@ describe('picking and flagging', () => {
     expect(toggleFlag(flagged, 'sp24-008').flagged).toEqual([])
   })
 })
+
+describe('studying one part of a list', () => {
+  it('runs exactly one part, with its own key and label', () => {
+    const exam = EXAM_BY_ID.get('HCM202-FA24-FE')
+    if (!exam) throw new Error('fixture exam missing')
+    const cfg = configFromParams(params('mode=exam&exam=HCM202-FA24-FE&part=2'))
+    expect(cfg?.part).toBe(2)
+    expect(sessionKey(cfg!)).toBe('exam:HCM202-FA24-FE:p2')
+    const s = createSession(cfg!, EMPTY_PROGRESS, NOW)
+    expect(s?.questionIds).toEqual(exam.questionIds.slice(20, 40))
+    expect(s?.part).toBe(2)
+    expect(s?.label).toBe('Đề FA24 · Phần 2')
+  })
+
+  it('shuffles a chapter part but keeps the same questions', () => {
+    const cfg = configFromParams(params('mode=chapter&chapter=3&part=1'))!
+    const a = createSession(cfg, EMPTY_PROGRESS, NOW)?.questionIds ?? []
+    const b = createSession(cfg, EMPTY_PROGRESS, NOW)?.questionIds ?? []
+    expect(a.length).toBeGreaterThan(0)
+    expect(a.length).toBeLessThanOrEqual(20)
+    expect([...a].sort()).toEqual([...b].sort())
+  })
+
+  it('ignores parts where a list has no fixed order, and finds nothing past the last part', () => {
+    expect(configFromParams(params('mode=random&part=2'))?.part).toBeUndefined()
+    expect(createSession(configFromParams(params('mode=teacher&exam=thay-2&part=9'))!, EMPTY_PROGRESS, NOW)).toBeNull()
+  })
+})

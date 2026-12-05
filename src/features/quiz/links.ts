@@ -4,8 +4,8 @@ import { href, navigate } from '../../lib/router'
 import { dropSession, setRetry } from '../progress/progressStore'
 import type { QuizMode, SavedSession } from '../progress/store'
 
-export function resumeHref(s: Pick<SavedSession, 'mode' | 'examId' | 'chapter'>): string {
-  return href('/quiz', { mode: s.mode, exam: s.examId, chapter: s.chapter, resume: 1 })
+export function resumeHref(s: Pick<SavedSession, 'mode' | 'examId' | 'chapter' | 'part'>): string {
+  return href('/quiz', { mode: s.mode, exam: s.examId, chapter: s.chapter, part: s.part, resume: 1 })
 }
 
 /** Practise exactly these questions now, in this order ("Làm lại câu sai"). */

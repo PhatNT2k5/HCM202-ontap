@@ -1,7 +1,8 @@
 import { ArrowRight, Check, GraduationCap, PlayCircle, Shuffle } from 'lucide-react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
 import { resumeHref } from '../quiz/links'
-import { CHAPTERS } from '../../data/catalog'
+import { PartLinks } from '../quiz/PartLinks'
+import { CHAPTERS, TEACHER_SETS, questionsOfChapter } from '../../data/catalog'
 import { ButtonLink } from '../../design/components/Button'
 import { Card } from '../../design/components/Card'
 import { ProgressBar } from '../../design/components/ProgressBar'
@@ -30,7 +31,7 @@ function ChaptersAside() {
         <SectionHeading tone="good" icon={<GraduationCap />} className="mb-2">
           Đề của thầy
         </SectionHeading>
-        <p className="mb-4 text-sm text-ink-muted">Câu hỏi trích từ 4 trò chơi ôn tập thầy làm, có giải thích theo giáo trình.</p>
+        <p className="mb-4 text-sm text-ink-muted">Câu hỏi trích từ {TEACHER_SETS.length} trò chơi ôn tập thầy làm.</p>
         <ButtonLink href={href('/teacher')} variant="soft" className="w-full" trailing={<ArrowRight />}>
           Xem các bộ đề
         </ButtonLink>
@@ -44,7 +45,8 @@ function ChaptersAside() {
 
 export function ChaptersPage() {
   const summary = useMastery()
-  const active = useProgress((p) => p.active)
+  const progress = useProgress()
+  const active = progress.active
   return (
     <PageLayout crumbs={[{ label: 'HCM202', href: href('/') }, { label: 'Theo chương' }]} aside={<ChaptersAside />} asideLabel="Cách ôn khác">
       <PageTitle
@@ -101,6 +103,14 @@ export function ChaptersPage() {
                     {answered > 0 ? `Làm tiếp ${answered}/${saved.questionIds.length}` : 'Ôn chương này'}
                   </ButtonLink>
                 </div>
+                <PartLinks
+                  mode="chapter"
+                  chapter={ch.id}
+                  ids={questionsOfChapter(ch.id).map((q) => q.id)}
+                  name={`chương ${ch.roman}`}
+                  progress={progress}
+                  className="sm:col-span-3"
+                />
               </Card>
             </li>
           )

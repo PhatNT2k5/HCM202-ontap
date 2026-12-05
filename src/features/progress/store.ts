@@ -3,7 +3,7 @@
  *
  * Compatibility rules (both ways, so rolling back to v1 never loses data):
  * - the stored JSON is the plain state object, not zustand's `{ state, version }` wrapper;
- * - new fields are optional and ignored by v1 (`retry`, `seenClusters`, `SavedSession.flagged`);
+ * - new fields are optional and ignored by v1 (`retry`, `seenClusters`, `SavedSession.flagged`, `part`);
  * - fields this version does not know are kept as they are.
  */
 import { useStore } from 'zustand'
@@ -27,6 +27,8 @@ export interface SessionRecord {
   label: string
   examId?: string
   chapter?: number
+  /** v2: the part of the list this run covered (see quiz/parts.ts) */
+  part?: number
   total: number
   correct: number
   answered: number
@@ -40,6 +42,8 @@ export interface SavedSession {
   label: string
   examId?: string
   chapter?: number
+  /** v2: 1-based part of the exam / chapter / teacher set; absent = the whole list */
+  part?: number
   questionIds: string[]
   answers: Record<string, Letter[]>
   index: number

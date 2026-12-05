@@ -11,6 +11,7 @@ import {
 import type { Letter } from '../../data/types'
 import { sample, shuffle } from '../../lib/random'
 import type { ProgressState, QuizMode, SavedSession } from '../progress/store'
+import { partIds } from './parts'
 import { deadlineFor } from './timer'
 
 export { formatClock } from './timer'
@@ -24,6 +25,8 @@ export interface QuizConfig {
   count?: number
   minutes?: number
   skipUncertain?: boolean
+  /** 1-based part of an exam, chapter or teacher set (see parts.ts); absent = the whole list */
+  part?: number
 }
 
 const MODES: QuizMode[] = ['exam', 'chapter', 'random', 'mock', 'wrong', 'teacher', 'retry']
@@ -57,23 +60,45 @@ export function configFromParams(params: URLSearchParams): QuizConfig | null {
     count: num('n'),
     minutes: num('min'),
     skipUncertain: params.get('skip') === '1',
+    part: isFixedSet(mode) ? num('part') : undefined,
   }
 }
 
 export function sessionKey(cfg: QuizConfig): string {
+  // each part keeps its own half-done run next to the whole list's
+  const part = cfg.part ? `:p${cfg.part}` : ''
   switch (cfg.mode) {
     case 'exam':
-      return `exam:${cfg.examId}`
+      return `exam:${cfg.examId}${part}`
     case 'chapter':
-      return `chapter:${cfg.chapter}`
+      return `chapter:${cfg.chapter}${part}`
     case 'teacher':
-      return `teacher:${cfg.examId}`
+      return `teacher:${cfg.examId}${part}`
     default:
       return cfg.mode
   }
 }
 
+/** The fixed list an exam / chapter / teacher run is drawn from, in its own order. */
+export function fixedListIds(cfg: Pick<QuizConfig, 'mode' | 'examId' | 'chapter'>): string[] {
+  switch (cfg.mode) {
+    case 'exam':
+      return EXAM_BY_ID.get(cfg.examId ?? '')?.questionIds ?? []
+    case 'chapter':
+      return questionsOfChapter(cfg.chapter ?? 0).map((q) => q.id)
+    case 'teacher':
+      return TEACHER_SET_BY_ID.get(cfg.examId ?? '')?.questionIds ?? []
+    default:
+      return []
+  }
+}
+
 export function sessionLabel(cfg: QuizConfig): string {
+  const base = baseLabel(cfg)
+  return cfg.part && isFixedSet(cfg.mode) ? `${base} · Phần ${cfg.part}` : base
+}
+
+function baseLabel(cfg: QuizConfig): string {
   switch (cfg.mode) {
     case 'exam':
       return `Đề ${EXAM_BY_ID.get(cfg.examId ?? '')?.code ?? '?'}`
@@ -95,11 +120,16 @@ export function sessionLabel(cfg: QuizConfig): string {
 }
 
 function pickIds(cfg: QuizConfig, progress: Pick<ProgressState, 'wrong' | 'retry'>): string[] {
+  if (cfg.part && isFixedSet(cfg.mode)) {
+    const ids = partIds(fixedListIds(cfg), cfg.part)
+    // a chapter part is shuffled like a whole chapter; exam and teacher parts keep their order
+    return cfg.mode === 'chapter' ? shuffle(ids) : ids
+  }
   switch (cfg.mode) {
     case 'exam':
-      return EXAM_BY_ID.get(cfg.examId ?? '')?.questionIds ?? []
+      return fixedListIds(cfg)
     case 'chapter':
-      return shuffle(questionsOfChapter(cfg.chapter ?? 0).map((q) => q.id))
+      return shuffle(fixedListIds(cfg))
     case 'random': {
       const pool = QUESTIONS.filter(
         (q) => (!cfg.chapters || cfg.chapters.includes(q.chapter)) && (!cfg.skipUncertain || !q.uncertain),
@@ -114,7 +144,7 @@ function pickIds(cfg: QuizConfig, progress: Pick<ProgressState, 'wrong' | 'retry
     case 'wrong':
       return shuffle(progress.wrong.filter((id) => QUESTION_BY_ID.has(id)))
     case 'teacher': {
-      const ids = TEACHER_SET_BY_ID.get(cfg.examId ?? '')?.questionIds ?? []
+      const ids = fixedListIds(cfg)
       return cfg.examId === TEACHER_ALL_ID ? shuffle(ids) : ids
     }
     case 'retry':
@@ -136,6 +166,7 @@ export function createSession(
     label: sessionLabel(cfg),
     examId: cfg.examId,
     chapter: cfg.chapter,
+    part: cfg.part && isFixedSet(cfg.mode) ? cfg.part : undefined,
     questionIds,
     answers: {},
     index: 0,

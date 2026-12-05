@@ -1,6 +1,7 @@
 import { Check, Clock, PlayCircle, RotateCcw, Timer, TriangleAlert, X } from 'lucide-react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
 import { resumeHref } from '../quiz/links'
+import { PartLinks } from '../quiz/PartLinks'
 import { EXAMS, MOCK_DEFAULTS, QUESTIONS } from '../../data/catalog'
 import type { Exam } from '../../data/types'
 import { ButtonLink } from '../../design/components/Button'
@@ -53,6 +54,8 @@ function ExamCard({ exam, progress }: { exam: Exam; progress: ProgressState }) {
           </span>
         )}
       </p>
+
+      <PartLinks mode="exam" examId={exam.id} ids={exam.questionIds} name={`đề ${exam.code}`} progress={progress} className="mt-4" />
 
       <div className="mt-auto flex flex-wrap gap-2 pt-4">
         {answered > 0 ? (

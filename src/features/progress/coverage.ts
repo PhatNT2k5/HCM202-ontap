@@ -32,7 +32,8 @@ export function coverage(ids: readonly string[], stats: Readonly<Record<string, 
 export function bestExamScore(sessions: readonly SessionRecord[], examId: string): number | null {
   let best: number | null = null
   for (const s of sessions) {
-    if (s.examId !== examId || (s.mode !== 'exam' && s.mode !== 'mock') || s.total <= 0) continue
+    // a run over one part of the exam is not an exam score
+    if (s.examId !== examId || (s.mode !== 'exam' && s.mode !== 'mock') || s.part !== undefined || s.total <= 0) continue
     const score = Math.round((s.correct / s.total) * 100) / 10
     if (best === null || score > best) best = score
   }

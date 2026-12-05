@@ -1,4 +1,4 @@
-import { Check, Home, Image as ImageIcon, RefreshCw, RotateCcw, X } from 'lucide-react'
+import { ArrowRight, Check, Home, Image as ImageIcon, RefreshCw, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { PageLayout } from '../../app/PageLayout'
 import { hasSourceImage } from '../../data/catalog'
@@ -17,7 +17,9 @@ import { Explanation } from './Explanation'
 import { missedQuestions } from './grading'
 import { MODE_LABEL, retryNow, runCrumbs } from './links'
 import { UncertainNote } from './QuestionCard'
+import { splitParts } from './parts'
 import { formatDuration, type QuizResult } from './runner'
+import { fixedListIds } from './session'
 import { SourceImageDialog } from './SourceImageDialog'
 
 /** passing mark on the 0–100 scale (5/10, as in FE) */
@@ -51,6 +53,8 @@ export function ResultView({ result, masteryBefore, fresh, onRestart }: ResultVi
   const missed = missedQuestions(questions, session.answers)
   const v = verdict(score.percent)
   const delta = masteryBefore === null ? null : Math.round((summary.score - masteryBefore) * 10) / 10
+  const partCount = session.part ? splitParts(fixedListIds(session)).length : 0
+  const nextPart = session.part && session.part < partCount ? session.part + 1 : null
 
   const played = useRef(false)
   useEffect(() => {
@@ -90,8 +94,18 @@ export function ResultView({ result, masteryBefore, fresh, onRestart }: ResultVi
               </Button>
             )}
             <Button variant={missed.length > 0 ? 'soft' : 'accent'} size="lg" icon={<RefreshCw />} onClick={onRestart}>
-              {isMock ? 'Thi lại' : 'Làm lại cả bài'}
+              {isMock ? 'Thi lại' : session.part ? 'Làm lại phần này' : 'Làm lại cả bài'}
             </Button>
+            {nextPart && (
+              <ButtonLink
+                href={href('/quiz', { mode: session.mode, exam: session.examId, chapter: session.chapter, part: nextPart })}
+                variant="soft"
+                size="lg"
+                trailing={<ArrowRight />}
+              >
+                Phần {nextPart}/{partCount}
+              </ButtonLink>
+            )}
             {wrongTotal > 0 && (
               <ButtonLink href={href('/quiz', { mode: 'wrong' })} variant="ghost" size="lg">
                 Ôn tất cả câu sai ({wrongTotal})
