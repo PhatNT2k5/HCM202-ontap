@@ -1,7 +1,7 @@
 import type { Route } from '../lib/router'
 import { href } from '../lib/router'
 
-export type NavId = 'home' | 'exams' | 'chapters' | 'teacher' | 'mock' | 'random' | 'wrong' | 'stats'
+export type NavId = 'home' | 'exams' | 'chapters' | 'teacher' | 'mock' | 'random' | 'wrong' | 'stats' | 'sync'
 
 export interface NavItem {
   id: NavId
@@ -18,6 +18,7 @@ export const NAV: Record<NavId, NavItem> = {
   random: { id: 'random', label: 'Trộn câu', href: href('/setup', { mode: 'random' }) },
   wrong: { id: 'wrong', label: 'Câu sai', href: href('/quiz', { mode: 'wrong' }) },
   stats: { id: 'stats', label: 'Thống kê', href: href('/stats') },
+  sync: { id: 'sync', label: 'Đồng bộ', href: href('/sync') },
 }
 
 const BY_QUIZ_MODE: Record<string, NavId> = {
@@ -43,6 +44,8 @@ export function activeNav({ path, params }: Route): NavId | null {
       return 'teacher'
     case '/stats':
       return 'stats'
+    case '/sync':
+      return 'sync'
     case '/quiz':
     case '/setup':
       return BY_QUIZ_MODE[params.get('mode') ?? ''] ?? null
@@ -60,7 +63,7 @@ const LEGACY_ANCHORS: Record<string, string> = {
   main: '/',
 }
 
-export const KNOWN_PATHS = new Set(['/', '/exams', '/chapters', '/teacher', '/quiz', '/setup', '/stats'])
+export const KNOWN_PATHS = new Set(['/', '/exams', '/chapters', '/teacher', '/quiz', '/setup', '/stats', '/sync'])
 
 /** The path a hash should be replaced with, or null when it is fine as it is. */
 export function redirectFor(path: string): string | null {

@@ -1,7 +1,7 @@
 /** The app's single progress store, bound to window.localStorage. */
 import { useStore } from 'zustand'
 import { QUESTION_BY_ID } from '../../data/catalog'
-import { PROGRESS_KEY, createProgressStore, type KeyValueStorage, type ProgressState } from './store'
+import { PROGRESS_KEY, createProgressStore, parseProgress, type KeyValueStorage, type ProgressState } from './store'
 
 export type { QuestionStat, QuizMode, SavedSession, SessionRecord, ProgressState } from './store'
 
@@ -49,4 +49,10 @@ export const {
   setRetry,
   markClustersSeen,
   resetProgress,
+  replaceProgress,
 } = progress.actions
+
+/** Turns progress from elsewhere (another device) into a valid state, like stored progress. */
+export function parseForeignProgress(data: unknown): ProgressState {
+  return parseProgress(JSON.stringify(data), (id) => QUESTION_BY_ID.has(id))
+}

@@ -34,6 +34,7 @@ Mở link Vercel của app rồi:
   - Dữ liệu: `src/data/bank/teacher.json` + `src/data/explain/why-teacher.json`, sinh bằng `npx tsx scripts/export-legacy.ts --to .cache/data`, rồi `python -I scripts/extract_teacher.py .cache/data thay-5=<game.html> thay-6=<game.html> …` (chỉ trích lại các bộ được nêu, các bộ khác giữ nguyên), rồi `npm run data:migrate -- --from .cache/data`. Trong mã trò chơi đáp án đúng luôn đứng đầu, script xáo A/B/C/D theo id nên ổn định giữa các lần build.
   - Câu "mốc năm" được chuyển thành trắc nghiệm với 3 năm nhiễu lân cận; 2 câu thử thách cuối (bản đồ thiếu Hoàng Sa, Trường Sa; "con rắn độc" tập trung ở thuộc địa) vốn là câu tự luận / bắn mục tiêu nên phương án nhiễu do script tự soạn.
 - **Học theo phần**: đề, chương và bộ của thầy dài hơn 20 câu được chia thành các phần tối đa 20 câu (`src/features/quiz/parts.ts`). Trong một phần, hết lượt mà còn câu sai hoặc bỏ trống thì có vòng mới chỉ gồm các câu đó, lặp tới khi đúng hết mới tính là hoàn thành phần (`rounds.ts`); điểm tính theo lần làm đầu. Nút chính của mỗi chương / bộ đi theo phần đầu tiên chưa hoàn thành (`partProgress.ts`), lượt làm cả bộ vẫn mở được bằng liên kết bên dưới.
+- **Đồng bộ thiết bị** (trang *Đồng bộ*): máy A bấm *Tạo mã đồng bộ* được mã 8 ký tự (vd `K7Q2-MX9P`), máy B nhập mã đó. Tiến độ hai máy được gộp (câu làm ở cả hai nơi lấy lần trả lời mới hơn, lịch sử bài làm cộng lại), rồi tự đồng bộ khi làm bài, khi mở lại app và mỗi phút. Không cần tài khoản; ai có mã đều xem và sửa được tiến độ đó. Mã hết hạn nếu một năm không đồng bộ.
 - **Âm thanh** chiptune tự tổng hợp bằng Web Audio API (không dùng file): tiếng đúng / sai khi chọn đáp án và nhạc khi hết chương / hết bài (vui, bình thường hoặc buồn theo điểm). Nút loa trên header để tắt/bật.
 - Dark mode (theo hệ thống + nút chuyển), dùng tốt trên điện thoại.
 
@@ -50,6 +51,7 @@ npm test         # Vitest: chấm điểm, điểm thành thạo, đồng hồ, 
 ## Deploy
 
 - **Vercel** (đang dùng): import repo, Vercel tự nhận Vite (`vercel.json`, đã cấu hình header để `sw.js` luôn được kiểm tra bản mới). PWA cần HTTPS — Vercel có sẵn.
+- **Đồng bộ thiết bị** cần một kho Redis: trên Vercel vào *Storage → Upstash for Redis* (gói miễn phí), nối vào project để Vercel tự thêm biến `KV_REST_API_URL` và `KV_REST_API_TOKEN` (hoặc tự đặt `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`), rồi deploy lại. API nằm ở `api/sync.ts` (Vercel Function, gọi REST của Upstash bằng `fetch`, không cần thư viện). Chưa có kho thì trang Đồng bộ báo "Máy chủ đồng bộ chưa được bật". Khi chạy `npm run dev`, `/api/sync` dùng kho trong bộ nhớ (mất khi tắt dev server) để thử trên máy.
 - **GitHub Pages** (tùy chọn): bật *Settings → Pages → Source: GitHub Actions*, rồi chạy tay workflow `.github/workflows/deploy.yml` ở tab Actions.
 
 Web dùng hash routing (`#/quiz?...`) và `base: './'` nên chạy được ở mọi đường dẫn con, không cần cấu hình rewrite.

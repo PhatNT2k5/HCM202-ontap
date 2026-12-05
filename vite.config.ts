@@ -1,12 +1,45 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import type { IncomingMessage } from 'node:http'
+import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { createSyncHandler, memoryStore } from './api/sync.ts'
+
+/**
+ * `npm run dev` only: serves /api/sync from an in-memory store, so syncing can be tried locally
+ * without Upstash. Nothing of this reaches the build; on Vercel the real function in api/ answers.
+ */
+function devSyncApi(): Plugin {
+  const store = memoryStore()
+  const handle = createSyncHandler(() => store)
+  const bodyOf = async (req: IncomingMessage) => {
+    const chunks: Buffer[] = []
+    for await (const chunk of req) chunks.push(chunk as Buffer)
+    return Buffer.concat(chunks).toString('utf8')
+  }
+  return {
+    name: 'dev-sync-api',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/api/sync', (req, res, next) => {
+        void (async () => {
+          const method = req.method ?? 'GET'
+          const body = method === 'GET' || method === 'HEAD' ? undefined : await bodyOf(req)
+          const response = await handle(new Request(`http://localhost${req.originalUrl ?? req.url ?? ''}`, { method, body }))
+          res.statusCode = response.status
+          response.headers.forEach((value, key) => res.setHeader(key, value))
+          res.end(await response.text())
+        })().catch(next)
+      })
+    },
+  }
+}
 
 // Relative base so the build works on GitHub Pages sub-paths and on Vercel.
 export default defineConfig({
   base: './',
   plugins: [
+    devSyncApi(),
     react(),
     tailwindcss(),
     VitePWA({

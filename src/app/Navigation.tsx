@@ -1,6 +1,7 @@
 import {
   BookOpen,
   ChartColumn,
+  CloudCheck,
   Download,
   Ellipsis,
   FileText,
@@ -35,11 +36,12 @@ const ICONS: Record<NavId, LucideIcon> = {
   random: Shuffle,
   wrong: RotateCcw,
   stats: ChartColumn,
+  sync: CloudCheck,
 }
 
-const RAIL_ORDER: NavId[] = ['home', 'exams', 'chapters', 'teacher', 'mock', 'random', 'wrong', 'stats']
+const RAIL_ORDER: NavId[] = ['home', 'exams', 'chapters', 'teacher', 'mock', 'random', 'wrong', 'stats', 'sync']
 const BAR_ORDER: NavId[] = ['home', 'exams', 'chapters', 'wrong']
-const MORE_ORDER: NavId[] = ['teacher', 'mock', 'random', 'stats']
+const MORE_ORDER: NavId[] = ['teacher', 'mock', 'random', 'stats', 'sync']
 
 function CountBadge({ count, className }: { count: number; className?: string }) {
   if (count <= 0) return null

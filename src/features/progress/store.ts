@@ -123,6 +123,8 @@ export interface ProgressActions {
   setRetry(ids: readonly string[]): void
   markClustersSeen(chapters: readonly number[]): void
   resetProgress(): void
+  /** Swap in a whole state (merged progress from another device). */
+  replaceProgress(next: ProgressState): void
 }
 
 export type ProgressStore = StoreApi<ProgressState>
@@ -227,6 +229,9 @@ export function createProgressStore({ storage, knownQuestion, now = Date.now }: 
       writing = true // do not write the empty state back: the key stays absent, like v1
       store.setState({ ...EMPTY_PROGRESS }, true)
       writing = false
+    },
+    replaceProgress(next) {
+      store.setState(next, true)
     },
   }
 

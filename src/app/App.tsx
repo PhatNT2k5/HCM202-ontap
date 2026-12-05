@@ -4,6 +4,7 @@ import { HomePage } from '../features/home/HomePage'
 import { cn } from '../lib/cn'
 import { onIdle } from '../lib/idle'
 import { useRoute } from '../lib/router'
+import { startAutoSync } from '../features/sync/sync'
 import { BottomBar, IconRail } from './Navigation'
 import { NoticeStrip } from './NoticeStrip'
 import { redirectFor } from './nav'
@@ -18,6 +19,7 @@ const pageLoaders = {
   quiz: () => import('../features/quiz/QuizPage'),
   setup: () => import('../features/setup/SetupPage'),
   stats: () => import('../features/stats/StatsPage'),
+  sync: () => import('../features/sync/SyncPage'),
 }
 const ExamsPage = lazy(() => pageLoaders.exams().then((m) => ({ default: m.ExamsPage })))
 const ChaptersPage = lazy(() => pageLoaders.chapters().then((m) => ({ default: m.ChaptersPage })))
@@ -25,6 +27,7 @@ const TeacherPage = lazy(() => pageLoaders.teacher().then((m) => ({ default: m.T
 const QuizPage = lazy(() => pageLoaders.quiz().then((m) => ({ default: m.QuizPage })))
 const SetupPage = lazy(() => pageLoaders.setup().then((m) => ({ default: m.SetupPage })))
 const StatsPage = lazy(() => pageLoaders.stats().then((m) => ({ default: m.StatsPage })))
+const SyncPage = lazy(() => pageLoaders.sync().then((m) => ({ default: m.SyncPage })))
 
 function prefetchPages(): () => void {
   return onIdle(() => {
@@ -57,6 +60,7 @@ export default function App() {
   }, [route.path, query])
 
   useEffect(prefetchPages, [])
+  useEffect(startAutoSync, [])
 
   const inQuiz = route.path === '/quiz'
   let page: ReactNode
@@ -78,6 +82,9 @@ export default function App() {
       break
     case '/stats':
       page = <StatsPage />
+      break
+    case '/sync':
+      page = <SyncPage />
       break
     default:
       page = <HomePage />

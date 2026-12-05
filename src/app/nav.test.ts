@@ -15,6 +15,7 @@ describe('activeNav', () => {
     ['/quiz', 'mode=teacher&exam=thay-all', 'teacher'],
     ['/quiz', 'mode=retry', 'wrong'],
     ['/stats', '', 'stats'],
+    ['/sync', '', 'sync'],
   ])('%s?%s → %s', (path, query, id) => {
     expect(activeNav(route(path, query))).toBe(id)
   })
