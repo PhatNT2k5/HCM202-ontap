@@ -222,6 +222,102 @@
     "thay4-m3-16",
     "thay4-m3-17"
    ]
+  },
+  {
+   "id": "thay-5",
+   "title": "Giải Mã Mê Cung",
+   "subtitle": "Chương IV: Nhà nước dân chủ, pháp quyền, trong sạch, vững mạnh",
+   "questionIds": [
+    "thay5-01",
+    "thay5-02",
+    "thay5-03",
+    "thay5-04",
+    "thay5-05",
+    "thay5-06",
+    "thay5-07",
+    "thay5-08",
+    "thay5-09",
+    "thay5-10",
+    "thay5-11",
+    "thay5-12",
+    "thay5-13",
+    "thay5-14",
+    "thay5-15",
+    "thay5-16",
+    "thay5-17",
+    "thay5-18",
+    "thay5-19",
+    "thay5-20",
+    "thay5-21",
+    "thay5-22",
+    "thay5-23",
+    "thay5-24",
+    "thay5-25",
+    "thay5-26",
+    "thay5-27",
+    "thay5-28",
+    "thay5-29",
+    "thay5-30",
+    "thay5-31",
+    "thay5-32"
+   ]
+  },
+  {
+   "id": "thay-6",
+   "title": "Trúc Xanh",
+   "subtitle": "Chương V: đại đoàn kết toàn dân tộc và đoàn kết quốc tế (trò chơi không kèm giải thích)",
+   "questionIds": [
+    "thay6-01",
+    "thay6-02",
+    "thay6-03",
+    "thay6-04",
+    "thay6-05",
+    "thay6-06",
+    "thay6-07",
+    "thay6-08",
+    "thay6-09",
+    "thay6-10",
+    "thay6-11",
+    "thay6-12",
+    "thay6-13",
+    "thay6-14",
+    "thay6-15",
+    "thay6-16",
+    "thay6-17",
+    "thay6-18",
+    "thay6-19",
+    "thay6-20",
+    "thay6-21",
+    "thay6-22",
+    "thay6-23",
+    "thay6-24",
+    "thay6-25",
+    "thay6-26",
+    "thay6-27",
+    "thay6-28",
+    "thay6-29",
+    "thay6-30",
+    "thay6-31",
+    "thay6-32",
+    "thay6-33",
+    "thay6-34",
+    "thay6-35",
+    "thay6-36",
+    "thay6-37",
+    "thay6-38",
+    "thay6-39",
+    "thay6-40",
+    "thay6-41",
+    "thay6-42",
+    "thay6-43",
+    "thay6-44",
+    "thay6-45",
+    "thay6-46",
+    "thay6-47",
+    "thay6-48",
+    "thay6-49",
+    "thay6-50"
+   ]
   }
  ],
  "questions": [
@@ -4319,6 +4415,1728 @@
    "image": "",
    "sources": [],
    "chapter": 4
+  },
+  {
+   "id": "thay5-01",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong thư gửi Ủy ban nhân dân các kỳ, tỉnh, huyện và làng (tháng 10/1945), Hồ Chí Minh khẳng định các cơ quan của Chính phủ đều giữ vị thế nào đối với nhân dân?",
+   "options": {
+    "A": "Chủ nhân của dân",
+    "B": "Công bộc của dân",
+    "C": "Cấp trên của dân",
+    "D": "Thầy giáo của dân"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-02",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong bài viết \"Dân chủ\" (1953), Hồ Chí Minh khẳng định \"Nước ta là nước dân chủ, địa vị cao nhất là..., vì dân là chủ\"?",
+   "options": {
+    "A": "Chính phủ",
+    "B": "cán bộ",
+    "C": "dân",
+    "D": "Quốc hội"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-03",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong bài báo \"Dân vận\" (1949), Hồ Chí Minh khẳng định \"Bao nhiêu lợi ích đều vì dân. Bao nhiêu quyền hạn đều...\"?",
+   "options": {
+    "A": "của Chính phủ",
+    "B": "của dân",
+    "C": "của các đoàn thể",
+    "D": "của cán bộ"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-04",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Cuộc Tổng tuyển cử đầu tiên trong lịch sử dân tộc để bầu ra Quốc hội nước Việt Nam Dân chủ Cộng hòa diễn ra vào thời gian nào?",
+   "options": {
+    "A": "Ngày 19/12/1946",
+    "B": "Ngày 2/9/1945",
+    "C": "Ngày 6/1/1946",
+    "D": "Ngày 9/11/1946"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-05",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Bản Hiến pháp đầu tiên của nước Việt Nam Dân chủ Cộng hòa được Quốc hội thông qua vào thời gian nào?",
+   "options": {
+    "A": "Ngày 2/3/1946",
+    "B": "Ngày 19/8/1945",
+    "C": "Ngày 6/1/1946",
+    "D": "Ngày 9/11/1946"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-06",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong thư gửi Ủy ban nhân dân các kỳ, tỉnh, huyện và làng (tháng 10/1945), Hồ Chí Minh khẳng định quyền lực thuộc về nhân dân qua câu nói \"Nếu Chính phủ làm hại dân thì dân có quyền...\"?",
+   "options": {
+    "A": "đuổi Chính phủ",
+    "B": "chỉ trích Chính phủ",
+    "C": "giải tán Chính phủ",
+    "D": "bãi miễn Chính phủ"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-07",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong tác phẩm \"Việt Nam yêu cầu ca\" (1922), Hồ Chí Minh đã nhấn mạnh yêu cầu xây dựng Nhà nước pháp quyền qua hai câu thơ: \"Bảy xin hiến pháp ban hành / Trăm điều phải có... pháp quyền\"?",
+   "options": {
+    "A": "uy nghiêm",
+    "B": "luật lệ",
+    "C": "thần linh",
+    "D": "tinh thần"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-08",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Năm 1919, Nguyễn Ái Quốc thay mặt những người Việt Nam yêu nước tại Pháp gửi tới Hội nghị Vécxai văn kiện nào sau đây?",
+   "options": {
+    "A": "\"Tuyên ngôn Độc lập nước Việt Nam\"",
+    "B": "\"Bản yêu sách của nhân dân An Nam\"",
+    "C": "\"Chính cương vắn tắt của Đảng\"",
+    "D": "\"Lời kêu gọi toàn quốc kháng chiến\""
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-09",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong thư gửi Ủy ban nhân dân các kỳ, tỉnh, huyện và làng (tháng 10/1945), Hồ Chí Minh dặn thói quen công tác đối với dân: \"Việc gì lợi cho dân, ta phải hết sức làm. Việc gì hại đến dân, ta phải...\"?",
+   "options": {
+    "A": "báo cáo cấp trên",
+    "B": "kiên quyết hủy",
+    "C": "hết sức tránh",
+    "D": "chủ động phòng"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-10",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, Người xác định tệ tham ô, lãng phí và quan liêu là loại kẻ thù nào của cách mạng?",
+   "options": {
+    "A": "Lỗi kỹ thuật hành chính",
+    "B": "\"Giặc ngoại xâm\" hung bạo",
+    "C": "\"Giặc nội xâm\" nguy hiểm",
+    "D": "Tàn dư tư tưởng phong kiến"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-11",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo Giáo trình Tư tưởng Hồ Chí Minh, Nhà nước Việt Nam do Hồ Chí Minh sáng lập mang bản chất của giai cấp nào?",
+   "options": {
+    "A": "Giai cấp nông dân",
+    "B": "Giai cấp công nhân",
+    "C": "Tầng lớp trí thức",
+    "D": "Tầng lớp tiểu tư sản"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-12",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, bản chất giai cấp công nhân của Nhà nước Việt Nam thống nhất hài hòa với những tính chất nào sau đây?",
+   "options": {
+    "A": "Tính nhân dân và tính dân tộc",
+    "B": "Tính tôn giáo và tính truyền thống",
+    "C": "Tính tự phát và tính địa phương",
+    "D": "Tính khu vực và tính quốc tế"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-13",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, bản chất giai cấp công nhân của Nhà nước Việt Nam thể hiện ở nguyên tắc tổ chức và hoạt động nào?",
+   "options": {
+    "A": "Tập thể lãnh đạo, cá nhân phụ trách",
+    "B": "Tự phê bình và phê bình",
+    "C": "Tập trung dân chủ",
+    "D": "Hiệp thương dân chủ"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-14",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Lời nói đầu của bản Hiến pháp năm nào khẳng định: “Nhà nước của ta là Nhà nước dân chủ nhân dân, dựa trên nền tảng liên minh công nông, do giai cấp công nhân lãnh đạo”?",
+   "options": {
+    "A": "Năm 1959",
+    "B": "Năm 1980",
+    "C": "Năm 1946",
+    "D": "Năm 1992"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-15",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Hồ Chí Minh khẳng định: “Trong nước Việt Nam Dân chủ Cộng hoà của chúng ta, tất cả mọi quyền lực đều là của…”. Từ còn thiếu là gì?",
+   "options": {
+    "A": "nhân dân",
+    "B": "Quốc hội",
+    "C": "Chính phủ",
+    "D": "Hội đồng nhân dân"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-16",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo Giáo trình, hình thức dân chủ nào được Hồ Chí Minh luôn coi trọng vì đây là “hình thức dân chủ hoàn bị nhất”?",
+   "options": {
+    "A": "Dân chủ ở cơ sở",
+    "B": "Dân chủ gián tiếp",
+    "C": "Dân chủ tư sản",
+    "D": "Dân chủ trực tiếp"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-17",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, trong hình thức dân chủ gián tiếp, quyền lực nhà nước là “…” của nhân dân. Cụm từ còn thiếu là gì?",
+   "options": {
+    "A": "thừa ủy quyền",
+    "B": "phương tiện",
+    "C": "đày tớ",
+    "D": "công cụ"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-18",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Hồ Chí Minh đặt câu hỏi: “Dân làm chủ thì Chủ tịch, bộ trưởng, thứ trưởng, ủy viên này ủy viên khác là làm gì?”. Câu trả lời của Người là gì?",
+   "options": {
+    "A": "Làm đày tớ cho nhân dân",
+    "B": "Làm người kiểm soát quyền lực",
+    "C": "Làm người lãnh đạo nhân dân",
+    "D": "Làm người thay mặt nhân dân"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-19",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Hồ Chí Minh kịch liệt phê phán những cán bộ thoái hóa, biến chất, từ chỗ là công bộc của dân đã trở thành gì?",
+   "options": {
+    "A": "“Bệnh mẹ”",
+    "B": "“Quan cách mạng”",
+    "C": "“Giặc nội xâm”",
+    "D": "“Bạn đồng minh của thực dân và phong kiến”"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-20",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo Giáo trình, nếu “dân là chủ” xác định vị thế của nhân dân đối với quyền lực nhà nước, thì “dân làm chủ” nhấn mạnh điều gì?",
+   "options": {
+    "A": "Quyền bầu cử, phúc quyết của nhân dân theo trình tự dân chủ",
+    "B": "Quyền lợi và nghĩa vụ của nhân dân với tư cách là người chủ",
+    "C": "Địa vị chủ thể tối cao của mọi quyền lực là nhân dân",
+    "D": "Quyền kiểm soát, phê bình và bãi miễn của nhân dân"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-21",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Hồ Chí Minh nói: “Chúng ta là những người lao động làm chủ nước nhà. Muốn làm chủ được tốt, phải có…”. Cụm từ còn thiếu là gì?",
+   "options": {
+    "A": "năng lực làm chủ",
+    "B": "đạo đức công dân",
+    "C": "trình độ dân trí",
+    "D": "ý thức chính trị"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-22",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo Giáo trình, thước đo một Nhà nước vì dân theo tư tưởng Hồ Chí Minh là gì?",
+   "options": {
+    "A": "Phải quản lý bằng pháp luật",
+    "B": "Phải được lòng dân",
+    "C": "Phải kiểm soát được quyền lực",
+    "D": "Phải có hiến pháp dân chủ"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-23",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, để làm người thay mặt nhân dân, người cán bộ phải gồm đủ cả hai yếu tố nào?",
+   "options": {
+    "A": "Đức và tài",
+    "B": "Dân chủ và tập trung",
+    "C": "Quyền lợi và nghĩa vụ",
+    "D": "Lý luận và thực tiễn"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-24",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong phiên họp đầu tiên của Chính phủ lâm thời (ngày 3/9/1945), Hồ Chí Minh đề nghị: “Chúng ta phải có một … dân chủ”. Từ còn thiếu là gì?",
+   "options": {
+    "A": "chính phủ",
+    "B": "quốc hội",
+    "C": "mặt trận",
+    "D": "hiến pháp"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-25",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Quốc hội khóa I nước Việt Nam Dân chủ Cộng hòa họp phiên đầu tiên vào ngày nào?",
+   "options": {
+    "A": "Ngày 6/1/1946",
+    "B": "Ngày 3/9/1945",
+    "C": "Ngày 2/9/1945",
+    "D": "Ngày 2/3/1946"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-26",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, Nhà nước quản lý xã hội bằng nhiều biện pháp, nhưng quan trọng nhất là quản lý bằng gì?",
+   "options": {
+    "A": "Công tác kiểm tra",
+    "B": "Đường lối, chủ trương",
+    "C": "Hiến pháp và pháp luật",
+    "D": "Bộ máy nhà nước"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-27",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong thư gửi Hội nghị Tư pháp toàn quốc, Hồ Chí Minh yêu cầu những người phụ trách thi hành pháp luật nêu cao cái gương nào?",
+   "options": {
+    "A": "“Cần, kiệm, liêm, chính”",
+    "B": "“Lo trước thiên hạ, vui sau thiên hạ”",
+    "C": "“Trung với nước, hiếu với dân”",
+    "D": "“Phụng công, thủ pháp, chí công vô tư”"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-28",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo quan điểm “pháp quyền nhân nghĩa” của Hồ Chí Minh, quyền nào là quyền cao nhất trong các quyền tự nhiên của con người?",
+   "options": {
+    "A": "Quyền sống",
+    "B": "Quyền tự do",
+    "C": "Quyền bình đẳng",
+    "D": "Quyền mưu cầu hạnh phúc"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-29",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Hồ Chí Minh nhấn mạnh: “Phải tổ chức sự kiểm soát, mà muốn kiểm soát đúng thì cũng phải có … giúp mới được”. Từ còn thiếu là gì?",
+   "options": {
+    "A": "cấp ủy",
+    "B": "pháp luật",
+    "C": "Quốc hội",
+    "D": "quần chúng"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-30",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, căn bệnh nào là “bệnh gốc” sinh ra các bệnh tham ô, lãng phí?",
+   "options": {
+    "A": "Đặc quyền, đặc lợi",
+    "B": "Bệnh quan liêu",
+    "C": "Chủ nghĩa cá nhân",
+    "D": "Tư túng, chia rẽ"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-31",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, giải pháp căn bản và có ý nghĩa lâu dài để phòng, chống tiêu cực trong Nhà nước là gì?",
+   "options": {
+    "A": "Huy động sức mạnh của chủ nghĩa yêu nước vào cuộc chiến chống tiêu cực",
+    "B": "Thực hành dân chủ rộng rãi, phát huy quyền làm chủ của nhân dân",
+    "C": "Pháp luật, kỷ luật nghiêm minh, công tác kiểm tra thường xuyên",
+    "D": "Cán bộ đi trước làm gương, chức vụ càng cao trách nhiệm càng lớn"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-32",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo Hồ Chí Minh, trong xử lý tiêu cực của cán bộ, bên cạnh việc phạt nghiêm minh, đúng người đúng tội, cần lấy gì làm chủ yếu?",
+   "options": {
+    "A": "Giáo dục, cảm hóa",
+    "B": "Kiểm tra thường xuyên",
+    "C": "Kỷ luật nghiêm khắc",
+    "D": "Thuyên chuyển công tác"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay6-01",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Theo Hồ Chí Minh, yếu tố nào đóng vai trò là chiến lược lâu dài, nhất quán, quyết định sự thành công của cách mạng Việt Nam?",
+   "options": {
+    "A": "Tăng cường lực lượng quân sự",
+    "B": "Đấu tranh giai cấp triệt để",
+    "C": "Đại đoàn kết toàn dân tộc",
+    "D": "Tranh thủ viện trợ quốc tế"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-02",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Bài học lịch sử nào được Hồ Chí Minh tổng kết về mối quan hệ giữa đoàn kết và sự tồn vong của dân tộc Việt Nam?",
+   "options": {
+    "A": "\"Lúc nào quân đội mạnh thì nước ta độc lập, tự do. Trái lại lúc nào quân đội yếu thì bị nước ngoài xâm lấn\"",
+    "B": "\"Lúc nào dân ta đoàn kết muôn người như một thì nước ta độc lập, tự do. Trái lại lúc nào dân ta không đoàn kết thì bị nước ngoài xâm lấn\"",
+    "C": "\"Lúc nào kinh tế phát triển thì nước ta độc lập, tự do. Trái lại lúc nào kinh tế suy yếu thì bị nước ngoài xâm lấn\"",
+    "D": "\"Lúc nào ngoại giao khéo léo thì nước ta độc lập, tự do. Trái lại lúc nào ngoại giao kém thì bị nước ngoài xâm lấn\""
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-03",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Khẩu hiệu chiến lược nào của Hồ Chí Minh đã trở thành chân lý về vai trò của khối đại đoàn kết toàn dân tộc?",
+   "options": {
+    "A": "\"Muốn cứu nước và giải phóng dân tộc không có con đường nào khác con đường cách mạng vô sản\"",
+    "B": "\"Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại thành công\"",
+    "C": "\"Không có gì quý hơn độc lập, tự do\"",
+    "D": "\"Dù phải đốt cháy cả dãy Trường Sơn cũng phải giành cho được độc lập\""
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-04",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Luận điểm nào khẳng định mục đích ra mắt của Đảng Lao động Việt Nam ngày 3/3/1951 theo Hồ Chí Minh?",
+   "options": {
+    "A": "\"Mục đích của Đảng Lao động Việt Nam có thể gồm trong 8 chữ là: ĐOÀN KẾT TOÀN DÂN, PHỤNG SỰ TỔ QUỐC\"",
+    "B": "\"Mục đích của Đảng Lao động Việt Nam là lãnh đạo công nhân và nông dân đấu tranh giai cấp\"",
+    "C": "\"Mục đích của Đảng Lao động Việt Nam là mở rộng quan hệ đối ngoại với các nước\"",
+    "D": "\"Mục đích của Đảng Lao động Việt Nam là xây dựng quân đội chính quy và hiện đại\""
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-05",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Đối tượng nào bao gồm trong chủ thể của khối đại đoàn kết toàn dân tộc theo tư tưởng Hồ Chí Minh?",
+   "options": {
+    "A": "Chỉ gồm những người lao động sống ở trong nước",
+    "B": "Chỉ gồm giai cấp công nhân và giai cấp nông dân lao động",
+    "C": "Chỉ gồm các lực lượng tham gia vào các đoàn thể cách mạng",
+    "D": "Toàn thể nhân dân Việt Nam, không phân biệt dân tộc, giai cấp, tầng lớp, tôn giáo, lứa tuổi"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-06",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Hồ Chí Minh dùng từ \"ta\" trong tư tưởng đại đoàn kết toàn dân tộc để chỉ những ai?",
+   "options": {
+    "A": "Vừa là Đảng Cộng sản Việt Nam nói riêng, vừa là mọi người dân Việt Nam nói chung",
+    "B": "Chỉ riêng giai cấp công nhân và giai cấp nông dân",
+    "C": "Chỉ riêng lực lượng vũ trang nhân dân Việt Nam",
+    "D": "Chỉ riêng các cán bộ và đảng viên Đảng Cộng sản Việt Nam"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-07",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Lực lượng nào tạo thành nền tảng của khối đại đoàn kết toàn dân tộc theo tư tưởng Hồ Chí Minh?",
+   "options": {
+    "A": "Công nhân, nông dân và trí thức",
+    "B": "Nông dân, trí thức và thương gia",
+    "C": "Lực lượng vũ trang và thanh niên",
+    "D": "Công nhân, tiểu tư sản và tư sản dân tộc"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-08",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Yếu tố nào được Hồ Chí Minh xác định là \"hạt nhân\" của khối đại đoàn kết toàn dân tộc?",
+   "options": {
+    "A": "Sự mở rộng hợp tác quốc tế",
+    "B": "Sự đoàn kết và thống nhất trong Đảng",
+    "C": "Sự phát triển kinh tế của đất nước",
+    "D": "Lực lượng quốc phòng toàn dân"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-09",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Điểm quy tụ để xây dựng khối đại đoàn kết toàn dân tộc theo tư tưởng Hồ Chí Minh là gì?",
+   "options": {
+    "A": "Sự gia tăng thu nhập cá nhân của mọi tầng lớp",
+    "B": "Độc lập, tự do của dân tộc và hạnh phúc của nhân dân",
+    "C": "Việc mở rộng địa giới hành chính của quốc gia",
+    "D": "Việc xoá bỏ hoàn toàn các tôn giáo trong xã hội"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-10",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Hồ Chí Minh thể hiện tinh thần khoan dung, đại độ đối với những người Việt Nam từng có quá khứ đi nhầm đường bằng câu nói nào?",
+   "options": {
+    "A": "\"Không có gì quý hơn độc lập, tự do\"",
+    "B": "\"Thà hy sinh tất cả chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ\"",
+    "C": "\"Nước Việt Nam là một, dân tộc Việt Nam là một. Sông có thể cạn, núi có thể mòn, song chân lý ấy không bao giờ thay đổi\"",
+    "D": "\"Bất kỳ ai mà thật thà tán thành hòa bình, thống nhất, độc lập, dân chủ thì dù những người đó trước đây chống chúng ta, bây giờ chúng ta cũng thật thà đoàn kết với họ\""
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-11",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Tổ chức nào là hình thức tập hợp đại đoàn kết toàn dân tộc theo tư tưởng Hồ Chí Minh?",
+   "options": {
+    "A": "Các hiệp hội thương mại tư nhân",
+    "B": "Hệ thống các cơ quan hành chính nhà nước",
+    "C": "Các câu lạc bộ tự phát của nhân dân",
+    "D": "Mặt trận dân tộc thống nhất"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-12",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Tên gọi của Mặt trận dân tộc thống nhất do Đảng Cộng sản Việt Nam thành lập vào tháng 5/1941 là gì?",
+   "options": {
+    "A": "Mặt trận Liên Việt",
+    "B": "Mặt trận Dân chủ Đông Dương",
+    "C": "Hội Phản đế Đồng minh",
+    "D": "Mặt trận Việt Minh (Việt Nam Độc lập Đồng minh)"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-13",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Nguyên tắc làm việc chủ yếu trong quan hệ giữa các thành viên của Mặt trận dân tộc thống nhất là gì?",
+   "options": {
+    "A": "Mệnh lệnh hành chính",
+    "B": "Hiệp thương dân chủ",
+    "C": "Bắt buộc tuân thủ không thảo luận",
+    "D": "Quyết định cá nhân"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-14",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Vì sao Hồ Chí Minh khẳng định đại đoàn kết toàn dân tộc là một mục tiêu, nhiệm vụ hàng đầu của cách mạng Việt Nam?",
+   "options": {
+    "A": "Vì đoàn kết quốc tế chỉ là phụ thuộc, không ảnh hưởng tới tiến trình cách mạng",
+    "B": "Vì đoàn kết chỉ cần thiết trong giai đoạn đấu tranh giành chính quyền",
+    "C": "Vì tập hợp nhân dân giúp cắt giảm chi phí quân sự và hành chính",
+    "D": "Vì cách mạng là sự nghiệp của quần chúng, do quần chúng và vì quần chúng, đại đoàn kết tạo nên sức mạnh tự giải phóng"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-15",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Thái độ của Hồ Chí Minh đối với đồng bào các dân tộc thiểu số và các tôn giáo khác nhau được thể hiện như thế nào trong chính sách đại đoàn kết?",
+   "options": {
+    "A": "Chỉ ưu tiên đoàn kết với các tôn giáo lớn và dân tộc đa số",
+    "B": "Tôn trọng sự đa dạng, bảo đảm bình đẳng, đoàn kết tôn giáo, đoàn kết các dân tộc anh em trên cơ sở yêu nước",
+    "C": "Coi tín ngưỡng tôn giáo là trở ngại cho việc xây dựng khối đại đoàn kết toàn dân",
+    "D": "Yêu cầu xóa bỏ ranh giới tôn giáo và tập quán dân tộc để hòa nhập hoàn toàn"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-16",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Theo Hồ Chí Minh, vì sao giai cấp công nhân và giai cấp nông dân là gốc của khối đại đoàn kết toàn dân tộc?",
+   "options": {
+    "A": "Vì họ là người trực tiếp sản xuất tài phú, đông đảo nhất và bị áp bức bóc lột nặng nề nhất",
+    "B": "Vì họ nắm giữ toàn bộ cơ sở vật chất và tài chính quốc gia",
+    "C": "Vì họ là lực lượng duy nhất có tri thức khoa học hiện đại trong xã hội",
+    "D": "Vì họ có khả năng tài chính tự trang bị vũ khí cho cách mạng"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-17",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Quan điểm nào thể hiện thái độ bao dung, đại độ của Hồ Chí Minh đối với con người nhằm mở rộng khối đại đoàn kết?",
+   "options": {
+    "A": "\"Trong mấy triệu người cũng có người thế này thế khác, nhưng thế này hay thế khác đều là dòng dõi tổ tiên ta. Vậy nên ta phải khoan hồng đại độ...\"",
+    "B": "\"Giai cấp công nhân phải loại bỏ hoàn toàn các giai cấp khác khỏi khối đoàn kết\"",
+    "C": "\"Chỉ đoàn kết với những người hoàn toàn không mắc sai lầm trong quá khứ\"",
+    "D": "\"Ai có tài, có đức, có sức, có lòng phụng sự Tổ quốc thì ta tôn vinh họ làm lãnh đạo\""
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-18",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Điều kiện nào giúp củng cố niềm tin vào nhân dân trong xây dựng khối đại đoàn kết toàn dân tộc theo tư tưởng Hồ Chí Minh?",
+   "options": {
+    "A": "Chỉ tin tưởng vào nhân dân khi họ đã trải qua rèn luyện trong quân đội",
+    "B": "Quán triệt sâu sắc quan điểm \"dân là gốc\", tin tưởng vào lực lượng và trí tuệ vô tận của quần chúng",
+    "C": "Giới hạn sự tham gia của nhân dân vào các công việc kinh tế nhỏ lẻ",
+    "D": "Đặt toàn bộ quyền quyết định vào các cán bộ lãnh đạo cấp cao"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-19",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Quan hệ giữa Đảng Cộng sản Việt Nam và Mặt trận dân tộc thống nhất được Hồ Chí Minh xác định như thế nào?",
+   "options": {
+    "A": "Đảng và Mặt trận là hai tổ chức song song không có mối quan hệ với nhau",
+    "B": "Đảng vừa là thành viên, vừa là lực lượng lãnh đạo Mặt trận",
+    "C": "Đảng đứng ngoài Mặt trận để chỉ đạo độc lập",
+    "D": "Mặt trận quản lý và điều hành trực tiếp mọi hoạt động của Đảng"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-20",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Phương pháp tự phê bình và phê bình trong Mặt trận dân tộc thống nhất phải dựa trên lập trường nào theo Hồ Chí Minh?",
+   "options": {
+    "A": "Lập trường thân ái, vì nước, vì dân, giúp nhau cùng tiến bộ",
+    "B": "Lập trường né tránh khuyết điểm để giữ hòa khí bề ngoài",
+    "C": "Lập trường đấu tranh giai cấp gay gắt, triệt hạ lẫn nhau",
+    "D": "Lập trường bảo vệ quyền lợi riêng của từng đảng phái"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-21",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Công tác vận động quần chúng (dân vận) có vai trò gì trong phương thức xây dựng khối đại đoàn kết toàn dân tộc?",
+   "options": {
+    "A": "Bắt buộc nhân dân phải thực hiện các mệnh lệnh hành chính",
+    "B": "Giúp thu hút, giáo dục, hướng dẫn quần chúng tự giác phấn đấu cho sự nghiệp cách mạng",
+    "C": "Thay thế hoàn toàn các hình thức tổ chức đoàn thể nhân dân",
+    "D": "Chỉ áp dụng đối với đồng bào các dân tộc thiểu số ở vùng sâu vùng xa"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-22",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Sự khác biệt bản chất giữa đại đoàn kết toàn dân tộc theo tư tưởng Hồ Chí Minh và việc tập hợp lực lượng mang tính thủ đoạn chính trị là gì?",
+   "options": {
+    "A": "Đại đoàn kết toàn dân tộc chỉ là biện pháp kỹ thuật thu hút quần chúng khi gặp khó khăn",
+    "B": "Đại đoàn kết toàn dân tộc là việc duy trì sự phục tùng tuyệt đối của nhân dân đối với chính quyền",
+    "C": "Đại đoàn kết toàn dân tộc là chiến lược lâu dài, nhất quán, chân thành xuất phát từ lợi ích dân tộc; không phải là thủ đoạn chính trị tập hợp lực lượng tạm thời",
+    "D": "Đại đoàn kết toàn dân tộc là sự nhượng bộ nguyên tắc giai cấp để thu hút tầng lớp tư sản"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-23",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Hồ Chí Minh đã giải quyết mối quan hệ giữa \"lợi ích chung của dân tộc\" và \"lợi ích riêng của các tầng lớp nhân dân\" như thế nào trong điều kiện xây dựng khối đại đoàn kết?",
+   "options": {
+    "A": "Đặt lợi ích riêng của từng cá nhân lên trước lợi ích chung của quốc gia",
+    "B": "Xem các lợi ích khác biệt là yếu tố nguy hại cần tiêu diệt hoàn toàn",
+    "C": "Đặt lợi ích giai cấp công nhân lên trên và xóa bỏ toàn bộ các lợi ích cá nhân khác",
+    "D": "Lấy lợi ích tối cao của dân tộc làm điểm quy tụ, đồng thời tôn trọng và kết hợp hài hòa các lợi ích khác biệt chính đáng"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-24",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Đánh giá mối quan hệ giữa việc đứng vững trên lập trường giai cấp công nhân và việc mở rộng khối đại đoàn kết toàn dân tộc trong tư tưởng Hồ Chí Minh?",
+   "options": {
+    "A": "Mở rộng đoàn kết là sự tự phát của nhân dân, không phụ thuộc vào lập trường giai cấp",
+    "B": "Lập trường giai cấp công nhân mâu thuẫn trực tiếp và cản trở việc thu hút các tầng lớp trung lưu",
+    "C": "Việc mở rộng đoàn kết đòi hỏi phải từ bỏ hoàn toàn tính chất giai cấp của Đảng",
+    "D": "Lập trường giai cấp công nhân giúp xác định đúng bản chất, hướng tiến lên và giữ vững mục tiêu cách mạng, từ đó mở rộng khối đoàn kết không bị chao đảo hay chệch hướng"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-25",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Vì sao việc xây dựng Mặt trận dân tộc thống nhất phải tuân thủ nguyên tắc đoàn kết lâu dài, chặt chẽ, chân thành, thân ái, giúp đỡ nhau cùng tiến bộ?",
+   "options": {
+    "A": "Vì các đảng phái trong Mặt trận phải hoàn toàn từ bỏ bản chất riêng của tổ chức mình",
+    "B": "Vì Mặt trận là nơi thi hành các bản án kỷ luật đối với các đoàn thể yếu kém",
+    "C": "Vì các giai cấp, tầng lớp có lợi ích chung lâu dài nhưng còn những khác biệt về nhận thức và lợi ích riêng, cần giúp nhau sửa chữa khuyết điểm để cùng tiến bộ",
+    "D": "Vì sự tồn tại của Mặt trận chỉ mang tính chất ngắn hạn trong thời chiến"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-26",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Vai trò hạt nhân của các đoàn thể nhân dân và tổ chức quần chúng đối với sự bền vững của Mặt trận dân tộc thống nhất theo tư tưởng Hồ Chí Minh là gì?",
+   "options": {
+    "A": "Các đoàn thể chỉ có nhiệm vụ thu tài chính đóng góp cho quỹ Mặt trận",
+    "B": "Các đoàn thể thay thế vai trò quản lý nhà nước ở các địa phương",
+    "C": "Các đoàn thể là sợi dây gắn kết Đảng với nhân dân, là nòng cốt thu hút quần chúng vào Mặt trận, tạo nên sức mạnh thực tế của khối đại đoàn kết",
+    "D": "Các đoàn thể hoạt động độc lập và không chịu sự lãnh đạo của Mặt trận"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-27",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Thực chất của việc kết hợp sức mạnh dân tộc với sức mạnh thời đại theo tư tưởng Hồ Chí Minh là gì?",
+   "options": {
+    "A": "Kết hợp tiềm lực kinh tế trong nước với nguồn vốn vay nước ngoài",
+    "B": "Kết hợp chủ nghĩa yêu nước chân chính với chủ nghĩa quốc tế chân chính",
+    "C": "Kết hợp truyền thống văn hóa cổ truyền với văn hóa phương Tây",
+    "D": "Kết hợp quân đội thường trực với lực lượng dân quân tự vệ"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-28",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Lực lượng nào được Hồ Chí Minh coi là nòng cốt của khối đoàn kết quốc tế?",
+   "options": {
+    "A": "Bọn tư sản dân tộc ở các nước thuộc địa",
+    "B": "Các phe phái quân sự đối lập ở Châu Âu",
+    "C": "Phong trào cộng sản và công nhân quốc tế",
+    "D": "Các tổ chức từ thiện phi chính phủ"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-29",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Hồ Chí Minh định hướng xây dựng bao nhiêu tầng mặt trận trong hình thức tổ chức đoàn kết quốc tế?",
+   "options": {
+    "A": "Bốn tầng mặt trận",
+    "B": "Ba tầng mặt trận",
+    "C": "Hai tầng mặt trận",
+    "D": "Năm tầng mặt trận"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-30",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Tầng mặt trận quốc tế trực tiếp liên kết ba nước Đông Dương chống kẻ thù chung theo tư tưởng Hồ Chí Minh là gì?",
+   "options": {
+    "A": "Mặt trận nhân dân Á - Phi đoàn kết với Việt Nam",
+    "B": "Mặt trận nhân dân thế giới chống đế quốc",
+    "C": "Mặt trận đại đoàn kết dân tộc Việt Nam",
+    "D": "Mặt trận đoàn kết Việt - Lào - Campuchia"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-31",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Nguyên tắc đoàn kết quốc tế hàng đầu được Hồ Chí Minh xác định dựa trên cơ sở nào?",
+   "options": {
+    "A": "Đánh đổi chủ quyền quốc gia lấy nguồn viện trợ",
+    "B": "Phụ thuộc hoàn toàn vào đường lối của các nước lớn",
+    "C": "Thống nhất mục tiêu và lợi ích; có lý, có tình",
+    "D": "Loại bỏ tính độc lập tự chủ của dân tộc"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-32",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Câu nói nào của Hồ Chí Minh nhấn mạnh nguyên tắc tự lực tự cường khi tranh thủ sự giúp đỡ quốc tế?",
+   "options": {
+    "A": "\"Muốn người ta giúp mình, thì trước hết mình phải tự giúp lấy mình đã\"",
+    "B": "\"Nước Việt Nam là một, dân tộc Việt Nam là một\"",
+    "C": "\"Đoàn kết, đoàn kết, đại đoàn kết\"",
+    "D": "\"Không có gì quý hơn độc lập, tự do\""
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-33",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Lực lượng tiến bộ nào trên thế giới cũng được Hồ Chí Minh chủ trương tập hợp vào khối đoàn kết quốc tế?",
+   "options": {
+    "A": "Các lực lượng ủng hộ duy trì chế độ thuộc địa",
+    "B": "Các tập đoàn tài chính độc quyền ở phương Tây",
+    "C": "Những người yêu chuộng hòa bình, dân chủ, tự do và công lý",
+    "D": "Bọn quân phiệt xâm lược ở các nước đế quốc"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-34",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Khẩu hiệu chiến lược của chủ nghĩa Mác - Lênin được Hồ Chí Minh phát triển sáng tạo trong đoàn kết quốc tế là gì?",
+   "options": {
+    "A": "\"Bốn phương vô sản đều là anh em\"",
+    "B": "\"Vô sản tất cả các nước và các dân tộc bị áp bức, đoàn kết lại\"",
+    "C": "\"Lương giáo đoàn kết, toàn dân đoàn kết\"",
+    "D": "\"Thế giới vô sản giai cấp liên hợp lại\""
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-35",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Vì sao việc kết hợp sức mạnh dân tộc với sức mạnh thời đại là yếu tố quyết định thắng lợi của cách mạng Việt Nam?",
+   "options": {
+    "A": "Vì đường lối cách mạng Việt Nam do các tổ chức quốc tế hoạch định hoàn toàn",
+    "B": "Vì cách mạng Việt Nam là một bộ phận của cách mạng thế giới, tranh thủ sự ủng hộ quốc tế tạo nên sức mạnh tổng hợp thắng kẻ thù",
+    "C": "Vì các nước lớn sẽ thay Việt Nam giải quyết các xung đột quân sự",
+    "D": "Vì nội lực trong nước không đủ sức tự tiến hành kháng chiến"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-36",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Mối quan hệ giữa sức mạnh dân tộc và sức mạnh thời đại trong tư tưởng Hồ Chí Minh được xác định như thế nào?",
+   "options": {
+    "A": "Sức mạnh dân tộc chỉ có ý nghĩa trong giai đoạn hòa bình xây dựng",
+    "B": "Sức mạnh dân tộc là gốc, là quyết định; sức mạnh thời đại là rất quan trọng và phát huy tác dụng thông qua sức mạnh dân tộc",
+    "C": "Hai nguồn sức mạnh này hoàn toàn tách biệt và không hỗ trợ lẫn nhau",
+    "D": "Sức mạnh thời đại giữ vai trò quyết định hoàn toàn, sức mạnh dân tộc là thứ yếu"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-37",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Ý nghĩa của phương châm \"có lý, có tình\" trong xử lý các bất đồng thuộc phong trào cộng sản và công nhân quốc tế theo tư tưởng Hồ Chí Minh là gì?",
+   "options": {
+    "A": "Công khai chỉ trích gay gắt các sai lầm của các đảng bạn trên các phương tiện truyền thông",
+    "B": "Né tránh các vấn đề bất đồng để giữ mối quan hệ hình thức",
+    "C": "Tuân thủ các nguyên tắc Mác - Lênin, tôn trọng độc lập của nhau, ứng xử có trước có sau, kiên nhẫn thuyết phục bằng tình đồng chí",
+    "D": "Sử dụng áp lực chính trị để buộc các đảng khác tuân theo quan điểm của mình"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-38",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Nội dung nào phản ánh đúng thái độ của Hồ Chí Minh đối với nhân dân các nước đi xâm lược (như nhân dân Pháp, nhân dân Mỹ)?",
+   "options": {
+    "A": "Phân biệt rõ giữa nhân dân lao động tiến bộ với giai cấp cầm quyền hiếu chiến xâm lược",
+    "B": "Chỉ đoàn kết với nhân dân các nước đi xâm lược sau khi chiến tranh kết thúc",
+    "C": "Coi toàn bộ nhân dân nước đi xâm lược đều là kẻ thù của dân tộc Việt Nam",
+    "D": "Từ chối mọi sự giúp đỡ từ các đoàn thể nhân dân ở các nước đi xâm lược"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-39",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Mục tiêu chung làm cơ sở cho sự đoàn kết giữa Việt Nam với phong trào giải phóng dân tộc trên thế giới là gì?",
+   "options": {
+    "A": "Xây dựng mô hình kinh tế thị trường tự do",
+    "B": "Đấu tranh chống chủ nghĩa đế quốc, chủ nghĩa thực dân để giành độc lập, tự do",
+    "C": "Thành lập các liên minh quân sự tiến công",
+    "D": "Đồng hóa các giá trị văn hóa giữa các quốc gia"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-40",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Sự sáng tạo của Hồ Chí Minh trong việc xác định lực lượng đoàn kết quốc tế so với lý luận Mác - Lênin truyền thống thể hiện ở điểm nào?",
+   "options": {
+    "A": "Đặt tư sản dân tộc các nước đế quốc làm nòng cốt cho đoàn kết quốc tế",
+    "B": "Bổ sung phong trào giải phóng dân tộc và lực lượng tiến bộ yêu chuộng hòa bình bên cạnh phong trào vô sản quốc tế",
+    "C": "Phủ nhận vai trò của giai cấp công nhân quốc tế trong sự nghiệp giải phóng dân tộc",
+    "D": "Chỉ tập trung đoàn kết với các nước láng giềng có chung biên giới"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-41",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Trình bày sự kết hợp logic giữa hai nguyên tắc \"thống nhất mục tiêu, lợi ích\" và \"độc lập, tự chủ, tự lực tự cường\" trong đoàn kết quốc tế của Hồ Chí Minh?",
+   "options": {
+    "A": "Tự lực tự cường đòi hỏi từ chối sự giúp đỡ quốc tế để giữ nguyên vẹn mục tiêu",
+    "B": "Tự lực tự cường giúp nâng cao vị thế và thực lực để đoàn kết bình đẳng, còn thống nhất mục tiêu giúp mở rộng liên minh mà không tổn hại đến độc lập dân tộc",
+    "C": "Thống nhất mục tiêu đòi hỏi quốc gia phải chấp nhận sự điều hành từ trung tâm quốc tế",
+    "D": "Hai nguyên tắc này loại trừ lẫn nhau trong quá trình thực thi chính sách đối ngoại"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-42",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Đánh giá ý nghĩa lịch sử của tư tưởng bốn tầng mặt trận đoàn kết quốc tế do Hồ Chí Minh khởi xướng đối với thắng lợi của cách mạng Việt Nam?",
+   "options": {
+    "A": "Thay thế hoàn toàn lực lượng vũ trang trong nước bằng quân tình nguyện quốc tế",
+    "B": "Tạo nên một trận tuyến nhân dân thế giới rộng lớn bao vây, cô lập kẻ thù, tranh thủ tối đa sự hỗ trợ tinh thần và vật chất cho kháng chiến",
+    "C": "Thu hẹp phạm vi đối ngoại của Việt Nam trong khu vực Đông Nam Á",
+    "D": "Làm cho cách mạng Việt Nam trở thành lực lượng chi phối các tổ chức quốc tế"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-43",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Nghị quyết nào của Bộ Chính trị Trung ương Đảng khóa VII đã kế thừa và phát triển tư tưởng Hồ Chí Minh về đại đoàn kết dân tộc trong thời kỳ đổi mới?",
+   "options": {
+    "A": "Nghị quyết số 05-NQ/TW ngày 5/5/1995",
+    "B": "Nghị quyết số 07-NQ/TW ngày 17/11/1993",
+    "C": "Nghị quyết số 10-NQ/TW ngày 10/10/2000",
+    "D": "Nghị quyết số 01-NQ/TW ngày 1/1/1990"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-44",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Trong giai đoạn hiện nay, sức mạnh của khối đại đoàn kết toàn dân tộc cần tập trung vào mục tiêu chủ yếu nào?",
+   "options": {
+    "A": "Tập trung mọi nguồn lực cho quân sự bên ngoài",
+    "B": "Xóa bỏ hoàn toàn thành phần kinh tế tư nhân",
+    "C": "Chiến thắng nghèo nàn, lạc hậu, thực hiện dân giàu, nước mạnh, dân chủ, công bằng, văn minh",
+    "D": "Duy trì nền kinh tế tự cấp tự túc khép kín"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-45",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Nền tảng của khối đại đoàn kết toàn dân tộc trong giai đoạn hiện nay dưới sự lãnh đạo của Đảng là gì?",
+   "options": {
+    "A": "Liên minh thương gia - thanh niên - phụ nữ",
+    "B": "Khối liên kết các doanh nghiệp nước ngoài",
+    "C": "Liên minh tư sản - địa chủ - trí thức",
+    "D": "Liên minh công nhân - nông dân - trí thức"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-46",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Đường lối đối ngoại hiện nay của Đảng và Nhà nước ta vận dụng tư tưởng đoàn kết quốc tế của Hồ Chí Minh bao gồm nội dung nào?",
+   "options": {
+    "A": "Liên minh quân sự khép kín với các nước láng giềng",
+    "B": "Chỉ mở rộng quan hệ thương mại với các nước phát triển",
+    "C": "Khép kín đối ngoại để tự bảo vệ an ninh quốc gia",
+    "D": "Độc lập, tự chủ, hòa bình, hợp tác và phát triển; đa phương hóa, đa dạng hóa quan hệ"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-47",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Yêu cầu quán triệt tư tưởng Hồ Chí Minh về đại đoàn kết toàn dân tộc trong việc hoạch định chủ trương, đường lối của Đảng giai đoạn hiện nay là gì?",
+   "options": {
+    "A": "Ưu tiên phát triển lợi ích của nhóm doanh nghiệp lớn",
+    "B": "Đặt lợi ích cá nhân của người lao động độc lập với lợi ích quốc gia",
+    "C": "Lấy lợi ích dân tộc, đất nước lên hàng đầu, làm cơ sở xây dựng các chính sách kinh tế - xã hội",
+    "D": "Áp dụng rập khuôn chính sách của các nước phát triển"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-48",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Vai trò của Mặt trận Tổ quốc Việt Nam và các đoàn thể nhân dân trong việc phát huy khối đại đoàn kết toàn dân tộc hiện nay được thể hiện ra sao?",
+   "options": {
+    "A": "Giảm bớt các hoạt động vận động quần chúng để tập trung kinh doanh",
+    "B": "Đổi mới nội dung và phương thức hoạt động, đại diện quyền và lợi ích hợp pháp của nhân dân, làm nòng cốt đoàn kết",
+    "C": "Chỉ chú trọng công tác đối ngoại với các tổ chức phi chính phủ",
+    "D": "Chuyển sang thực hiện các chức năng quản lý nhà nước thay các bộ ngành"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-49",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Mối quan hệ biện chứng giữa đại đoàn kết toàn dân tộc và đoàn kết quốc tế trong thời kỳ hội nhập quốc tế hiện nay được thể hiện như thế nào?",
+   "options": {
+    "A": "Đại đoàn kết toàn dân tộc là cơ sở phát huy nội lực để hội nhập thành công, còn đoàn kết quốc tế giúp tranh thủ ngoại lực để tăng cường sức mạnh dân tộc",
+    "B": "Đoàn kết quốc tế là yếu tố quyết định thay thế cho việc xây dựng đại đoàn kết trong nước",
+    "C": "Đại đoàn kết trong nước chỉ có tác dụng bảo vệ an ninh quốc phòng, không liên quan đến đối ngoại",
+    "D": "Hội nhập quốc tế đòi hỏi phải giảm bớt vai trò lãnh đạo của Đảng đối với khối đại đoàn kết"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay6-50",
+   "exams": [
+    "Trúc Xanh"
+   ],
+   "question": "Phương châm \"Việt Nam là bạn, là đối tác tin cậy và là thành viên có trách nhiệm của cộng đồng quốc tế\" thể hiện sự vận dụng sáng tạo tư tưởng Hồ Chí Minh nào?",
+   "options": {
+    "A": "Tư tưởng đặt lợi ích quốc tế lên trên lợi ích tối cao của dân tộc",
+    "B": "Tư tưởng phụ thuộc vào các nước lớn để đảm bảo an ninh",
+    "C": "Tư tưởng đoàn kết quốc tế trên cơ sở bình đẳng, cùng có lợi, kết hợp chủ nghĩa yêu nước với chủ nghĩa quốc tế chân chính",
+    "D": "Tư tưởng biệt lập và khép kín quốc gia để giữ vững bản sắc"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
   }
  ]
 }

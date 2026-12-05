@@ -147,6 +147,22 @@ export function checkDataset(d: Dataset): string[] {
   return issues
 }
 
+/**
+ * Splits `after` into what `before` already had and the teacher sets added since
+ * (new games from the teacher). Comparing `before` with `kept` then proves the old
+ * data is untouched while new sets are allowed.
+ */
+export function splitAddedTeacherSets(before: Dataset, after: Dataset): { kept: Dataset; added: string[] } {
+  const known = new Set(before.teacher.sets.map((s) => s.id))
+  const addedSets = after.teacher.sets.filter((s) => !known.has(s.id))
+  const addedIds = new Set(addedSets.flatMap((s) => s.questionIds))
+  const kept = structuredClone(after)
+  kept.teacher.sets = kept.teacher.sets.filter((s) => known.has(s.id))
+  kept.teacher.questions = kept.teacher.questions.filter((q) => !addedIds.has(q.id))
+  kept.whyTeacher = Object.fromEntries(Object.entries(kept.whyTeacher).filter(([id]) => !addedIds.has(id)))
+  return { kept, added: addedSets.map((s) => s.id) }
+}
+
 /** Field-by-field comparison of two datasets. Empty result = identical content. */
 export function compareDatasets(before: Dataset, after: Dataset): string[] {
   const diffs: string[] = []

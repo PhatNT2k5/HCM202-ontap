@@ -2,7 +2,14 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { CURRENT_DIR, CURRENT_FILES, LEGACY_FILES, MANIFEST_PATH, loadDataset, parseSource } from './lib/dataset.ts'
-import { type Manifest, checkDataset, checkManifest, compareDatasets, countDataset } from './lib/integrity.ts'
+import {
+  type Manifest,
+  checkDataset,
+  checkManifest,
+  compareDatasets,
+  countDataset,
+  splitAddedTeacherSets,
+} from './lib/integrity.ts'
 
 const current = loadDataset({ kind: 'dir', dir: CURRENT_DIR }, CURRENT_FILES)
 const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) as Manifest
@@ -30,8 +37,9 @@ describe('question bank integrity', () => {
     expect(c.exams).toBe(18)
     expect(c.examSlots).toBe(1040)
     expect(c.feQuestions).toBe(518)
-    expect(c.teacherQuestions).toBe(195)
-    expect(c.teacherSets).toBe(4)
+    // 195 from the four games in v1, plus Giải Mã Mê Cung (32) and Trúc Xanh (50)
+    expect(c.teacherQuestions).toBe(277)
+    expect(c.teacherSets).toBe(6)
     expect(c.sourceImages).toBe(1040)
     expect(Object.values(c.perChapter).reduce((a, b) => a + b, 0)).toBe(518)
   })
@@ -47,7 +55,9 @@ describe('question bank integrity', () => {
 describe.runIf(hasLegacyTag())('migration from app v1 (tag legacy-v1)', () => {
   it('is identical to v1 in every field of every question, exam and explanation', () => {
     const legacy = loadDataset(parseSource('git:legacy-v1'), LEGACY_FILES)
-    expect(compareDatasets(legacy, current)).toEqual([])
+    const { kept, added } = splitAddedTeacherSets(legacy, current)
+    expect(added).toEqual(['thay-5', 'thay-6'])
+    expect(compareDatasets(legacy, kept)).toEqual([])
   })
 })
 

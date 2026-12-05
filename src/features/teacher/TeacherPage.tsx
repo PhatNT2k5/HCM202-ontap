@@ -69,14 +69,14 @@ function SetRow({ set, progress }: { set: TeacherSet; progress: ProgressState })
   )
 }
 
-/** "Đề của thầy": the question banks of the teacher's four review mini-games. */
+/** "Đề của thầy": the question banks of the teacher's review mini-games. */
 export function TeacherPage() {
   const progress = useProgress()
   const all = TEACHER_SET_BY_ID.get(TEACHER_ALL_ID)
   return (
     <PageLayout crumbs={[{ label: 'HCM202', href: href('/') }, { label: 'Đề của thầy' }]}>
       <PageTitle
-        lead={`${TEACHER_QUESTIONS.length} câu trích từ 4 trò chơi ôn tập thầy làm, có giải thích theo giáo trình. Tiến độ ở đây tính riêng, không vào điểm thành thạo FE.`}
+        lead={`${TEACHER_QUESTIONS.length} câu trích từ ${TEACHER_SETS.length} trò chơi ôn tập thầy làm, kèm giải thích theo giáo trình nếu trò chơi có. Tiến độ ở đây tính riêng, không vào điểm thành thạo FE.`}
       >
         Đề của thầy
       </PageTitle>

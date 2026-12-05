@@ -1,17 +1,23 @@
-"""Extract the review questions embedded in the teacher's four mini-game artifacts.
+"""Extract the review questions embedded in the teacher's mini-game artifacts.
 
 Each game is a single self-contained HTML page whose question bank is a JS literal.
 In every bank the first option is the correct one (the games shuffle at play time),
 so options are shuffled here with a seed derived from the question id: stable across
 rebuilds, but the answer is not always "A".
 
-Usage:
-  python -I scripts/extract_teacher.py <game1.html> <game2.html> <game3.html> <game4.html> [out_dir]
+Usage (staging dir in the legacy layout, then npm run data:migrate):
+  npx tsx scripts/export-legacy.ts --to .cache/data
+  python -I scripts/extract_teacher.py .cache/data <set_id>=<game.html> [<set_id>=<game.html> ...]
+  npx tsx scripts/migrate-data.ts --from .cache/data
 
-  game1 = Giải Mã Bức Tranh        (Chương 1 + tiểu sử)
-  game2 = Người đi tìm hình của nước (Chương 2, mốc năm)
-  game3 = Sứ Mệnh Thời Đại          (Chương 3)
-  game4 = Lá Thư Từ Hương Cảng      (Chương 4, Đảng)
+Only the named sets are (re)extracted; the other sets in the staging teacher.json stay as they are.
+
+  thay-1 = Giải Mã Bức Tranh          (Chương 1 + tiểu sử)
+  thay-2 = Người đi tìm hình của nước (Chương 2, mốc năm)
+  thay-3 = Sứ Mệnh Thời Đại           (Chương 3)
+  thay-4 = Lá Thư Từ Hương Cảng       (Chương 4, Đảng)
+  thay-5 = Giải Mã Mê Cung            (Chương 4, Nhà nước; shows the textbook section as its source)
+  thay-6 = Trúc Xanh                  (Chương 5, đại đoàn kết; the game has no explanations)
 """
 
 from __future__ import annotations
@@ -22,7 +28,7 @@ import random
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 LETTERS = ["A", "B", "C", "D"]
 
@@ -186,44 +192,119 @@ def game4(html: str, title: str) -> tuple[list[Question], dict[str, str]]:
     return questions, why
 
 
-GAMES = [
+def game5(html: str, title: str) -> tuple[list[Question], dict[str, str]]:
+    """Giải Mã Mê Cung: `const QUESTIONS = [[q, [correct, ...wrong], source], ...]`.
+
+    After an answer the game shows "Nguồn: <source>", so that line becomes the explanation.
+    The game also keeps a second bank, QUESTIONS_DANG_KHONG_DUNG, marked as not used in
+    this game; it is left out on purpose.
+    """
+    bank = json.loads(slice_literal(html, "const QUESTIONS = [", "\n];"))
+    questions: list[Question] = []
+    why: dict[str, str] = {}
+    for i, (text, opts, source) in enumerate(bank, start=1):
+        if len(opts) != 4:
+            raise ValueError(f"Giải Mã Mê Cung question {i} has {len(opts)} options")
+        qid = f"thay5-{i:02d}"
+        questions.append(make_question(qid, title, 4, text, opts[0], opts[1:]))
+        if source.strip():
+            why[qid] = f"Nguồn: {source.strip()}"
+    return questions, why
+
+
+def game6(html: str, title: str) -> tuple[list[Question], dict[str, str]]:
+    """Trúc Xanh: `const QS=[{"q", "opts"}]` on one line, plain JSON, opts[0] correct, no explanations."""
+    prefix = "const QS="
+    line = next((l.strip() for l in html.splitlines() if l.strip().startswith(prefix)), None)
+    if line is None:
+        raise ValueError(f"marker not found: {prefix!r}")
+    bank = json.loads(line[len(prefix) :].rstrip(";"))
+    questions: list[Question] = []
+    for i, item in enumerate(bank, start=1):
+        opts = item["opts"]
+        if len(opts) != 4:
+            raise ValueError(f"Trúc Xanh question {i} has {len(opts)} options")
+        questions.append(make_question(f"thay6-{i:02d}", title, 5, item["q"], opts[0], opts[1:]))
+    return questions, {}
+
+
+Extractor = Callable[[str, str], tuple[list[Question], dict[str, str]]]
+
+GAMES: list[tuple[str, str, str, Extractor]] = [
     ("thay-1", "Giải Mã Bức Tranh", "Chương I và tiểu sử Hồ Chí Minh", game1),
     ("thay-2", "Người đi tìm hình của nước", "Chương II: các mốc năm 1911–1941", game2),
     ("thay-3", "Sứ Mệnh Thời Đại", "Chương III: độc lập dân tộc và CNXH", game3),
     ("thay-4", "Lá Thư Từ Hương Cảng", "Chương IV: Đảng Cộng sản Việt Nam", game4),
+    ("thay-5", "Giải Mã Mê Cung", "Chương IV: Nhà nước dân chủ, pháp quyền, trong sạch, vững mạnh", game5),
+    (
+        "thay-6",
+        "Trúc Xanh",
+        "Chương V: đại đoàn kết toàn dân tộc và đoàn kết quốc tế (trò chơi không kèm giải thích)",
+        game6,
+    ),
 ]
+GAME_ORDER = [g[0] for g in GAMES]
+
+
+def read_json(path: Path) -> Any:
+    if not path.exists():
+        raise SystemExit(f"{path} not found: run `npx tsx scripts/export-legacy.ts --to {path.parent}` first")
+    return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 def main(argv: list[str]) -> int:
     sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
-    if len(argv) < 4:
+    if len(argv) < 2:
         print(__doc__, file=sys.stderr)
         return 2
-    out_dir = Path(argv[4]) if len(argv) > 4 else Path(".cache/data")  # staging dir, then npm run data:migrate
-    sets: list[dict[str, Any]] = []
-    all_questions: list[Question] = []
-    all_why: dict[str, str] = {}
-    for (set_id, title, subtitle, extract), path in zip(GAMES, argv[:4]):
-        html = Path(path).read_text(encoding="utf-8")
-        questions, why = extract(html, title)
+    out_dir = Path(argv[0])
+    teacher_path = out_dir / "teacher.json"
+    why_path = out_dir / "teacher_explanations.json"
+    bank = read_json(teacher_path)
+    all_why: dict[str, str] = read_json(why_path)
+    sets: dict[str, dict[str, Any]] = {s["id"]: s for s in bank["sets"]}
+    by_id: dict[str, Question] = {q["id"]: q for q in bank["questions"]}
+    games = {g[0]: g for g in GAMES}
+
+    for arg in argv[1:]:
+        set_id, sep, path = arg.partition("=")
+        if not sep or set_id not in games:
+            raise SystemExit(f"expected <set_id>=<game.html> with set_id in {GAME_ORDER}, got {arg!r}")
+        _, title, subtitle, extract = games[set_id]
+        questions, why = extract(Path(path).read_text(encoding="utf-8"), title)
         if not questions:
             raise SystemExit(f"no questions extracted from {path}")
         ids = [q["id"] for q in questions]
         if len(set(ids)) != len(ids):
             raise SystemExit(f"duplicate ids in {title}")
-        sets.append({"id": set_id, "title": title, "subtitle": subtitle, "questionIds": ids})
-        all_questions.extend(questions)
+
+        old = sets.get(set_id)
+        for qid in old["questionIds"] if old else []:
+            by_id.pop(qid, None)
+            all_why.pop(qid, None)
+        clash = [qid for qid in ids if qid in by_id]
+        if clash:
+            raise SystemExit(f"{title}: ids already used by another set: {clash[:5]}")
+        by_id.update((q["id"], q) for q in questions)
         all_why.update(why)
+        sets[set_id] = {"id": set_id, "title": title, "subtitle": subtitle, "questionIds": ids}
         print(f"{title}: {len(questions)} câu ({len(why)} có giải thích)")
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "teacher.json").write_text(
-        json.dumps({"sets": sets, "questions": all_questions}, ensure_ascii=False, indent=1), encoding="utf-8"
+    unknown = [s for s in sets if s not in games]
+    if unknown:
+        raise SystemExit(f"staging teacher.json has sets this script does not know: {unknown}")
+    ordered = [sets[s] for s in GAME_ORDER if s in sets]
+    # questions stay grouped by set, in set order, as the app and the migration expect
+    questions_out = [by_id[qid] for s in ordered for qid in s["questionIds"]]
+    if len(questions_out) != len(by_id):
+        raise SystemExit("some questions belong to no set")
+    why_out = {qid: all_why[qid] for qid in (q["id"] for q in questions_out) if qid in all_why}
+
+    teacher_path.write_text(
+        json.dumps({"sets": ordered, "questions": questions_out}, ensure_ascii=False, indent=1), encoding="utf-8"
     )
-    (out_dir / "teacher_explanations.json").write_text(
-        json.dumps(all_why, ensure_ascii=False, indent=1), encoding="utf-8"
-    )
-    print(f"tổng: {len(all_questions)} câu → {out_dir / 'teacher.json'}")
+    why_path.write_text(json.dumps(why_out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"tổng: {len(questions_out)} câu trong {len(ordered)} bộ → {teacher_path}")
     return 0
 
 

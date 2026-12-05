@@ -13,7 +13,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Letter, Question } from '../src/data/types.ts'
 import { CURRENT_DIR, CURRENT_FILES, loadDataset } from './lib/dataset.ts'
-import { checkDataset, compareDatasets } from './lib/integrity.ts'
+import { checkDataset, compareDatasets, splitAddedTeacherSets } from './lib/integrity.ts'
 import { LEGACY_FILES, parseSource } from './lib/dataset.ts'
 
 const LETTERS: readonly Letter[] = ['A', 'B', 'C', 'D']
@@ -294,7 +294,9 @@ function main(): void {
   const unverifiable = audits.filter((a) => a.verdict === 'unverifiable')
   const count = (v: Verdict) => audits.filter((a) => a.verdict === v).length
   const uncertain = data.fe.filter((q) => q.uncertain)
-  const fieldDiffs = compareDatasets(legacy, data)
+  // teacher sets added after v1 (new games) are reported, not counted as changes to v1 data
+  const { kept, added: addedSets } = splitAddedTeacherSets(legacy, data)
+  const fieldDiffs = compareDatasets(legacy, kept)
   const integrity = checkDataset(data)
   const repeated = data.exams.flatMap((e) => {
     const seen = new Map<string, number[]>()
@@ -311,7 +313,12 @@ function main(): void {
     '',
     '## 1. Chuyển dữ liệu (bản cũ `legacy-v1` → `src/data` mới)',
     '',
-    `- So từng trường của ${data.fe.length + data.teacher.questions.length} câu (${data.fe.length} FE + ${data.teacher.questions.length} của thầy), thứ tự câu trong 18 đề và 4 bộ của thầy, toàn bộ giải thích: **${fieldDiffs.length} khác biệt**.`,
+    `- So từng trường của ${kept.fe.length + kept.teacher.questions.length} câu (${kept.fe.length} FE + ${kept.teacher.questions.length} của thầy), thứ tự câu trong 18 đề và ${kept.teacher.sets.length} bộ của thầy, toàn bộ giải thích: **${fieldDiffs.length} khác biệt**.`,
+    ...(addedSets.length
+      ? [
+          `- Bộ của thầy thêm sau bản cũ (trò chơi mới, trích nguyên văn bằng \`scripts/extract_teacher.py\`): ${addedSets.map((id) => `${id} (${data.teacher.sets.find((s) => s.id === id)?.questionIds.length ?? 0} câu)`).join(', ')}.`,
+        ]
+      : []),
     `- Quy tắc toàn vẹn (id trùng, đáp án trỏ vào phương án có thật, phương án rỗng, câu thuộc đề…): **${integrity.length} lỗi**.`,
     '- Bảng số lượng đầy đủ: chạy `npm run data:verify`.',
     '',

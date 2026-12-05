@@ -30,8 +30,8 @@ Mở link Vercel của app rồi:
   - `src/data/explain/why.json`: vì sao đáp án đúng là đúng (soạn theo đợt trong `.cache/explain/ex_*.json`).
   - `src/data/explain/option-notes.json`: vì sao từng phương án sai là sai. Soạn theo đợt trong `.cache/option_notes/on_*.json`, gộp bằng `scripts/merge_option_notes.py` (bỏ ghi chú trỏ vào đáp án đúng hoặc id không còn tồn tại).
   - `scripts/check_explanations.py` báo câu hoặc phương án còn thiếu giải thích sau khi build lại dữ liệu.
-- **Đề của thầy**: 195 câu trích từ 4 trò chơi ôn tập thầy làm (Giải Mã Bức Tranh – Chương I + tiểu sử, Người đi tìm hình của nước – mốc năm Chương II, Sứ Mệnh Thời Đại – Chương III, Lá Thư Từ Hương Cảng – Chương IV), làm theo từng trò hoặc trộn tất cả. Câu của thầy tách riêng khỏi ngân hàng đề FE (không lẫn vào trộn ngẫu nhiên / thi thử), nhưng câu sai vẫn vào danh sách ôn câu sai.
-  - Dữ liệu: `src/data/bank/teacher.json` + `src/data/explain/why-teacher.json`, sinh bằng `python -I scripts/extract_teacher.py <game1.html> <game2.html> <game3.html> <game4.html>` (ghi vào `.cache/data`) rồi `npm run data:migrate -- --from .cache/data`. Trong mã trò chơi đáp án đúng luôn đứng đầu, script xáo A/B/C/D theo id nên ổn định giữa các lần build.
+- **Đề của thầy**: 277 câu trích từ 6 trò chơi ôn tập thầy làm (Giải Mã Bức Tranh – Chương I + tiểu sử, Người đi tìm hình của nước – mốc năm Chương II, Sứ Mệnh Thời Đại – Chương III, Lá Thư Từ Hương Cảng – Chương IV phần Đảng, Giải Mã Mê Cung – Chương IV phần Nhà nước, Trúc Xanh – Chương V, trò này không kèm giải thích), làm theo từng trò hoặc trộn tất cả. Câu của thầy tách riêng khỏi ngân hàng đề FE (không lẫn vào trộn ngẫu nhiên / thi thử), nhưng câu sai vẫn vào danh sách ôn câu sai.
+  - Dữ liệu: `src/data/bank/teacher.json` + `src/data/explain/why-teacher.json`, sinh bằng `npx tsx scripts/export-legacy.ts --to .cache/data`, rồi `python -I scripts/extract_teacher.py .cache/data thay-5=<game.html> thay-6=<game.html> …` (chỉ trích lại các bộ được nêu, các bộ khác giữ nguyên), rồi `npm run data:migrate -- --from .cache/data`. Trong mã trò chơi đáp án đúng luôn đứng đầu, script xáo A/B/C/D theo id nên ổn định giữa các lần build.
   - Câu "mốc năm" được chuyển thành trắc nghiệm với 3 năm nhiễu lân cận; 2 câu thử thách cuối (bản đồ thiếu Hoàng Sa, Trường Sa; "con rắn độc" tập trung ở thuộc địa) vốn là câu tự luận / bắn mục tiêu nên phương án nhiễu do script tự soạn.
 - **Âm thanh** chiptune tự tổng hợp bằng Web Audio API (không dùng file): tiếng đúng / sai khi chọn đáp án và nhạc khi hết chương / hết bài (vui, bình thường hoặc buồn theo điểm). Nút loa trên header để tắt/bật.
 - Dark mode (theo hệ thống + nút chuyển), dùng tốt trên điện thoại.
@@ -82,7 +82,7 @@ Ngân hàng câu hỏi nằm trong `src/data/`:
 | File | Nội dung |
 |---|---|
 | `bank/fe.json` | 518 câu FE (câu hỏi, phương án, đáp án, nguồn ảnh, chương) |
-| `bank/teacher.json` | 195 câu + 4 bộ "Đề của thầy" |
+| `bank/teacher.json` | 277 câu + 6 bộ "Đề của thầy" |
 | `exams.json` | 18 đề, giữ đúng thứ tự câu của đề gốc (SP24 và SU25 có một câu in hai lần, giữ nguyên) |
 | `explain/*.json` | giải thích đáp án đúng, ghi chú vì sao phương án sai (tải lười) |
 | `manifest.json` | số lượng + SHA‑256 từng câu; `npm test` báo lỗi nếu dữ liệu bị sửa tay |
