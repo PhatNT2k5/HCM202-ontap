@@ -13,7 +13,7 @@ export default defineConfig({
       // a new version waits for the user's OK, so an exam is never reloaded mid-way
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['art/favicon-32.png', 'art/apple-touch-icon.png'],
+      includeAssets: ['art/favicon.svg', 'art/favicon-32.png', 'art/apple-touch-icon.png'],
       manifest: {
         id: './',
         name: 'HCM202 Ôn Thi — Tư tưởng Hồ Chí Minh',
@@ -25,7 +25,8 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'any',
         background_color: '#EEF7F1',
-        theme_color: '#0E2A1E',
+        // matches the mint canvas, like the page's own theme-color meta
+        theme_color: '#EEF7F1',
         categories: ['education'],
         icons: [
           { src: 'art/app-icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
@@ -65,7 +66,20 @@ export default defineConfig({
     }),
   ],
   build: {
-    // the bundled question bank (~600 questions) is most of the JS; 160 kB gzipped is fine
-    chunkSizeWarningLimit: 900,
+    // three.js alone is ~700 kB minified; it lives in the lazily loaded island chunk
+    chunkSizeWarningLimit: 1000,
+    rolldownOptions: {
+      output: {
+        // stable vendor and data chunks: a deploy that only changes app code leaves them
+        // cached in the browser and the service worker
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules\/(react|react-dom|scheduler)\//, priority: 30 },
+            { name: 'motion', test: /node_modules\/(motion|framer-motion|motion-dom|motion-utils)\//, priority: 20 },
+            { name: 'question-bank', test: /src\/data\/(bank\/|exams\.json)/, priority: 10 },
+          ],
+        },
+      },
+    },
   },
 })

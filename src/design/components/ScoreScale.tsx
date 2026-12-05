@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import * as m from 'motion/react-m'
 import { cn } from '../../lib/cn'
 import { H, SPRING, TICKS, clamp, placeNumber, yOf } from './scoreScaleLayout'
 
@@ -47,15 +47,15 @@ export function ScoreScale({ value, display, caption, marker, className }: Score
             {marker.label} {marker.value}
           </span>
         </div>
-        <motion.span
+        <m.span
           className="absolute top-2 left-13 -mt-[6px] size-0 border-y-[6px] border-r-[9px] border-y-transparent border-r-ink"
           initial={false}
           animate={{ y: yOf(value) }}
           transition={SPRING}
         />
-        <motion.div className="absolute top-2 right-0 left-20" initial={false} animate={{ y: numberTop }} transition={SPRING}>
+        <m.div className="absolute top-2 right-0 left-20" initial={false} animate={{ y: numberTop }} transition={SPRING}>
           <ScoreText caption={caption} display={display} />
-        </motion.div>
+        </m.div>
       </div>
 
       {/* narrow: number, then a horizontal scale */}
@@ -70,7 +70,7 @@ export function ScoreScale({ value, display, caption, marker, className }: Score
             </div>
           ))}
           <div className="absolute -top-2 h-7 border-l border-dashed border-ink/60" style={{ left: `${marker.value}%` }} />
-          <motion.span
+          <m.span
             className="absolute -top-1 -ml-[6px] size-0 border-x-[6px] border-t-[9px] border-x-transparent border-t-ink"
             initial={false}
             animate={{ left: `${clamp(value)}%` }}

@@ -3,8 +3,9 @@
  * WebGL, and the flat SVG drawing while that chunk loads, when WebGL is missing, or
  * if the scene crashes or loses its GPU context.
  */
-import { motion } from 'motion/react'
-import { Component, Suspense, lazy, useMemo, useState, type ReactNode } from 'react'
+import * as m from 'motion/react-m'
+import { Component, Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { onIdle } from '../../lib/idle'
 import type { IslandLevel } from '../progress/mastery'
 import { IslandStill } from './IslandStill'
 import { describeIsland, islandPlan } from './islandPlan'
@@ -49,15 +50,19 @@ interface IslandProps {
 
 export function Island({ level, levelName, clusters, className }: IslandProps) {
   const [broken, setBroken] = useState(false)
+  // fetch the 3D chunk (three.js) only after first paint, so it never competes with the
+  // fonts and app code on a slow connection; the flat island shows until then
+  const [want3d, setWant3d] = useState(false)
+  useEffect(() => onIdle(() => setWant3d(true), 1500), [])
   const plan = useMemo(() => islandPlan(level, clusters), [level, clusters])
   const label = describeIsland(plan, levelName)
 
   const still = (
-    <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} className={className}>
+    <m.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} className={className}>
       <IslandStill level={level} clusters={clusters} label={label} className="h-auto w-full" />
-    </motion.div>
+    </m.div>
   )
-  if (broken || !hasWebGL()) return still
+  if (broken || !want3d || !hasWebGL()) return still
 
   return (
     <SceneBoundary fallback={still} onError={() => setBroken(true)}>

@@ -61,13 +61,14 @@ export function usePwa(): PwaState {
 }
 
 let started = false
+const UPDATE_CHECK_MS = 60 * 60 * 1000
 
 export function initPwa(): void {
   if (started) return
   started = true
 
   window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault() // show our own pixel button instead of the mini-infobar
+    e.preventDefault() // show our own install button instead of the mini-infobar
     deferredPrompt = e as BeforeInstallPromptEvent
     patch({ canPrompt: true, platform: 'prompt' })
   })
@@ -83,6 +84,14 @@ export function initPwa(): void {
       onNeedRefresh: () => patch({ needRefresh: true }),
       onOfflineReady: () => patch({ offlineReady: true }),
       onRegisterError: (error: unknown) => console.warn('[pwa] service worker registration failed', error),
+      // learners keep the tab open for days: look for a new version every hour while it is in use
+      onRegisteredSW: (_url: string, registration: ServiceWorkerRegistration | undefined) => {
+        if (!registration) return
+        setInterval(() => {
+          if (!navigator.onLine || document.visibilityState !== 'visible') return
+          registration.update().catch((error: unknown) => console.warn('[pwa] update check failed', error))
+        }, UPDATE_CHECK_MS)
+      },
     })
   } catch (error) {
     console.warn('[pwa] cannot register service worker', error)
