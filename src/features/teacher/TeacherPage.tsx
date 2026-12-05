@@ -1,0 +1,91 @@
+import { Check, PlayCircle, Star, X } from 'lucide-react'
+import { PageLayout, PageTitle } from '../../app/PageLayout'
+import { resumeHref } from '../../app/notice'
+import { CHAPTER_BY_ID, QUESTION_BY_ID, TEACHER_ALL_ID, TEACHER_QUESTIONS, TEACHER_SETS, TEACHER_SET_BY_ID } from '../../data/catalog'
+import type { TeacherSet } from '../../data/types'
+import { ButtonLink } from '../../design/components/Button'
+import { Card } from '../../design/components/Card'
+import { ProgressBar } from '../../design/components/ProgressBar'
+import { href } from '../../lib/router'
+import { coverage } from '../progress/coverage'
+import { useProgress, type ProgressState } from '../progress/progressStore'
+
+function badgeOf(set: TeacherSet): string | null {
+  if (set.id === TEACHER_ALL_ID) return null
+  const first = QUESTION_BY_ID.get(set.questionIds[0] ?? '')
+  return CHAPTER_BY_ID.get(first?.chapter ?? 0)?.roman ?? '?'
+}
+
+function SetRow({ set, progress }: { set: TeacherSet; progress: ProgressState }) {
+  const c = coverage(set.questionIds, progress.stats)
+  const roman = badgeOf(set)
+  const saved = progress.active[`teacher:${set.id}`]
+  const answered = saved && !saved.finished ? Object.keys(saved.answers).length : 0
+  return (
+    <li>
+      <Card className="grid gap-4 p-4 sm:grid-cols-[56px_minmax(0,1fr)_220px] sm:items-center sm:p-5">
+        <span
+          aria-hidden="true"
+          className="grid size-14 place-items-center rounded-full border-[1.5px] border-line-strong font-display text-lg font-semibold max-sm:hidden"
+        >
+          {roman ?? <Star className="size-5" />}
+        </span>
+        <div className="min-w-0">
+          <h2 className="font-display text-lg leading-snug font-semibold">{set.title}</h2>
+          <p className="mt-1 text-sm text-ink-muted">{set.subtitle}</p>
+        </div>
+        <div>
+          <p className="mb-1.5 flex flex-wrap items-center gap-x-3 text-sm text-ink-muted">
+            <span className="tabular-nums">
+              {c.done}/{c.total} câu
+            </span>
+            {c.correct > 0 && (
+              <span className="inline-flex items-center gap-1 font-medium text-good">
+                <Check className="size-3.5" aria-hidden="true" />
+                {c.correct} đúng
+              </span>
+            )}
+            {c.wrong > 0 && (
+              <span className="inline-flex items-center gap-1 font-medium text-bad">
+                <X className="size-3.5" aria-hidden="true" />
+                {c.wrong} sai
+              </span>
+            )}
+          </p>
+          <ProgressBar value={c.done} max={c.total} label={`Tiến độ ${set.title}`} />
+          <ButtonLink
+            href={answered > 0 ? resumeHref(saved) : href('/quiz', { mode: 'teacher', exam: set.id })}
+            variant={answered > 0 ? 'solid' : 'soft'}
+            size="sm"
+            className="mt-3 w-full"
+            icon={<PlayCircle />}
+            aria-label={`${answered > 0 ? 'Làm tiếp' : 'Làm'} ${set.title}`}
+          >
+            {answered > 0 ? `Làm tiếp ${answered}/${saved.questionIds.length}` : 'Làm bộ này'}
+          </ButtonLink>
+        </div>
+      </Card>
+    </li>
+  )
+}
+
+/** "Đề của thầy": the question banks of the teacher's four review mini-games. */
+export function TeacherPage() {
+  const progress = useProgress()
+  const all = TEACHER_SET_BY_ID.get(TEACHER_ALL_ID)
+  return (
+    <PageLayout crumbs={[{ label: 'HCM202', href: href('/') }, { label: 'Đề của thầy' }]}>
+      <PageTitle
+        lead={`${TEACHER_QUESTIONS.length} câu trích từ 4 trò chơi ôn tập thầy làm, có giải thích theo giáo trình. Tiến độ ở đây tính riêng, không vào điểm thành thạo FE.`}
+      >
+        Đề của thầy
+      </PageTitle>
+      <ol className="max-w-4xl space-y-3">
+        {TEACHER_SETS.map((set) => (
+          <SetRow key={set.id} set={set} progress={progress} />
+        ))}
+        {all && <SetRow set={all} progress={progress} />}
+      </ol>
+    </PageLayout>
+  )
+}

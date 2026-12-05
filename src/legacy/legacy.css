@@ -1,11 +1,17 @@
 /* ─────────────────────────────────────────────────────────────
+   LEGACY (app v1) styles, kept only for the pages not yet rebuilt
+   (quiz, setup, stats). Loaded in the `legacy` cascade layer, below
+   Tailwind utilities, and scoped to `.legacy` so it cannot restyle
+   the new shell. Delete together with those pages.
+   ───────────────────────────────────────────────────────────── */
+/* ─────────────────────────────────────────────────────────────
    HCM202 Ôn thi: a quiet study surface.
    Colour carries meaning only: blue = action / selection,
    green = đúng, red = sai, amber = đáp án chưa chắc.
    The pixel cat and pixel numerals are the only playful layer.
    ───────────────────────────────────────────────────────────── */
 
-:root {
+.legacy {
   --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-pixel: 'VT323', ui-monospace, monospace;
 
@@ -36,7 +42,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:not([data-theme='light']) .legacy {
     --paper: #10162e;
     --surface: #171f3d;
     --raised: #1e2850;
@@ -59,7 +65,7 @@
   }
 }
 
-:root[data-theme='dark'] {
+:root[data-theme='dark'] .legacy {
   --paper: #10162e;
   --surface: #171f3d;
   --raised: #1e2850;
@@ -88,15 +94,7 @@
   box-sizing: border-box;
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 24px;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
+.legacy {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
@@ -108,48 +106,48 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-img {
+.legacy img {
   max-width: 100%;
   image-rendering: pixelated;
 }
 
-a {
+.legacy a {
   color: var(--brand);
   text-underline-offset: 3px;
 }
 
-button,
-input,
-select {
+.legacy button,
+.legacy input,
+.legacy select {
   font: inherit;
   color: inherit;
 }
 
-h1,
-h2,
-h3,
-p {
+.legacy h1,
+.legacy h2,
+.legacy h3,
+.legacy p {
   margin: 0;
 }
 
-h1,
-h2,
-h3 {
+.legacy h1,
+.legacy h2,
+.legacy h3 {
   line-height: 1.25;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
-svg {
+.legacy svg {
   flex: none;
 }
 
-:focus-visible {
+.legacy :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
-kbd {
+.legacy kbd {
   display: inline-grid;
   place-items: center;
   min-width: 26px;

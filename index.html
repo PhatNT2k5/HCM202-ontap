@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Ôn thi trắc nghiệm Tư tưởng Hồ Chí Minh (HCM202) — 18 đề FE, ôn theo đề, theo chương, thi thử hẹn giờ." />
-    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#171F3D" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#EEF7F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1611" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/png" sizes="32x32" href="./art/favicon-32.png" />
     <link rel="apple-touch-icon" href="./art/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -15,16 +15,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=VT323&display=swap"
+      href="https://fonts.googleapis.com/css2?family=VT323&display=swap"
       rel="stylesheet"
     />
     <title>HCM202 Ôn Thi</title>
     <script>
-      // apply saved theme before first paint to avoid a flash
-      try {
-        var t = localStorage.getItem('hcm202:theme')
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t)
-      } catch (e) {}
+      // apply the theme before first paint (saved choice, else the system's) to avoid a flash
+      ;(function () {
+        var t = null
+        try {
+          t = localStorage.getItem('hcm202:theme')
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.setAttribute('data-theme', t)
+      })()
     </script>
   </head>
   <body>

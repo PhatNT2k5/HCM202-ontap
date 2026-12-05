@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Cat } from '../../components/art'
-import { Close, Download, Laptop, Reload, Share, Tablet, Wifi } from '../../components/icons'
+import { Download, Laptop, Share, Tablet, Wifi } from '../../components/icons'
 import { Panel } from '../../components/Panel'
-import { applyUpdate, dismissOfflineReady, dismissUpdate, promptInstall, usePwa } from './pwa'
+import { promptInstall, usePwa } from './pwa'
 
 /** "Cài app" button: native prompt when the browser offers one, otherwise a how-to guide. */
 export function InstallButton({ className = 'btn' }: { className?: string }) {
@@ -85,43 +85,4 @@ function InstallGuide({ platform, onClose }: { platform: string; onClose: () => 
       </div>
     </div>
   )
-}
-
-/** Bottom toast for "new version available" and "ready offline". */
-export function PwaToast() {
-  const pwa = usePwa()
-
-  // the offline notice is informational: let it go away by itself
-  useEffect(() => {
-    if (!pwa.offlineReady) return
-    const timer = window.setTimeout(dismissOfflineReady, 5000)
-    return () => window.clearTimeout(timer)
-  }, [pwa.offlineReady])
-
-  if (pwa.needRefresh) {
-    return (
-      <div className="toast" role="status">
-        <Reload />
-        <span>Có phiên bản mới của app.</span>
-        <button type="button" className="btn btn--primary btn--sm" onClick={() => void applyUpdate()}>
-          Cập nhật
-        </button>
-        <button type="button" className="icon-btn" onClick={dismissUpdate} aria-label="Để sau">
-          <Close />
-        </button>
-      </div>
-    )
-  }
-  if (pwa.offlineReady) {
-    return (
-      <div className="toast" role="status">
-        <Wifi />
-        <span>App đã sẵn sàng dùng offline.</span>
-        <button type="button" className="icon-btn" onClick={dismissOfflineReady} aria-label="Đóng">
-          <Close />
-        </button>
-      </div>
-    )
-  }
-  return null
 }

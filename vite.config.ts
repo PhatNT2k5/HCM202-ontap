@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -7,6 +8,7 @@ export default defineConfig({
   base: './',
   plugins: [
     react(),
+    tailwindcss(),
     VitePWA({
       // a new version waits for the user's OK, so an exam is never reloaded mid-way
       registerType: 'prompt',
@@ -22,8 +24,8 @@ export default defineConfig({
         scope: './',
         display: 'standalone',
         orientation: 'any',
-        background_color: '#F3F5FA',
-        theme_color: '#2F4FB5',
+        background_color: '#EEF7F1',
+        theme_color: '#0E2A1E',
         categories: ['education'],
         icons: [
           { src: 'art/app-icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

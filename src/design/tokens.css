@@ -1,0 +1,122 @@
+/*
+ * Design tokens: the only place colours, radii and shadows are defined.
+ * Raw values live in custom properties (switched by [data-theme]); the @theme
+ * block in index.css maps them to Tailwind utilities (bg-canvas, text-ink, rounded-md…).
+ * The 3D island reads the same properties at runtime.
+ *
+ * Contrast of every text/background pair is checked in tokens.test.ts.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* surfaces */
+  --canvas: #eef7f1; /* very light mint page background */
+  --surface: #ffffff;
+  --surface-soft: #ddf1e3; /* soft buttons, chips */
+  --surface-sunk: #e4f1e8; /* tracks, wells */
+  --line: #d3e6d9; /* hairlines */
+  --line-strong: #b5d0bd;
+
+  /* text */
+  --ink: #0e2a1e; /* dark green-black */
+  --ink-muted: #44604f;
+  --ink-faint: #6b8576; /* large secondary text and icons only */
+
+  /* accent: green → teal */
+  --accent-from: #9be36f;
+  --accent-to: #3ccfb4;
+  --accent-ink: #0b6248; /* accent-coloured text on light surfaces */
+  --accent-on: #0e2a1e; /* text placed on the accent gradient */
+  --accent-soft: #d3f3e1;
+
+  /* navigation */
+  --rail: #ffffff;
+  --rail-active: #0e2a1e;
+  --rail-active-ink: #ffffff;
+
+  /* meaning */
+  --good: #11704a;
+  --good-soft: #daf3e4;
+  --bad: #b42318;
+  --bad-soft: #fde7e4;
+  --warn: #7f5200;
+  --warn-soft: #fff0cc;
+
+  /* bottom notice strip */
+  --strip-from: #b4ea7c;
+  --strip-to: #8fe0a6;
+  --strip-ink: #0e2a1e;
+
+  /* island fallback / 3D materials */
+  --island-grass: #79c95a;
+  --island-grass-dark: #5aa845;
+  --island-soil: #b58b5a;
+  --island-rock: #a69a8c;
+  --island-rock-dark: #7d7266;
+  --island-water: #3fb6d3;
+  --island-water-dark: #2a86b8;
+  --island-pine: #3f9a55;
+  --island-pine-dark: #2d7a44;
+  --island-leaf: #8bcf4f;
+  --island-trunk: #7a5232;
+  --island-flower: #f6c34a;
+
+  --scrim: rgb(14 42 30 / 0.42);
+  --focus: #0b6248;
+  --shadow-soft: 0 1px 2px rgb(14 42 30 / 0.06);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --canvas: #0b1611;
+  --surface: #12211a;
+  --surface-soft: #1b3226;
+  --surface-sunk: #0f1c16;
+  --line: #22392c;
+  --line-strong: #31503e;
+
+  --ink: #e3f2e8;
+  --ink-muted: #a6bfae;
+  --ink-faint: #849e8d;
+
+  --accent-from: #8fdc63;
+  --accent-to: #36c2a8;
+  --accent-ink: #7fe3b6;
+  --accent-on: #0b1611;
+  --accent-soft: #173b2c;
+
+  --rail: #0f1c16;
+  --rail-active: #e3f2e8;
+  --rail-active-ink: #0b1611;
+
+  --good: #6fd7a0;
+  --good-soft: #143829;
+  --bad: #ff8f80;
+  --bad-soft: #42201c;
+  --warn: #f2c46b;
+  --warn-soft: #3a2f15;
+
+  --strip-from: #2e5f2f;
+  --strip-to: #1d5443;
+  --strip-ink: #e3f2e8;
+
+  --island-grass: #5fae48;
+  --island-grass-dark: #468c38;
+  --island-soil: #8f6b45;
+  --island-rock: #857a6e;
+  --island-rock-dark: #625950;
+  --island-water: #2f9bb8;
+  --island-water-dark: #1f6f99;
+  --island-pine: #357f47;
+  --island-pine-dark: #25623a;
+  --island-leaf: #73b544;
+  --island-trunk: #6a4529;
+  --island-flower: #e4b03c;
+
+  --scrim: rgb(0 0 0 / 0.6);
+  --focus: #7fe3b6;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3);
+}
