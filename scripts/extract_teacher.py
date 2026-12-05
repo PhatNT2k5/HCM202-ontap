@@ -244,7 +244,12 @@ GAMES: list[tuple[str, str, str, Extractor]] = [
     ("thay-2", "Người đi tìm hình của nước", "Chương II: các mốc năm 1911–1941", game2),
     ("thay-3", "Sứ Mệnh Thời Đại", "Chương III: độc lập dân tộc và CNXH", game3),
     ("thay-4", "Lá Thư Từ Hương Cảng", "Chương IV: Đảng Cộng sản Việt Nam", game4),
-    ("thay-5", "Giải Mã Mê Cung", "Chương IV: Nhà nước dân chủ, pháp quyền, trong sạch, vững mạnh", game5),
+    (
+        "thay-5",
+        "Giải Mã Mê Cung",
+        "Chương IV: Nhà nước dân chủ, pháp quyền, trong sạch, vững mạnh (32 câu) và phần Đảng (19 câu)",
+        game5,
+    ),
     (
         "thay-6",
         "Trúc Xanh",
