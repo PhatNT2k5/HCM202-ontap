@@ -33,6 +33,8 @@
   --color-strip-ink: var(--strip-ink);
   --color-scrim: var(--scrim);
   --color-focus: var(--focus);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
 
   --radius-sm: 10px;
   --radius-md: 16px;

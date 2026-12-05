@@ -1,7 +1,7 @@
-import { ChartColumn, History, Trash2 } from 'lucide-react'
+import { CalendarDays, ChartColumn, ChartNoAxesCombined, History, Radar, Trash2 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
-import { CHAPTERS, EXAMS, QUESTIONS } from '../../data/catalog'
+import { CHAPTERS, EXAMS, QUESTIONS, questionsOfChapter } from '../../data/catalog'
 import { Button, ButtonLink } from '../../design/components/Button'
 import { Card } from '../../design/components/Card'
 import { Dialog } from '../../design/components/Dialog'
@@ -12,9 +12,15 @@ import { coverage, formatScore10 } from '../progress/coverage'
 import { resetProgress, useProgress, type SessionRecord } from '../progress/progressStore'
 import { useMastery } from '../progress/useMastery'
 import { OfflineCard } from '../pwa/OfflineCard'
+import { CHAPTER_COMPLETE } from '../progress/mastery'
 import { MODE_LABEL } from '../quiz/links'
+import { ActivityChart } from './ActivityChart'
+import { ChapterBreakdown } from './ChapterBreakdown'
+import { chapterPoints, dailyActivity } from './chartData'
+import { RadarChart } from './RadarChart'
 
 const FE_IDS = QUESTIONS.map((q) => q.id)
+const chapterIds = (chapter: number) => questionsOfChapter(chapter).map((q) => q.id)
 const fmt = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 1 })
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : '–')
 
@@ -44,6 +50,9 @@ export function StatsPage() {
   const all = coverage(FE_IDS, progress.stats)
   const best = bestMock(progress.sessions)
   const empty = all.done === 0 && progress.sessions.length === 0
+  const points = chapterPoints(CHAPTERS, summary.chapters, chapterIds, progress.stats)
+  const [now] = useState(Date.now)
+  const days = dailyActivity(progress.sessions, now, 14)
 
   return (
     <PageLayout
@@ -96,6 +105,33 @@ export function StatsPage() {
             note={best ? `${best.correct}/${best.total} câu, ${best.label}` : 'Chưa thi thử'}
           />
         </div>
+      )}
+
+      {!empty && (
+        <>
+          <div className="mb-6 grid gap-6 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+            <Card className="p-5 sm:p-6">
+              <SectionHeading tone="plain" icon={<Radar />} className="mb-3">
+                Bức tranh theo chương
+              </SectionHeading>
+              <RadarChart points={points} completeAt={CHAPTER_COMPLETE} />
+            </Card>
+            <div className="grid content-start gap-6">
+              <Card className="p-5 sm:p-6">
+                <SectionHeading tone="plain" icon={<CalendarDays />} className="mb-3">
+                  Số câu mỗi ngày
+                </SectionHeading>
+                <ActivityChart days={days} />
+              </Card>
+              <Card className="p-5 sm:p-6">
+                <SectionHeading tone="plain" icon={<ChartNoAxesCombined />} className="mb-3">
+                  Đúng, sai, chưa làm theo chương
+                </SectionHeading>
+                <ChapterBreakdown points={points} />
+              </Card>
+            </div>
+          </div>
+        </>
       )}
 
       <OfflineCard />

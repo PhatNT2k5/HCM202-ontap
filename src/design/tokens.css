@@ -63,6 +63,10 @@
   --island-trunk: #7a5232;
   --island-flower: #f6c34a;
 
+  /* chart series (categorical slots checked with the dataviz palette validator) */
+  --chart-1: #00b894; /* aqua: mastery */
+  --chart-2: #257de0; /* blue: coverage */
+
   --scrim: rgb(14 42 30 / 0.42);
   --focus: #0b6248;
   --shadow-soft: 0 1px 2px rgb(14 42 30 / 0.06);
@@ -115,6 +119,9 @@
   --island-leaf: #73b544;
   --island-trunk: #6a4529;
   --island-flower: #e4b03c;
+
+  --chart-1: #00a888;
+  --chart-2: #338ced;
 
   --scrim: rgb(0 0 0 / 0.6);
   --focus: #7fe3b6;
