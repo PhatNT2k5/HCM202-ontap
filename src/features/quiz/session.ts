@@ -151,9 +151,11 @@ export type StartPlan =
   | { kind: 'empty'; config: QuizConfig }
   | { kind: 'prompt'; config: QuizConfig; saved: SavedSession }
   | { kind: 'play'; config: QuizConfig; session: SavedSession; fresh: boolean }
+  | { kind: 'result'; config: QuizConfig; session: SavedSession }
 
 /**
  * What opening a quiz URL does:
+ * - `result=1` (set when a run ends) and that run is still stored → show its result again;
  * - `resume=1` (set once a run starts, so a reload lands here) → continue the saved run;
  * - a saved, untouched fixed set → reuse it silently;
  * - a saved run with answers in a resumable mode → ask "Tiếp tục bài đang làm?";
@@ -163,6 +165,8 @@ export function planStart(params: URLSearchParams, progress: ProgressState, now:
   const config = configFromParams(params)
   if (!config) return { kind: 'invalid' }
   const saved = progress.active[sessionKey(config)]
+  // a finished run is kept until the next run of the same list, so reloading the result page shows it again
+  if (params.get('result') === '1' && saved?.finished) return { kind: 'result', config, session: saved }
   const resumable = saved !== undefined && !saved.finished
   const hasAnswers = Object.keys(saved?.answers ?? {}).length > 0
   if (resumable && (params.get('resume') === '1' || (isFixedSet(config.mode) && !hasAnswers))) {

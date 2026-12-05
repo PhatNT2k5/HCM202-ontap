@@ -1,16 +1,19 @@
+import { Download, Wifi } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { Download, Wifi } from '../../components/icons'
-import { Panel } from '../../components/Panel'
-import { ProgressBar } from '../../components/ProgressBar'
 import { QUESTIONS, assetUrl } from '../../data/catalog'
-import { InstallButton } from './InstallApp'
+import { Button } from '../../design/components/Button'
+import { Card } from '../../design/components/Card'
+import { ProgressBar } from '../../design/components/ProgressBar'
+import { SectionHeading } from '../../design/components/SectionHeading'
+import { useInstall } from './useInstall'
 import { cacheAllImages, countCachedImages, usePwa } from './pwa'
 
 type Status = 'idle' | 'running' | 'done' | 'error'
 
-/** Lets the user pre-download every original screenshot for fully offline study. */
+/** Install the app and pre-download every original screenshot for fully offline study. */
 export function OfflineCard() {
   const pwa = usePwa()
+  const install = useInstall()
   const urls = useMemo(() => [...new Set(QUESTIONS.flatMap((q) => q.sources.map((s) => assetUrl(s.image))))], [])
   const [cached, setCached] = useState(0)
   const [failed, setFailed] = useState(0)
@@ -44,38 +47,40 @@ export function OfflineCard() {
   const complete = cached >= urls.length
 
   return (
-    <Panel title="App & dùng offline" icon={<Wifi />}>
-      <div className="offline">
-        <div>
-          <p>
+    <Card className="p-5 sm:p-6">
+      <SectionHeading tone="good" icon={<Wifi />} className="mb-4">
+        App và dùng offline
+      </SectionHeading>
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="space-y-3 text-[15px]">
+          <p className="text-ink-muted">
             {pwa.standalone
               ? 'Bạn đang dùng bản app đã cài. Câu hỏi và giao diện luôn có sẵn offline.'
               : 'Cài HCM202 thành app trên laptop hoặc tablet để mở nhanh từ màn hình chính và ôn khi không có mạng.'}
           </p>
-          {!pwa.standalone && <InstallButton className="btn btn--sm" />}
+          {install.available && (
+            <Button variant="soft" size="sm" icon={<Download />} onClick={() => void install.start()}>
+              Cài app
+            </Button>
+          )}
         </div>
         {supported ? (
-          <div>
+          <div className="space-y-3 text-[15px]">
             <p>
               Ảnh gốc của câu hỏi: <b>{cached}</b>/{urls.length} đã lưu trên máy
-              {failed > 0 && <span className="muted">, {failed} ảnh lỗi, bấm lại để thử tiếp</span>}
+              {failed > 0 && <span className="text-ink-muted">, {failed} ảnh lỗi, bấm lại để thử tiếp</span>}
             </p>
             <ProgressBar value={cached} max={urls.length} label="Ảnh gốc đã lưu offline" />
-            <button
-              type="button"
-              className="btn btn--sm"
-              onClick={() => void run()}
-              disabled={status === 'running' || complete}
-            >
-              <Download />
+            <Button variant="soft" size="sm" icon={<Download />} onClick={() => void run()} disabled={status === 'running' || complete}>
               {complete ? 'Đã lưu đủ ảnh' : status === 'running' ? 'Đang tải…' : 'Tải toàn bộ ảnh gốc (~34 MB)'}
-            </button>
-            {status === 'error' && <p className="muted">Không tải được ảnh. Kiểm tra kết nối mạng rồi bấm lại.</p>}
+            </Button>
+            {status === 'error' && <p className="text-bad">Không tải được ảnh. Kiểm tra kết nối mạng rồi bấm lại.</p>}
           </div>
         ) : (
-          <p className="muted">Trình duyệt này không hỗ trợ lưu ảnh offline.</p>
+          <p className="text-ink-muted">Trình duyệt này không hỗ trợ lưu ảnh offline.</p>
         )}
       </div>
-    </Panel>
+      {install.guide}
+    </Card>
   )
 }

@@ -1,9 +1,5 @@
-/* Layer order: the legacy (v1) stylesheet sits below Tailwind utilities, so new code always wins. */
-@layer theme, base, legacy, components, utilities;
-
 @import 'tailwindcss';
 @import './tokens.css';
-@import '../legacy/legacy.css' layer(legacy);
 
 /* self-hosted so text keeps every Vietnamese diacritic offline; unicode-range loads only the needed subset */
 @import '@fontsource-variable/space-grotesk/wght.css';
@@ -11,14 +7,6 @@
 @import '@fontsource/be-vietnam-pro/500.css';
 @import '@fontsource/be-vietnam-pro/600.css';
 @import '@fontsource/be-vietnam-pro/700.css';
-
-/* v1 pages are styled by legacy.css; generating utilities from their class names would clash */
-@source not '../components';
-@source not '../features/quiz/*.tsx';
-@source not '../features/setup';
-@source not '../features/stats';
-@source not '../features/pwa/OfflineCard.tsx';
-@source not '../features/pwa/InstallApp.tsx';
 
 @theme inline {
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;

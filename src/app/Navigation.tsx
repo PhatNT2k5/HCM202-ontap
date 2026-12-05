@@ -18,7 +18,7 @@ import {
 import { useState, type ReactNode } from 'react'
 import { Dialog } from '../design/components/Dialog'
 import { useProgress } from '../features/progress/progressStore'
-import { useInstall } from '../features/pwa/InstallGuide'
+import { useInstall } from '../features/pwa/useInstall'
 import { toggleSound, useSoundEnabled } from '../features/sound/sound'
 import { toggleTheme, useTheme } from '../features/theme/theme'
 import { cn } from '../lib/cn'

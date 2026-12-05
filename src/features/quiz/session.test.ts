@@ -116,6 +116,17 @@ describe('opening a quiz URL (reload safety)', () => {
     expect(planStart(params('mode=mock&n=5&min=60&resume=1'), done, NOW)).toMatchObject({ kind: 'play', fresh: true })
   })
 
+  it('result=1 with the finished run still stored → shows that result', () => {
+    const run = createSession({ mode: 'exam', examId: 'HCM202-SP24-FE' }, V1, NOW)
+    if (!run) throw new Error('no session')
+    const done = { ...V1, active: { ...V1.active, [run.key]: { ...run, finished: true } } }
+    expect(planStart(params('mode=exam&exam=HCM202-SP24-FE&result=1'), done, NOW)).toMatchObject({ kind: 'result', session: { finished: true } })
+  })
+
+  it('result=1 without a stored finished run → starts over', () => {
+    expect(planStart(params('mode=mock&n=5&min=60&result=1'), EMPTY_PROGRESS, NOW)).toMatchObject({ kind: 'play', fresh: true })
+  })
+
   it('empty wrong list → empty notice', () => {
     expect(planStart(params('mode=wrong'), EMPTY_PROGRESS, NOW).kind).toBe('empty')
   })

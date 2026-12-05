@@ -1,6 +1,6 @@
 import { ArrowRight, Leaf } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { buttonClass } from '../design/components/Button'
+import { buttonClass } from '../design/components/buttonClass'
 import { CHAPTER_BY_ID } from '../data/catalog'
 import { useProgress } from '../features/progress/progressStore'
 import { useMastery } from '../features/progress/useMastery'

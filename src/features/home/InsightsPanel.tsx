@@ -4,11 +4,12 @@ import { Button } from '../../design/components/Button'
 import { Card } from '../../design/components/Card'
 import { RingBadge } from '../../design/components/RingBadge'
 import { SectionHeading } from '../../design/components/SectionHeading'
-import { href, navigate } from '../../lib/router'
+import { href } from '../../lib/router'
 import type { Badge, BadgeId, FrequentMistake, WeakChapter } from '../progress/achievements'
 import { formatScore10 } from '../progress/coverage'
 import { CHAPTER_COMPLETE } from '../progress/mastery'
-import { dropSession, setRetry, useProgress } from '../progress/progressStore'
+import { useProgress } from '../progress/progressStore'
+import { retryNow } from '../quiz/links'
 
 const BADGE_ICON: Record<BadgeId, LucideIcon> = {
   'half-bank': Layers,
@@ -33,13 +34,6 @@ function badgeDetail(b: Badge, wrongCount: number): string {
     default:
       return `${b.current}/${b.target} câu`
   }
-}
-
-/** Practise exactly these questions now, in this order. */
-function retryNow(ids: string[]): void {
-  setRetry(ids)
-  dropSession('retry') // a half-done older retry run would otherwise be offered back
-  navigate('/quiz', { mode: 'retry' })
 }
 
 function excerpt(text: string, max = 90): string {

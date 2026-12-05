@@ -1,6 +1,6 @@
 import { Check, Clock, PlayCircle, RotateCcw, Timer, TriangleAlert, X } from 'lucide-react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
-import { resumeHref } from '../../app/notice'
+import { resumeHref } from '../quiz/links'
 import { EXAMS, MOCK_DEFAULTS, QUESTIONS } from '../../data/catalog'
 import type { Exam } from '../../data/types'
 import { ButtonLink } from '../../design/components/Button'

@@ -1,6 +1,6 @@
 import { Check, PlayCircle, Star, X } from 'lucide-react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
-import { resumeHref } from '../../app/notice'
+import { resumeHref } from '../quiz/links'
 import { CHAPTER_BY_ID, QUESTION_BY_ID, TEACHER_ALL_ID, TEACHER_QUESTIONS, TEACHER_SETS, TEACHER_SET_BY_ID } from '../../data/catalog'
 import type { TeacherSet } from '../../data/types'
 import { ButtonLink } from '../../design/components/Button'

@@ -1,271 +1,282 @@
-import { useState } from 'react'
-import { Cat } from '../../components/art'
-import { Chart, Trash } from '../../components/icons'
-import { Panel } from '../../components/Panel'
-import { OfflineCard } from '../pwa/OfflineCard'
-import { ProgressBar } from '../../components/ProgressBar'
-import { CHAPTERS, EXAMS, QUESTIONS, questionsOfChapter } from '../../data/catalog'
+import { ChartColumn, History, Trash2 } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { PageLayout, PageTitle } from '../../app/PageLayout'
+import { CHAPTERS, EXAMS, QUESTIONS } from '../../data/catalog'
+import { Button, ButtonLink } from '../../design/components/Button'
+import { Card } from '../../design/components/Card'
+import { Dialog } from '../../design/components/Dialog'
+import { ProgressBar } from '../../design/components/ProgressBar'
+import { SectionHeading } from '../../design/components/SectionHeading'
 import { href } from '../../lib/router'
-import { resetProgress, useProgress, type ProgressState, type SessionRecord } from '../progress/progressStore'
+import { coverage, formatScore10 } from '../progress/coverage'
+import { resetProgress, useProgress, type SessionRecord } from '../progress/progressStore'
+import { useMastery } from '../progress/useMastery'
+import { OfflineCard } from '../pwa/OfflineCard'
+import { MODE_LABEL } from '../quiz/links'
 
-interface Coverage {
-  total: number
-  done: number
-  correct: number
-  attempts: number
-}
+const FE_IDS = QUESTIONS.map((q) => q.id)
+const fmt = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 1 })
+const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : '–')
 
-function measure(ids: string[], progress: ProgressState): Coverage {
-  const out: Coverage = { total: ids.length, done: 0, correct: 0, attempts: 0 }
-  for (const id of ids) {
-    const s = progress.stats[id]
-    if (!s) continue
-    out.done += 1
-    out.attempts += s.attempts
-    if (s.lastCorrect) out.correct += 1
-  }
-  return out
-}
-
-function pct(a: number, b: number): string {
-  return b ? `${Math.round((a / b) * 100)}%` : '—'
-}
-
-function bestMock(sessions: SessionRecord[], examId?: string): SessionRecord | undefined {
+function bestMock(sessions: readonly SessionRecord[], examId?: string): SessionRecord | undefined {
   return sessions
-    .filter((s) => s.mode === 'mock' && (examId === undefined || s.examId === examId))
+    .filter((s) => s.mode === 'mock' && s.total > 0 && (examId === undefined || s.examId === examId))
     .sort((a, b) => b.correct / b.total - a.correct / a.total)[0]
 }
 
-const MODE_LABEL: Record<SessionRecord['mode'], string> = {
-  exam: 'Theo đề',
-  chapter: 'Theo chương',
-  random: 'Trộn',
-  mock: 'Thi thử',
-  wrong: 'Câu sai',
-  teacher: 'Đề của thầy',
-  retry: 'Làm lại câu sai',
+function Stat({ label, value, note }: { label: string; value: ReactNode; note?: ReactNode }) {
+  return (
+    <Card className="p-4">
+      <p className="text-sm text-ink-muted">{label}</p>
+      <p className="mt-0.5 font-display text-3xl font-semibold tabular-nums">{value}</p>
+      {note && <div className="mt-1 text-sm text-ink-muted">{note}</div>}
+    </Card>
+  )
 }
+
+const TH = 'px-3 py-2.5 text-left font-medium text-ink-muted'
+const TD = 'px-3 py-2.5'
 
 export function StatsPage() {
   const progress = useProgress()
+  const summary = useMastery()
   const [confirmReset, setConfirmReset] = useState(false)
-  const all = measure(
-    QUESTIONS.map((q) => q.id),
-    progress,
-  )
+  const all = coverage(FE_IDS, progress.stats)
   const best = bestMock(progress.sessions)
-
-  if (all.done === 0 && progress.sessions.length === 0) {
-    return (
-      <div className="container page">
-        <Panel title="Thống kê" icon={<Chart />} bodyClassName="empty">
-          <Cat mood="sleep" />
-          <h3>Chưa có dữ liệu</h3>
-          <p className="muted">Làm câu đầu tiên để thấy tiến độ theo từng đề và từng chương ở đây.</p>
-          <a className="btn btn--primary" href={href('/')}>
-            Chọn đề để bắt đầu
-          </a>
-        </Panel>
-        <div className="gap" />
-        <OfflineCard />
-      </div>
-    )
-  }
+  const empty = all.done === 0 && progress.sessions.length === 0
 
   return (
-    <div className="container page">
-      <div className="page__head">
-        <h1 className="page__title">Tiến độ của bạn</h1>
-        <button type="button" className="btn btn--quiet btn--sm" onClick={() => setConfirmReset(true)}>
-          <Trash /> Xóa dữ liệu
-        </button>
-      </div>
+    <PageLayout
+      crumbs={[{ label: 'HCM202', href: href('/') }, { label: 'Thống kê' }]}
+      toolbar={
+        !empty && (
+          <Button variant="ghost" size="sm" icon={<Trash2 />} onClick={() => setConfirmReset(true)}>
+            Xóa dữ liệu
+          </Button>
+        )
+      }
+    >
+      <PageTitle lead="Tiến độ chỉ lưu trên trình duyệt này.">Tiến độ của bạn</PageTitle>
 
-      <div className="stats-cards">
-        <div className="stat">
-          <div className="stat__label">Đã làm</div>
-          <div className="stat__value">
-            {all.done}
-            <span className="stat__of">/{all.total}</span>
-          </div>
-          <ProgressBar value={all.done} max={all.total} thin label="Độ phủ ngân hàng câu hỏi" />
+      {empty ? (
+        <Card className="mb-6 p-8 text-center">
+          <h2 className="font-display text-xl font-semibold">Chưa có dữ liệu</h2>
+          <p className="mt-1 text-ink-muted">Làm câu đầu tiên để thấy tiến độ theo từng đề và từng chương ở đây.</p>
+          <ButtonLink href={href('/exams')} variant="accent" className="mt-5">
+            Chọn đề để bắt đầu
+          </ButtonLink>
+        </Card>
+      ) : (
+        <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Stat
+            label="Đã làm"
+            value={
+              <>
+                {all.done}
+                <span className="text-base font-medium text-ink-muted">/{all.total}</span>
+              </>
+            }
+            note={<ProgressBar value={all.done} max={all.total} label="Độ phủ ngân hàng câu FE" className="mt-2" />}
+          />
+          <Stat label="Tỉ lệ đúng" value={pct(all.correct, all.done)} note="theo lần trả lời gần nhất" />
+          <Stat
+            label="Câu sai chờ ôn"
+            value={progress.wrong.length}
+            note={
+              progress.wrong.length > 0 && (
+                <a href={href('/quiz', { mode: 'wrong' })} className="font-medium text-accent-ink hover:underline">
+                  Ôn ngay
+                </a>
+              )
+            }
+          />
+          <Stat
+            label="Thi thử tốt nhất"
+            value={best ? formatScore10(Math.round((best.correct / best.total) * 100) / 10) : '–'}
+            note={best ? `${best.correct}/${best.total} câu, ${best.label}` : 'Chưa thi thử'}
+          />
         </div>
-        <div className="stat">
-          <div className="stat__label">Tỉ lệ đúng</div>
-          <div className="stat__value">{pct(all.correct, all.done)}</div>
-          <div className="stat__note">theo lần trả lời gần nhất</div>
-        </div>
-        <div className="stat">
-          <div className="stat__label">Câu sai chờ ôn</div>
-          <div className="stat__value">{progress.wrong.length}</div>
-          {progress.wrong.length > 0 && (
-            <a className="stat__note" href={href('/quiz', { mode: 'wrong' })}>
-              Ôn ngay
-            </a>
-          )}
-        </div>
-        <div className="stat">
-          <div className="stat__label">Thi thử tốt nhất</div>
-          <div className="stat__value">{best ? `${((best.correct / best.total) * 10).toFixed(1)}` : '—'}</div>
-          <div className="stat__note">
-            {best ? `${best.correct}/${best.total} câu, ${best.label}` : 'Chưa thi thử'}
-          </div>
-        </div>
-      </div>
+      )}
 
       <OfflineCard />
 
-      <div className="gap" />
-
-      <Panel title="Theo từng đề" icon={<Chart />}>
-        <div className="table-wrap">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Đề</th>
-                <th className="num">Số câu</th>
-                <th className="num">Đã làm</th>
-                <th className="num" title="Số câu đúng (lần trả lời gần nhất) trên số câu đã làm">Đúng / đã làm</th>
-                <th>Tiến độ</th>
-                <th className="num">Thi thử</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {EXAMS.map((exam) => {
-                const c = measure(exam.questionIds, progress)
-                const mock = bestMock(progress.sessions, exam.id)
-                return (
-                  <tr key={exam.id}>
-                    <td className="code-cell">
-                      {exam.code}
-                    </td>
-                    <td className="num">{c.total}</td>
-                    <td className="num">{c.done}</td>
-                    <td className="num">
-                      {c.done ? `${c.correct}/${c.done}` : '—'}
-                    </td>
-                    <td className="bar">
-                      <ProgressBar value={c.done} max={c.total} thin label={`Tiến độ ${exam.code}`} />
-                    </td>
-                    <td className="num">{mock ? `${mock.correct}/${mock.total}` : '—'}</td>
-                    <td>
-                      <a className="btn btn--sm" href={href('/quiz', { mode: 'exam', exam: exam.id })}>
-                        Ôn
-                      </a>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-
-      <div className="gap" />
-
-      <Panel title="Theo chương" icon={<Chart />}>
-        <div className="table-wrap">
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Chương</th>
-                <th className="num">Số câu</th>
-                <th className="num">Đã làm</th>
-                <th className="num" title="Số câu đúng (lần trả lời gần nhất) trên số câu đã làm">Đúng / đã làm</th>
-                <th>Tiến độ</th>
-              </tr>
-            </thead>
-            <tbody>
-              {CHAPTERS.map((ch) => {
-                const c = measure(
-                  questionsOfChapter(ch.id).map((q) => q.id),
-                  progress,
-                )
-                return (
-                  <tr key={ch.id}>
-                    <td>
-                      <b className="code-cell">
-                        {ch.roman}
-                      </b>{' '}
-                      <span className="muted">
-                        {ch.title}
-                      </span>
-                    </td>
-                    <td className="num">{c.total}</td>
-                    <td className="num">{c.done}</td>
-                    <td className="num">{c.done ? `${c.correct}/${c.done}` : '—'}</td>
-                    <td className="bar">
-                      <ProgressBar value={c.done} max={c.total} thin label={`Tiến độ chương ${ch.roman}`} />
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-      </Panel>
-
-      {progress.sessions.length > 0 && (
+      {!empty && (
         <>
-          <div className="gap" />
-          <Panel title="Lịch sử làm bài" icon={<Chart />}>
-            <div className="table-wrap">
-              <table className="table">
-                <thead>
+          <Card className="mt-6 p-5 sm:p-6">
+            <SectionHeading tone="plain" icon={<ChartColumn />} className="mb-3">
+              Theo từng đề
+            </SectionHeading>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] text-[15px]">
+                <thead className="border-b border-line text-sm">
                   <tr>
-                    <th>Thời điểm</th>
-                    <th>Chế độ</th>
-                    <th>Bài</th>
-                    <th className="num">Điểm</th>
-                    <th className="num">Thời gian</th>
+                    <th scope="col" className={TH}>
+                      Đề
+                    </th>
+                    <th scope="col" className={TH}>
+                      Đã làm
+                    </th>
+                    <th scope="col" className={TH} title="Số câu đúng (lần trả lời gần nhất) trên số câu đã làm">
+                      Đúng / đã làm
+                    </th>
+                    <th scope="col" className={`${TH} w-1/4`}>
+                      Tiến độ
+                    </th>
+                    <th scope="col" className={TH}>
+                      Thi thử tốt nhất
+                    </th>
+                    <th scope="col" className={TH}>
+                      <span className="sr-only">Hành động</span>
+                    </th>
                   </tr>
                 </thead>
-                <tbody>
-                  {progress.sessions.slice(0, 25).map((s) => (
-                    <tr key={s.id + s.finishedAt}>
-                      <td style={{ whiteSpace: 'nowrap' }}>{new Date(s.finishedAt).toLocaleString('vi-VN')}</td>
-                      <td>{MODE_LABEL[s.mode]}</td>
-                      <td>{s.label}</td>
-                      <td className="num">
-                        {s.correct}/{s.total}
-                      </td>
-                      <td className="num">{Math.round(s.durationSec / 60)}′</td>
-                    </tr>
-                  ))}
+                <tbody className="divide-y divide-line">
+                  {EXAMS.map((exam) => {
+                    const c = coverage(exam.questionIds, progress.stats)
+                    const mock = bestMock(progress.sessions, exam.id)
+                    return (
+                      <tr key={exam.id}>
+                        <th scope="row" className={`${TD} text-left font-display font-semibold`}>
+                          {exam.code}
+                        </th>
+                        <td className={`${TD} tabular-nums`}>
+                          {c.done}/{c.total}
+                        </td>
+                        <td className={`${TD} tabular-nums`}>{c.done ? `${c.correct}/${c.done}` : '–'}</td>
+                        <td className={TD}>
+                          <ProgressBar value={c.done} max={c.total} label={`Tiến độ ${exam.code}`} />
+                        </td>
+                        <td className={`${TD} tabular-nums`}>{mock ? `${mock.correct}/${mock.total}` : '–'}</td>
+                        <td className={`${TD} text-right`}>
+                          <ButtonLink href={href('/quiz', { mode: 'exam', exam: exam.id })} variant="soft" size="sm" aria-label={`Ôn đề ${exam.code}`}>
+                            Ôn
+                          </ButtonLink>
+                        </td>
+                      </tr>
+                    )
+                  })}
                 </tbody>
               </table>
             </div>
-          </Panel>
+          </Card>
+
+          <Card className="mt-6 p-5 sm:p-6">
+            <SectionHeading tone="plain" icon={<ChartColumn />} className="mb-3">
+              Theo chương
+            </SectionHeading>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] text-[15px]">
+                <thead className="border-b border-line text-sm">
+                  <tr>
+                    <th scope="col" className={TH}>
+                      Chương
+                    </th>
+                    <th scope="col" className={TH}>
+                      Đã làm
+                    </th>
+                    <th scope="col" className={TH}>
+                      Đúng / đã làm
+                    </th>
+                    <th scope="col" className={TH}>
+                      Điểm thành thạo
+                    </th>
+                    <th scope="col" className={`${TH} w-1/4`}>
+                      Tiến độ
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {CHAPTERS.map((ch) => {
+                    const m = summary.chapters.find((c) => c.chapter === ch.id)
+                    const c = coverage(
+                      QUESTIONS.filter((q) => q.chapter === ch.id).map((q) => q.id),
+                      progress.stats,
+                    )
+                    return (
+                      <tr key={ch.id}>
+                        <th scope="row" className={`${TD} text-left font-normal`}>
+                          <b className="font-display">{ch.roman}</b> <span className="text-ink-muted">{ch.title}</span>
+                        </th>
+                        <td className={`${TD} tabular-nums`}>
+                          {c.done}/{c.total}
+                        </td>
+                        <td className={`${TD} tabular-nums`}>{c.done ? `${c.correct}/${c.done}` : '–'}</td>
+                        <td className={`${TD} tabular-nums`}>{fmt(m?.score ?? 0)}</td>
+                        <td className={TD}>
+                          <ProgressBar value={c.done} max={c.total} label={`Tiến độ chương ${ch.roman}`} />
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+
+          {progress.sessions.length > 0 && (
+            <Card className="mt-6 p-5 sm:p-6">
+              <SectionHeading tone="plain" icon={<History />} className="mb-3">
+                Lịch sử làm bài
+              </SectionHeading>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[560px] text-[15px]">
+                  <thead className="border-b border-line text-sm">
+                    <tr>
+                      <th scope="col" className={TH}>
+                        Thời điểm
+                      </th>
+                      <th scope="col" className={TH}>
+                        Chế độ
+                      </th>
+                      <th scope="col" className={TH}>
+                        Bài
+                      </th>
+                      <th scope="col" className={TH}>
+                        Điểm
+                      </th>
+                      <th scope="col" className={TH}>
+                        Thời gian
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line">
+                    {progress.sessions.slice(0, 25).map((s) => (
+                      <tr key={s.id + s.finishedAt}>
+                        <td className={`${TD} whitespace-nowrap`}>{new Date(s.finishedAt).toLocaleString('vi-VN')}</td>
+                        <td className={TD}>{MODE_LABEL[s.mode]}</td>
+                        <td className={TD}>{s.label}</td>
+                        <td className={`${TD} tabular-nums`}>
+                          {s.correct}/{s.total}
+                        </td>
+                        <td className={`${TD} tabular-nums`}>{Math.round(s.durationSec / 60)}′</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          )}
         </>
       )}
 
-      {confirmReset && (
-        <div className="modal" role="dialog" aria-modal="true" aria-label="Xóa dữ liệu" onClick={() => setConfirmReset(false)}>
-          <div onClick={(e) => e.stopPropagation()} style={{ width: 'min(440px, 100%)' }}>
-            <Panel title="Xóa toàn bộ dữ liệu?" icon={<Trash />} onClose={() => setConfirmReset(false)} bodyClassName="empty">
-              <Cat mood="sad" />
-              <p>Tiến độ, câu sai, điểm và bài đang làm dở trên trình duyệt này sẽ bị xóa và không khôi phục được.</p>
-              <div className="quiz__actions" style={{ justifyContent: 'center' }}>
-                <button type="button" className="btn" onClick={() => setConfirmReset(false)} autoFocus>
-                  Hủy
-                </button>
-                <button
-                  type="button"
-                  className="btn btn--primary"
-                  onClick={() => {
-                    resetProgress()
-                    setConfirmReset(false)
-                  }}
-                >
-                  <Trash /> Xóa hết
-                </button>
-              </div>
-            </Panel>
-          </div>
+      <Dialog open={confirmReset} onClose={() => setConfirmReset(false)} title="Xóa toàn bộ dữ liệu?">
+        <p className="text-[15px]">Tiến độ, câu sai, điểm và bài đang làm dở trên trình duyệt này sẽ bị xóa và không khôi phục được.</p>
+        <div className="mt-5 flex flex-wrap justify-end gap-2">
+          <Button variant="outline" onClick={() => setConfirmReset(false)} autoFocus>
+            Hủy
+          </Button>
+          <Button
+            variant="solid"
+            icon={<Trash2 />}
+            onClick={() => {
+              resetProgress()
+              setConfirmReset(false)
+            }}
+          >
+            Xóa hết
+          </Button>
         </div>
-      )}
-    </div>
+      </Dialog>
+    </PageLayout>
   )
 }

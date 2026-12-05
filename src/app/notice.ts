@@ -4,7 +4,8 @@
  * a chapter close to complete → first visit → points to the next island level.
  */
 import { CHAPTER_COMPLETE, type MasterySummary } from '../features/progress/mastery'
-import type { ProgressState, SavedSession } from '../features/progress/store'
+import type { ProgressState } from '../features/progress/store'
+import { resumeHref } from '../features/quiz/links'
 import { href } from '../lib/router'
 
 export type NoticeAction = { kind: 'link'; label: string; href: string } | { kind: 'update'; label: string }
@@ -27,10 +28,6 @@ export interface NoticeInput {
 
 /** a started chapter this close to CHAPTER_COMPLETE gets a nudge */
 export const CHAPTER_NUDGE_GAP = 15
-
-export function resumeHref(s: Pick<SavedSession, 'mode' | 'examId' | 'chapter'>): string {
-  return href('/quiz', { mode: s.mode, exam: s.examId, chapter: s.chapter, resume: 1 })
-}
 
 function clockOf(epochMs: number): string {
   const d = new Date(epochMs)

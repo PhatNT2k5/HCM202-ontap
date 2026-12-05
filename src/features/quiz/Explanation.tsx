@@ -1,13 +1,10 @@
+import { Check, ChevronDown, Lightbulb, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Check, Lightbulb, X } from '../../components/icons'
 import type { Letter, Question } from '../../data/types'
 import { loadExplanations, type QuestionExplanation } from './explanations'
 
 function useExplanation(questionId: string): QuestionExplanation | undefined {
-  const [state, setState] = useState<{ id: string; data: QuestionExplanation | undefined }>({
-    id: '',
-    data: undefined,
-  })
+  const [state, setState] = useState<{ id: string; data: QuestionExplanation | undefined }>({ id: '', data: undefined })
   useEffect(() => {
     let alive = true
     void loadExplanations().then((all) => {
@@ -20,16 +17,16 @@ function useExplanation(questionId: string): QuestionExplanation | undefined {
   return state.id === questionId ? state.data : undefined
 }
 
-function optionLabel(question: Question, letter: Letter): string {
-  return `${letter}. ${question.options[letter] ?? ''}`
-}
+const optionLabel = (question: Question, letter: Letter) => `${letter}. ${question.options[letter] ?? ''}`
+
+const SUMMARY =
+  'flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-display font-semibold [&::-webkit-details-marker]:hidden'
 
 /**
- * Collapsible explanation shown once a question has been answered.
- * After a wrong pick it opens by itself and walks through why each picked
- * option is wrong, then which option is right and why.
+ * Collapsible explanation shown once a question is answered. After a wrong pick it opens
+ * by itself: why each picked option is wrong, then which option is right and why.
  */
-export function Explanation({ question, picked }: { question: Question; picked?: Letter[] }) {
+export function Explanation({ question, picked }: { question: Question; picked?: readonly Letter[] }) {
   const data = useExplanation(question.id)
   if (!data) return null
 
@@ -40,44 +37,47 @@ export function Explanation({ question, picked }: { question: Question; picked?:
   if (!isWrong) {
     if (!data.why) return null
     return (
-      <details className="explain">
-        <summary>
-          <Lightbulb aria-hidden="true" /> Xem giải thích
+      <details data-explain className="group rounded-md border border-line bg-surface">
+        <summary className={SUMMARY}>
+          <Lightbulb className="size-4.5 text-accent-ink" aria-hidden="true" />
+          <span className="flex-1">Xem giải thích</span>
+          <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
-        <p className="explain__body">{data.why}</p>
+        <p className="px-4 pb-4 text-[15px] leading-relaxed text-ink-muted">{data.why}</p>
       </details>
     )
   }
 
   return (
-    <details className="explain" open>
-      <summary>
-        <Lightbulb aria-hidden="true" /> Vì sao sai?
+    <details data-explain open className="group rounded-md border border-line bg-surface">
+      <summary className={SUMMARY}>
+        <Lightbulb className="size-4.5 text-accent-ink" aria-hidden="true" />
+        <span className="flex-1">Vì sao sai?</span>
+        <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
-      <div className="explain__body">
+      <div className="space-y-3 px-4 pb-4 text-[15px] leading-relaxed">
         {wrongPicks.map((letter) => (
-          <section key={letter} className="explain__part explain__part--bad">
-            <p className="explain__head">
-              <X aria-hidden="true" />
+          <section key={letter} className="rounded-sm border-l-[3px] border-bad bg-bad-soft/60 py-2 pr-3 pl-3">
+            <p className="mb-1 flex items-start gap-1.5 font-medium text-bad">
+              <X className="mt-1 size-4 shrink-0" aria-hidden="true" />
               <span>
                 Bạn chọn <strong>{optionLabel(question, letter)}</strong>
               </span>
             </p>
-            <p>{data.wrong[letter] ?? 'Phương án này không khớp với nội dung đáp án đúng bên dưới.'}</p>
+            <p className="text-ink">{data.wrong[letter] ?? 'Phương án này không khớp với nội dung đáp án đúng bên dưới.'}</p>
           </section>
         ))}
         {missed.length > 0 && wrongPicks.length === 0 && (
-          <p className="explain__note">Bạn chọn thiếu: câu này có {question.answer.length} đáp án đúng.</p>
+          <p className="text-ink-muted">Bạn chọn thiếu: câu này có {question.answer.length} đáp án đúng.</p>
         )}
-        <section className="explain__part explain__part--good">
-          <p className="explain__head">
-            <Check aria-hidden="true" />
+        <section className="rounded-sm border-l-[3px] border-good bg-good-soft/60 py-2 pr-3 pl-3">
+          <p className="mb-1 flex items-start gap-1.5 font-medium text-good">
+            <Check className="mt-1 size-4 shrink-0" aria-hidden="true" />
             <span>
-              Đáp án đúng:{' '}
-              <strong>{question.answer.map((l) => optionLabel(question, l)).join('; ')}</strong>
+              Đáp án đúng: <strong>{question.answer.map((l) => optionLabel(question, l)).join('; ')}</strong>
             </span>
           </p>
-          {data.why && <p>{data.why}</p>}
+          {data.why && <p className="text-ink">{data.why}</p>}
         </section>
       </div>
     </details>

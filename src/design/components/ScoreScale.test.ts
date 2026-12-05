@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { placeNumber } from './ScoreScale'
+import { placeNumber } from './scoreScaleLayout'
 
 describe('placeNumber', () => {
   const markerY = 68 // target 80 on a 340 px track

@@ -1,148 +1,185 @@
+import { Check, Home, Image as ImageIcon, RefreshCw, RotateCcw, X } from 'lucide-react'
+import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import { Cat, type CatMood } from '../../components/art'
-import { Check, Home, Image as ImageIcon, Reload, Undo, X } from '../../components/icons'
-import { ImageModal } from '../../components/ImageModal'
+import { PageLayout } from '../../app/PageLayout'
 import { hasSourceImage } from '../../data/catalog'
-import { missedQuestions } from './grading'
-import type { Question } from '../../data/types'
+import type { Letter, Question } from '../../data/types'
+import { Button, ButtonLink } from '../../design/components/Button'
+import { Card } from '../../design/components/Card'
+import { LevelChip } from '../../design/components/LevelChip'
+import { ScoreScale } from '../../design/components/ScoreScale'
 import { href } from '../../lib/router'
-import type { SavedSession } from '../progress/progressStore'
+import { IslandStill } from '../island/IslandStill'
+import { formatScore10 } from '../progress/coverage'
+import { useProgress } from '../progress/progressStore'
+import { useMastery } from '../progress/useMastery'
 import { playSfx } from '../sound/sound'
 import { Explanation } from './Explanation'
+import { missedQuestions } from './grading'
+import { MODE_LABEL, retryNow, runCrumbs } from './links'
+import { UncertainNote } from './QuestionCard'
+import { formatDuration, type QuizResult } from './runner'
+import { SourceImageDialog } from './SourceImageDialog'
 
-export interface QuizResult {
-  session: SavedSession
-  questions: Question[]
-  correct: number
-  answered: number
-  durationSec: number
-  reason: 'done' | 'timeout' | 'quit'
+/** passing mark on the 0–100 scale (5/10, as in FE) */
+const PASS = 50
+
+const fmt = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 1 })
+
+function verdict(pct: number): { title: string; text: string } {
+  if (pct >= 80) return { title: 'Rất tốt', text: 'Giữ nhịp này đến ngày thi. Ôn nốt vài câu sai bên dưới nếu còn.' }
+  if (pct >= PASS) return { title: 'Đã đạt', text: 'Làm lại các câu sai bên dưới để kéo điểm lên trên 8.' }
+  return { title: 'Cần ôn thêm', text: 'Xem lại các câu sai bên dưới, rồi làm lại riêng những câu đó.' }
 }
 
-function verdict(pct: number): { mood: CatMood; title: string; text: string } {
-  if (pct >= 80) return { mood: 'trophy', title: 'Rất tốt', text: 'Giữ nhịp này đến ngày thi. Ôn nốt vài câu sai bên dưới nếu còn.' }
-  if (pct >= 50) return { mood: 'happy', title: 'Đã đạt', text: 'Ôn lại các câu sai bên dưới để kéo điểm lên trên 8.' }
-  return { mood: 'sad', title: 'Cần ôn thêm', text: 'Xem lại các câu sai bên dưới, rồi làm lại bài này một lần nữa.' }
+const optionText = (q: Question, letters: readonly Letter[]) => letters.map((l) => `${l}. ${q.options[l] ?? ''}`).join('; ')
+
+interface ResultViewProps {
+  result: QuizResult
+  /** mastery score when the run was opened, to show what it changed; null when unknown (reloaded result) */
+  masteryBefore: number | null
+  /** sound only right after finishing, not when a reload shows the result again */
+  fresh: boolean
+  onRestart: () => void
 }
 
-function formatDuration(sec: number): string {
-  const m = Math.floor(sec / 60)
-  const s = sec % 60
-  return m ? `${m} phút ${s} giây` : `${s} giây`
-}
-
-export function ResultView({ result, onRetry }: { result: QuizResult; onRetry: () => void }) {
+export function ResultView({ result, masteryBefore, fresh, onRestart }: ResultViewProps) {
   const [imageFor, setImageFor] = useState<Question | null>(null)
-  const { session, questions, correct, answered, durationSec, reason } = result
-  const total = questions.length
-  const pct = total ? Math.round((correct / total) * 100) : 0
-  const score10 = total ? ((correct / total) * 10).toFixed(1) : '0'
-  const v = verdict(pct)
-  // each missed question once, even when the paper prints it twice
-  const missed = missedQuestions(questions, session.answers)
+  const summary = useMastery()
+  const wrongTotal = useProgress((p) => p.wrong.length)
+  const { session, questions, score, durationSec, reason } = result
   const isMock = session.mode === 'mock'
+  const missed = missedQuestions(questions, session.answers)
+  const v = verdict(score.percent)
+  const delta = masteryBefore === null ? null : Math.round((summary.score - masteryBefore) * 10) / 10
 
   const played = useRef(false)
   useEffect(() => {
-    if (played.current) return
+    if (!fresh || played.current) return
     played.current = true
-    playSfx(pct >= 80 ? 'finish-great' : pct >= 50 ? 'finish-ok' : 'finish-bad')
-  }, [pct])
+    playSfx(score.percent >= 80 ? 'finish-great' : score.percent >= PASS ? 'finish-ok' : 'finish-bad')
+  }, [fresh, score.percent])
 
   return (
-    <div className="container page">
-      <section className="result" aria-labelledby="result-title">
-        <Cat mood={v.mood} className="result__cat" />
-        <div className="result__body">
-          <p className="result__context">
-            {session.label}
-            {reason === 'timeout' ? ', hết giờ' : isMock ? ', thi thử' : ''}
+    <PageLayout crumbs={[...runCrumbs(session.mode, session.label), { label: 'Kết quả' }]}>
+      <section aria-labelledby="result-title" className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
+        <div>
+          <p className="text-sm font-medium text-ink-muted">
+            {session.label === MODE_LABEL[session.mode] ? session.label : `${session.label} · ${MODE_LABEL[session.mode]}`}
+            {reason === 'timeout' && ' · hết giờ, bài tự nộp'}
           </p>
-          <h1 id="result-title" className="result__title">
+          <h1 id="result-title" className="mt-1 mb-6 font-display text-3xl font-semibold md:text-4xl">
             {v.title}
           </h1>
-          <p className="result__score">
-            <span className="num-pixel">{correct}</span>
-            <span className="result__of">/{total} câu đúng</span>
-          </p>
-          <p className="muted">{v.text}</p>
-          <dl className="result__stats">
-            <div>
-              <dt>Điểm hệ 10</dt>
-              <dd>{score10}</dd>
-            </div>
-            <div>
-              <dt>Tỉ lệ đúng</dt>
-              <dd>{pct}%</dd>
-            </div>
-            <div>
-              <dt>Đã làm</dt>
-              <dd>
-                {answered}/{total}
-              </dd>
-            </div>
-            <div>
-              <dt>Thời gian</dt>
-              <dd>{formatDuration(durationSec)}</dd>
-            </div>
-          </dl>
-          <div className="actions">
+          <div className="grid gap-6 md:grid-cols-[300px_minmax(0,1fr)] lg:grid-cols-1 xl:grid-cols-[300px_minmax(0,1fr)]">
+            <ScoreScale value={score.percent} display={String(score.percent)} caption="Điểm bài làm" marker={{ value: PASS, label: 'Đạt' }} />
+            <dl className="grid grid-cols-2 content-start gap-3">
+              <Stat label="Điểm hệ 10" value={formatScore10(score.score10)} />
+              <Stat label="Câu đúng" value={`${score.correct}/${score.total}`} />
+              <Stat label="Sai" value={String(score.wrong)} />
+              <Stat label="Bỏ trống" value={String(score.blank)} />
+              <div className="col-span-2">
+                <Stat label="Thời gian" value={formatDuration(durationSec)} />
+              </div>
+            </dl>
+          </div>
+          <p className="mt-5 text-[15px] text-ink-muted">{v.text}</p>
+          <div className="mt-5 flex flex-wrap gap-2.5">
             {missed.length > 0 && (
-              <a className="btn btn--primary" href={href('/quiz', { mode: 'wrong' })}>
-                <Undo /> Ôn câu sai
-              </a>
+              <Button variant="accent" size="lg" icon={<RotateCcw />} onClick={() => retryNow(missed.map((q) => q.id))}>
+                Làm lại {missed.length} câu sai
+              </Button>
             )}
-            <button type="button" className={missed.length > 0 ? 'btn' : 'btn btn--primary'} onClick={onRetry}>
-              <Reload /> Làm lại
-            </button>
-            <a className="btn btn--quiet" href={href('/')}>
-              <Home /> Trang chủ
-            </a>
+            <Button variant={missed.length > 0 ? 'soft' : 'accent'} size="lg" icon={<RefreshCw />} onClick={onRestart}>
+              {isMock ? 'Thi lại' : 'Làm lại cả bài'}
+            </Button>
+            {wrongTotal > 0 && (
+              <ButtonLink href={href('/quiz', { mode: 'wrong' })} variant="ghost" size="lg">
+                Ôn tất cả câu sai ({wrongTotal})
+              </ButtonLink>
+            )}
+            <ButtonLink href={href('/')} variant="ghost" size="lg" icon={<Home />}>
+              Tổng quan
+            </ButtonLink>
+          </div>
+        </div>
+
+        <div className="text-center">
+          <div className="relative mx-auto w-full max-w-[300px] md:max-w-[460px]">
+            <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-accent-soft opacity-70 blur-3xl" />
+            <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} className="relative">
+              <IslandStill level={summary.level.level} clusters={summary.completeChapters} className="h-auto w-full" />
+            </motion.div>
+          </div>
+          <div className="mt-3 flex flex-col items-center gap-2">
+            <LevelChip level={summary.level.level} name={summary.level.name} />
+            <p className="text-sm text-ink-muted">
+              Điểm thành thạo {fmt(summary.score)}
+              {delta !== null && delta !== 0 && ` (${delta > 0 ? '+' : ''}${fmt(delta)} so với lúc mở bài)`}
+            </p>
           </div>
         </div>
       </section>
 
-      {missed.length > 0 && (
-        <section className="section" aria-labelledby="review-title">
-          <h2 id="review-title" className="section__title">
+      {missed.length > 0 ? (
+        <section aria-labelledby="review-title" className="mt-12">
+          <h2 id="review-title" className="mb-4 font-display text-2xl font-semibold">
             Xem lại {missed.length} câu sai hoặc bỏ trống
           </h2>
-          <ol className="review-list">
+          <ol className="space-y-3">
             {missed.map((q) => {
               const mine = session.answers[q.id]
               return (
-                <li key={q.id} className="review-item">
-                  <p className="review-item__q">
-                    <span className="review-item__num">Câu {questions.indexOf(q) + 1}.</span> {q.question}
-                    {q.uncertain && <span className="chip chip--warn">Đáp án chưa chắc</span>}
-                  </p>
-                  <p className="review-item__ans review-item__ans--good">
-                    <Check aria-hidden="true" />
-                    <span>
-                      <span className="sr-only">Đáp án đúng: </span>
-                      {q.answer.map((l) => `${l}. ${q.options[l] ?? ''}`).join('; ')}
-                    </span>
-                  </p>
-                  <p className="review-item__ans review-item__ans--bad">
-                    <X aria-hidden="true" />
-                    <span>
-                      <span className="sr-only">Bạn chọn: </span>
-                      {mine ? mine.map((l) => `${l}. ${q.options[l] ?? ''}`).join('; ') : 'Bỏ trống'}
-                    </span>
-                  </p>
-                  <Explanation question={q} picked={mine} />
-                  {hasSourceImage(q) && (
-                    <button type="button" className="btn btn--quiet btn--sm" onClick={() => setImageFor(q)}>
-                      <ImageIcon /> Ảnh gốc
-                    </button>
-                  )}
+                <li key={q.id}>
+                  <Card className="space-y-3 p-5">
+                    <p className="text-[17px] leading-relaxed font-medium">
+                      <span className="mr-1 font-display text-ink-muted">Câu {questions.indexOf(q) + 1}.</span>
+                      {q.question}
+                    </p>
+                    <UncertainNote question={q} revealNote />
+                    <p className="flex items-start gap-2 text-[15px]">
+                      <Check className="mt-1 size-4 shrink-0 text-good" aria-hidden="true" />
+                      <span>
+                        <span className="font-semibold text-good">Đáp án đúng: </span>
+                        {optionText(q, q.answer)}
+                      </span>
+                    </p>
+                    <p className="flex items-start gap-2 text-[15px]">
+                      <X className="mt-1 size-4 shrink-0 text-bad" aria-hidden="true" />
+                      <span>
+                        <span className="font-semibold text-bad">Bạn chọn: </span>
+                        {mine && mine.length ? optionText(q, mine) : 'Bỏ trống'}
+                      </span>
+                    </p>
+                    <Explanation question={q} picked={mine} />
+                    {hasSourceImage(q) && (
+                      <Button variant="ghost" size="sm" icon={<ImageIcon />} onClick={() => setImageFor(q)}>
+                        Ảnh gốc
+                      </Button>
+                    )}
+                  </Card>
                 </li>
               )
             })}
           </ol>
         </section>
+      ) : (
+        <p className="mt-10 rounded-md bg-good-soft px-4 py-3 font-medium text-good">
+          <Check className="mr-1.5 inline size-4 align-[-2px]" aria-hidden="true" />
+          Không sai câu nào trong bài này.
+        </p>
       )}
-      {imageFor && <ImageModal question={imageFor} onClose={() => setImageFor(null)} />}
+
+      <SourceImageDialog question={imageFor} onClose={() => setImageFor(null)} showAnswer />
+    </PageLayout>
+  )
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-md bg-surface px-4 py-3">
+      <dt className="text-sm text-ink-muted">{label}</dt>
+      <dd className="font-display text-2xl font-semibold tabular-nums">{value}</dd>
     </div>
   )
 }

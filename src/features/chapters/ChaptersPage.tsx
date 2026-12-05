@@ -1,6 +1,6 @@
 import { ArrowRight, Check, GraduationCap, PlayCircle, Shuffle } from 'lucide-react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
-import { resumeHref } from '../../app/notice'
+import { resumeHref } from '../quiz/links'
 import { CHAPTERS } from '../../data/catalog'
 import { ButtonLink } from '../../design/components/Button'
 import { Card } from '../../design/components/Card'

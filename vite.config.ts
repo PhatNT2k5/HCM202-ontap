@@ -39,8 +39,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // app shell, question bank (bundled JS) and pixel art are available offline right after install
-        globPatterns: ['**/*.{js,css,html,webp,png,svg,ico}'],
+        // app shell, question bank (bundled JS), icons and the Latin/Vietnamese font files
+        // are available offline right after install
+        globPatterns: ['**/*.{js,css,html,webp,png,svg,ico}', '**/*{latin,vietnamese}*.woff2'],
         globIgnores: ['q/**'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: 'index.html',
@@ -57,20 +58,6 @@ export default defineConfig({
             options: {
               cacheName: 'hcm202-question-images',
               expiration: { maxEntries: 1200 },
-            },
-          },
-          {
-            urlPattern: ({ url }) => url.origin === 'https://fonts.googleapis.com',
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'google-fonts-css' },
-          },
-          {
-            urlPattern: ({ url }) => url.origin === 'https://fonts.gstatic.com',
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-files',
-              expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
             },
           },
         ],

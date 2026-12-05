@@ -1,23 +1,8 @@
 import { Laptop, Share, Tablet, Wifi } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Dialog } from '../../design/components/Dialog'
 import { cn } from '../../lib/cn'
-import { promptInstall, usePwa, type InstallPlatform } from './pwa'
-
-/** "Cài app": the browser's own prompt when it has one, otherwise the how-to dialog. */
-export function useInstall(): { available: boolean; start: () => Promise<void>; guide: ReactNode } {
-  const pwa = usePwa()
-  const [open, setOpen] = useState(false)
-  const start = async () => {
-    const prompted = await promptInstall()
-    if (!prompted) setOpen(true)
-  }
-  return {
-    available: !pwa.standalone,
-    start,
-    guide: <InstallGuide open={open} platform={pwa.platform} onClose={() => setOpen(false)} />,
-  }
-}
+import type { InstallPlatform } from './pwa'
 
 function Step({ icon, title, highlight, children }: { icon: ReactNode; title: string; highlight: boolean; children: ReactNode }) {
   return (
@@ -30,7 +15,7 @@ function Step({ icon, title, highlight, children }: { icon: ReactNode; title: st
   )
 }
 
-function InstallGuide({ open, platform, onClose }: { open: boolean; platform: InstallPlatform; onClose: () => void }) {
+export function InstallGuide({ open, platform, onClose }: { open: boolean; platform: InstallPlatform; onClose: () => void }) {
   return (
     <Dialog open={open} onClose={onClose} title="Cài HCM202 thành app" placement="sheet">
       <div className="space-y-3">

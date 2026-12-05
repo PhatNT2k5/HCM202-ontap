@@ -2,9 +2,14 @@ import { useMemo } from 'react'
 import { CHAPTERS, EXAMS, QUESTIONS, QUESTION_BY_ID } from '../../data/catalog'
 import { computeBadges, frequentMistakes, weakChapters } from './achievements'
 import { summarizeMastery, type MasterySummary } from './mastery'
-import { useProgress } from './progressStore'
+import { getProgress, useProgress } from './progressStore'
 
 const CHAPTER_IDS = CHAPTERS.map((c) => c.id)
+
+/** Mastery score right now, outside React (e.g. when a run opens). */
+export function masteryNow(): number {
+  return summarizeMastery(QUESTIONS, CHAPTER_IDS, getProgress().stats).score
+}
 
 /** Mastery of the FE bank, recomputed only when answer stats change. */
 export function useMastery(): MasterySummary {

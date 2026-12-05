@@ -13,11 +13,6 @@ import { BottomBar, IconRail } from './Navigation'
 import { NoticeStrip } from './NoticeStrip'
 import { redirectFor } from './nav'
 
-/** v1 screens keep their own stylesheet until they are rebuilt (scoped by `.legacy`). */
-function Legacy({ children }: { children: ReactNode }) {
-  return <div className="legacy">{children}</div>
-}
-
 export default function App() {
   const route = useRoute()
   const redirect = redirectFor(route.path)
@@ -45,25 +40,13 @@ export default function App() {
       page = <TeacherPage />
       break
     case '/quiz':
-      page = (
-        <Legacy>
-          <QuizPage params={route.params} />
-        </Legacy>
-      )
+      page = <QuizPage params={route.params} />
       break
     case '/setup':
-      page = (
-        <Legacy>
-          <SetupPage params={route.params} />
-        </Legacy>
-      )
+      page = <SetupPage params={route.params} />
       break
     case '/stats':
-      page = (
-        <Legacy>
-          <StatsPage />
-        </Legacy>
-      )
+      page = <StatsPage />
       break
     default:
       page = <HomePage />

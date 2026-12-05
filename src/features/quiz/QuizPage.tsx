@@ -1,114 +1,115 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Cat } from '../../components/art'
-import { ArrowLeft, ArrowRight, Clock, Flag, Image as ImageIcon, Keyboard, Undo } from '../../components/icons'
-import { ImageModal } from '../../components/ImageModal'
-import { Panel } from '../../components/Panel'
-import { ProgressBar } from '../../components/ProgressBar'
-import { QUESTION_BY_ID, hasSourceImage, optionLetters } from '../../data/catalog'
-import type { Letter, Question } from '../../data/types'
-import { LETTERS } from '../../data/types'
+import { ArrowRight, CircleCheck, FileQuestion, RotateCcw, type LucideIcon } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { QUESTION_BY_ID } from '../../data/catalog'
+import type { Question } from '../../data/types'
+import { Button, ButtonLink } from '../../design/components/Button'
+import { Card } from '../../design/components/Card'
 import { href } from '../../lib/router'
-import {
-  addSessionRecord,
-  dropSession,
-  getProgress,
-  recordAnswer,
-  recordAnswers,
-  saveSession,
-  type SavedSession,
-} from '../progress/progressStore'
-import { playSfx } from '../sound/sound'
-import { ResultView, type QuizResult } from './ResultView'
-import { Explanation } from './Explanation'
-import { preloadExplanations } from './explanations'
-import { QuestionView } from './QuestionView'
-import { isCorrect } from './grading'
-import { configFromParams, createSession, formatClock, planStart, type QuizConfig } from './session'
+import { getProgress, type SavedSession } from '../progress/progressStore'
+import { QuizRunner } from './QuizRunner'
+import { ResultView } from './ResultView'
+import { buildResult, type FinishReason, type QuizResult } from './runner'
+import { createSession, planStart, type QuizConfig } from './session'
 
 type Phase =
   | { kind: 'invalid' }
   | { kind: 'empty'; config: QuizConfig }
   | { kind: 'prompt'; config: QuizConfig; saved: SavedSession }
-  | { kind: 'playing'; session: SavedSession }
-  | { kind: 'result'; result: QuizResult }
+  | { kind: 'playing'; config: QuizConfig; session: SavedSession }
+  | { kind: 'result'; config: QuizConfig; result: QuizResult; masteryBefore: number | null; fresh: boolean }
+
+/** Rebuilds the result of a finished run that is still stored (the result page was reloaded). */
+function storedResult(session: SavedSession): QuizResult {
+  const questions = session.questionIds.map((id) => QUESTION_BY_ID.get(id)).filter((q): q is Question => Boolean(q))
+  const record = getProgress().sessions.find((s) => s.id === `${session.key}-${session.startedAt}`)
+  const finishedAt = record?.finishedAt ?? session.startedAt
+  const reason: FinishReason = session.deadline !== undefined && finishedAt >= session.deadline ? 'timeout' : 'done'
+  const result = buildResult(session, questions, finishedAt, reason)
+  return record ? { ...result, durationSec: record.durationSec } : result
+}
 
 function initialPhase(params: URLSearchParams): Phase {
-  // persisted by QuizRunner's effect — never write to the store during render
+  // the runner persists the session in an effect: never write to the store during render
   const plan = planStart(params, getProgress())
   switch (plan.kind) {
     case 'invalid':
-      return { kind: 'invalid' }
+      return plan
     case 'empty':
       return { kind: 'empty', config: plan.config }
     case 'prompt':
       return { kind: 'prompt', config: plan.config, saved: plan.saved }
     case 'play':
-      return { kind: 'playing', session: plan.session }
+      return { kind: 'playing', config: plan.config, session: plan.session }
+    case 'result':
+      return { kind: 'result', config: plan.config, result: storedResult(plan.session), masteryBefore: null, fresh: false }
   }
+}
+
+/** Marks the URL so a reload resumes the run (`resume=1`) or shows its result again (`result=1`). */
+function markUrl(flag: 'resume' | 'result'): string {
+  const query = new URLSearchParams(window.location.hash.split('?')[1] ?? '')
+  query.delete('resume')
+  query.delete('result')
+  query.set(flag, '1')
+  const qs = query.toString()
+  window.history.replaceState(window.history.state, '', `#/quiz?${qs}`)
+  return qs
 }
 
 export function QuizPage({ params }: { params: URLSearchParams }) {
   const paramsKey = params.toString()
   const [phase, setPhase] = useState<Phase>(() => initialPhase(params))
+  /** the query this page wrote itself; seeing it come back is not a new navigation */
+  const ownQuery = useRef<string | null>(null)
 
-  // re-initialise when the URL changes (e.g. "Làm lại" or another exam)
   const firstRender = useRef(true)
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false
       return
     }
+    if (paramsKey === ownQuery.current) return
     setPhase(initialPhase(new URLSearchParams(paramsKey)))
   }, [paramsKey])
 
-  // once a session runs, mark the URL so a page reload resumes it instead of starting over
-  const playing = phase.kind === 'playing'
+  const flag = phase.kind === 'playing' ? 'resume' : phase.kind === 'result' ? 'result' : null
   useEffect(() => {
-    if (!playing) return
-    const current = new URLSearchParams(paramsKey)
-    if (current.get('resume') === '1') return
-    current.set('resume', '1')
-    window.history.replaceState(null, '', `#/quiz?${current.toString()}`)
-  }, [playing, paramsKey])
+    if (flag) ownQuery.current = markUrl(flag)
+  }, [flag])
 
   const startFresh = (config: QuizConfig) => {
     const fresh = createSession(config, getProgress())
-    if (!fresh) {
-      setPhase({ kind: 'empty', config })
-      return
-    }
-    setPhase({ kind: 'playing', session: fresh })
+    setPhase(fresh ? { kind: 'playing', config, session: fresh } : { kind: 'empty', config })
   }
 
   switch (phase.kind) {
     case 'invalid':
-      return <Notice mood="sad" title="Không tìm thấy chế độ ôn" text="Đường dẫn không hợp lệ. Quay về trang chủ để chọn lại nhé." />
+      return <Notice icon={FileQuestion} title="Không tìm thấy chế độ ôn" text="Đường dẫn không hợp lệ. Quay về tổng quan để chọn lại." />
     case 'empty':
-      return phase.config.mode === 'wrong' ? (
-        <Notice mood="sleep" title="Chưa có câu sai nào" text="Tuyệt vời! Khi bạn trả lời sai, câu đó sẽ được gom vào đây để ôn lại." />
-      ) : (
-        <Notice mood="sleep" title="Không có câu hỏi" text="Bộ lọc hiện tại không có câu nào. Thử chọn chương khác nhé." />
-      )
+      if (phase.config.mode === 'wrong') {
+        return <Notice icon={CircleCheck} title="Chưa có câu sai nào" text="Khi bạn trả lời sai, câu đó sẽ được gom vào đây để ôn lại." />
+      }
+      if (phase.config.mode === 'retry') {
+        return <Notice icon={CircleCheck} title="Không còn câu nào để làm lại" text="Bài vừa rồi không có câu sai, hoặc danh sách đã được làm xong." />
+      }
+      return <Notice icon={FileQuestion} title="Không có câu hỏi" text="Bộ lọc hiện tại không có câu nào. Thử chọn chương khác." />
     case 'prompt': {
-      const answered = Object.keys(phase.saved.answers).length
+      const { saved, config } = phase
+      const answered = Object.keys(saved.answers).length
       return (
-        <div className="container notice">
-          <Panel title={phase.saved.label} icon={<Undo />} bodyClassName="empty">
-            <Cat mood="read" />
-            <h3>Tiếp tục bài đang làm?</h3>
-            <p className="muted">
-              Bạn đã làm {answered}/{phase.saved.questionIds.length} câu, dừng ở câu {phase.saved.index + 1}.
-            </p>
-            <div className="quiz__actions" style={{ justifyContent: 'center' }}>
-              <button type="button" className="btn btn--primary" onClick={() => setPhase({ kind: 'playing', session: phase.saved })} autoFocus>
-                Tiếp tục <ArrowRight />
-              </button>
-              <button type="button" className="btn" onClick={() => startFresh(phase.config)}>
-                Làm lại từ đầu
-              </button>
-            </div>
-          </Panel>
-        </div>
+        <CenteredCard icon={RotateCcw} title="Tiếp tục bài đang làm?" eyebrow={saved.label}>
+          <p className="text-ink-muted">
+            Bạn đã làm {answered}/{saved.questionIds.length} câu, dừng ở câu {saved.index + 1}.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+            <Button variant="accent" trailing={<ArrowRight />} onClick={() => setPhase({ kind: 'playing', config, session: saved })} autoFocus>
+              Tiếp tục
+            </Button>
+            <Button variant="outline" onClick={() => startFresh(config)}>
+              Làm lại từ đầu
+            </Button>
+          </div>
+        </CenteredCard>
       )
     }
     case 'playing':
@@ -116,438 +117,44 @@ export function QuizPage({ params }: { params: URLSearchParams }) {
         <QuizRunner
           key={`${phase.session.key}-${phase.session.startedAt}`}
           initial={phase.session}
-          onFinish={(result) => setPhase({ kind: 'result', result })}
+          onFinish={(result, masteryBefore) => setPhase({ kind: 'result', config: phase.config, result, masteryBefore, fresh: true })}
         />
       )
     case 'result':
       return (
         <ResultView
+          key={`${phase.result.session.key}-${phase.result.session.startedAt}`}
           result={phase.result}
-          onRetry={() => {
-            const config = configFromParams(new URLSearchParams(paramsKey))
-            if (config) startFresh(config)
-          }}
+          masteryBefore={phase.masteryBefore}
+          fresh={phase.fresh}
+          onRestart={() => startFresh(phase.config)}
         />
       )
   }
 }
 
-function Notice({ mood, title, text }: { mood: 'sad' | 'sleep'; title: string; text: string }) {
+function CenteredCard({ icon: Icon, title, eyebrow, children }: { icon: LucideIcon; title: string; eyebrow?: string; children: ReactNode }) {
   return (
-    <div className="container notice">
-      <Panel title="Thông báo" bodyClassName="empty">
-        <Cat mood={mood} />
-        <h3>{title}</h3>
-        <p className="muted">{text}</p>
-        <a className="btn btn--primary" href={href('/')}>
-          Về trang chủ
-        </a>
-      </Panel>
+    <div className="mx-auto grid min-h-[70dvh] max-w-lg place-items-center px-4 py-10">
+      <Card className="w-full p-8 text-center">
+        <span aria-hidden="true" className="mx-auto mb-4 grid size-14 place-items-center rounded-full bg-accent-gradient text-accent-on">
+          <Icon className="size-6" />
+        </span>
+        {eyebrow && <p className="text-sm font-medium text-ink-muted">{eyebrow}</p>}
+        <h1 className="mb-2 font-display text-2xl font-semibold">{title}</h1>
+        {children}
+      </Card>
     </div>
   )
 }
 
-/* ───────────────────────── runner ───────────────────────── */
-
-function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r: QuizResult) => void }) {
-  const [session, setSession] = useState<SavedSession>(initial)
-  const [pendingState, setPendingState] = useState<{ id: string; letters: Letter[] }>({ id: '', letters: [] })
-  const [showImage, setShowImage] = useState(false)
-  const [confirmSubmit, setConfirmSubmit] = useState(false)
-  const [now, setNow] = useState(() => Date.now())
-  const finishedRef = useRef(false)
-  const navRef = useRef<HTMLDivElement>(null)
-  const feedbackRef = useRef<HTMLDivElement>(null)
-
-  const isMock = session.mode === 'mock'
-  useEffect(() => {
-    if (!isMock) preloadExplanations()
-  }, [isMock])
-  const questions = useMemo(
-    () => session.questionIds.map((id) => QUESTION_BY_ID.get(id)).filter((q): q is Question => Boolean(q)),
-    [session.questionIds],
-  )
-  const total = questions.length
-  const index = Math.min(session.index, total - 1)
-  const question = questions[index]
-  const submitted = session.answers[question.id]
-  const graded = !isMock && submitted !== undefined
-  const multi = question.answer.length > 1
-
-  const update = useCallback((patch: Partial<SavedSession>) => {
-    setSession((prev) => ({ ...prev, ...patch }))
-  }, [])
-
-  // persist every change (and the fresh session on mount) outside of render
-  useEffect(() => {
-    if (!finishedRef.current) saveSession(session)
-  }, [session])
-
-  // pending multi-select picks belong to one question; moving away discards them
-  const pending = useMemo(
-    () => (pendingState.id === question.id ? pendingState.letters : []),
-    [pendingState, question.id],
-  )
-
-  const answeredCount = Object.keys(session.answers).length
-  const correctCount = questions.filter((q) => session.answers[q.id] && isCorrect(q, session.answers[q.id])).length
-
-  const finish = useCallback(
-    (reason: 'done' | 'timeout' | 'quit') => {
-      if (finishedRef.current) return
-      finishedRef.current = true
-      if (session.mode === 'mock') {
-        recordAnswers(
-          questions
-            .filter((q) => session.answers[q.id])
-            .map((q) => ({ id: q.id, correct: isCorrect(q, session.answers[q.id]) })),
-        )
-      }
-      const result: QuizResult = {
-        session,
-        questions,
-        correct: questions.filter((q) => session.answers[q.id] && isCorrect(q, session.answers[q.id])).length,
-        answered: Object.keys(session.answers).length,
-        durationSec: Math.round((Date.now() - session.startedAt) / 1000),
-        reason,
-      }
-      addSessionRecord({
-        id: `${session.key}-${session.startedAt}`,
-        mode: session.mode,
-        label: session.label,
-        examId: session.examId,
-        chapter: session.chapter,
-        total: questions.length,
-        correct: result.correct,
-        answered: result.answered,
-        durationSec: result.durationSec,
-        finishedAt: Date.now(),
-      })
-      dropSession(session.key)
-      onFinish(result)
-    },
-    [session, questions, onFinish],
-  )
-
-  // mock-exam countdown
-  useEffect(() => {
-    if (!session.deadline) return
-    const timer = window.setInterval(() => setNow(Date.now()), 1000)
-    return () => window.clearInterval(timer)
-  }, [session.deadline])
-
-  useEffect(() => {
-    if (session.deadline && now >= session.deadline) finish('timeout')
-  }, [now, session.deadline, finish])
-
-
-  // keep the current number visible inside the scrollable navigator
-  useEffect(() => {
-    const grid = navRef.current
-    const current = grid?.querySelector<HTMLElement>('[aria-current="true"]')
-    if (!grid || !current) return
-    const top = current.offsetTop - grid.offsetTop
-    if (top < grid.scrollTop || top + current.offsetHeight > grid.scrollTop + grid.clientHeight) {
-      grid.scrollTop = top - grid.clientHeight / 2
-    }
-  }, [index])
-
-  const goTo = useCallback(
-    (i: number) => {
-      update({ index: Math.max(0, Math.min(total - 1, i)) })
-    },
-    [update, total],
-  )
-
-  const canShowImage = hasSourceImage(question)
-  const openImage = useCallback(() => {
-    if (canShowImage) setShowImage(true)
-  }, [canShowImage])
-
-  const grade = useCallback(
-    (letters: Letter[]) => {
-      if (session.answers[question.id] || letters.length === 0) return
-      const correct = isCorrect(question, letters)
-      playSfx(correct ? 'correct' : 'wrong')
-      recordAnswer(question.id, correct)
-      update({ answers: { ...session.answers, [question.id]: letters } })
-    },
-    [question, session.answers, update],
-  )
-
-  const pick = useCallback(
-    (letter: Letter) => {
-      if (!optionLetters(question).includes(letter)) return
-      if (isMock) {
-        const current = session.answers[question.id] ?? []
-        const next = multi
-          ? current.includes(letter)
-            ? current.filter((l) => l !== letter)
-            : [...current, letter].sort()
-          : [letter]
-        const answers = { ...session.answers }
-        if (next.length) answers[question.id] = next
-        else delete answers[question.id]
-        update({ answers })
-        return
-      }
-      if (graded) return
-      if (multi) {
-        const next = pending.includes(letter) ? pending.filter((l) => l !== letter) : [...pending, letter].sort()
-        setPendingState({ id: question.id, letters: next })
-      } else {
-        grade([letter])
-      }
-    },
-    [question, isMock, multi, graded, pending, session.answers, update, grade],
-  )
-
-  const isLast = index === total - 1
-
-  const primary = useCallback(() => {
-    if (!isMock && multi && !graded) {
-      if (pending.length) grade(pending)
-      return
-    }
-    if (!isMock && !graded) return
-    if (isLast) {
-      if (isMock) setConfirmSubmit(true)
-      else finish('done')
-    } else {
-      goTo(index + 1)
-    }
-  }, [isMock, multi, graded, pending, grade, isLast, finish, goTo, index])
-
-  // keyboard shortcuts: A-D / 1-4 choose, Enter confirm/next, ←/→ move, I image
-  const handlers = useRef({ pick, primary, goTo, index, showImage, confirmSubmit, openImage })
-  useEffect(() => {
-    handlers.current = { pick, primary, goTo, index, showImage, confirmSubmit, openImage }
-  })
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const h = handlers.current
-      if (h.showImage || h.confirmSubmit) return
-      if (e.ctrlKey || e.metaKey || e.altKey) return
-      const target = e.target as HTMLElement | null
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return
-      const key = e.key.toUpperCase()
-      const byNumber = ['1', '2', '3', '4'].indexOf(e.key)
-      if ((LETTERS as readonly string[]).includes(key) || byNumber >= 0) {
-        e.preventDefault()
-        h.pick(byNumber >= 0 ? LETTERS[byNumber] : (key as Letter))
-      } else if (e.key === 'Enter') {
-        // a focused link keeps its native Enter; everything else is the quiz's primary action
-        if (target?.closest('a, [data-native-enter]')) return
-        e.preventDefault()
-        h.primary()
-      } else if (e.key === 'ArrowRight') {
-        h.goTo(h.index + 1)
-      } else if (e.key === 'ArrowLeft') {
-        h.goTo(h.index - 1)
-      } else if (key === 'I') {
-        h.openImage()
-      } else if (key === 'G') {
-        const explain = document.querySelector<HTMLDetailsElement>('.qcard details.explain')
-        if (explain) explain.open = !explain.open
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
-
-  // on small screens the feedback + next button sit below the fold
-  useEffect(() => {
-    if (graded) feedbackRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-  }, [graded, question.id])
-
-  const picked = isMock ? (submitted ?? []) : graded ? submitted : pending
-  const correctNow = graded ? isCorrect(question, submitted) : false
-  const remaining = session.deadline ? session.deadline - now : 0
-
-  let primaryLabel = 'Câu tiếp'
-  if (!isMock && multi && !graded) primaryLabel = 'Kiểm tra'
-  else if (isLast) primaryLabel = isMock ? 'Nộp bài' : 'Xem kết quả'
-
+function Notice({ icon, title, text }: { icon: LucideIcon; title: string; text: string }) {
   return (
-    <div className="quiz">
-      <div className="quiz__bar">
-        <div className="container quiz__bar-inner">
-          <a className="btn btn--quiet btn--sm" href={href('/')} aria-label="Thoát về trang chủ">
-            <ArrowLeft /> Thoát
-          </a>
-          <div className="quiz__title">
-            <span className="quiz__label">{session.label}</span>
-            <span className="quiz__mode">
-              {isMock ? 'Thi thử' : session.mode === 'wrong' ? 'Ôn câu sai' : session.mode === 'teacher' ? 'Đề của thầy' : 'Ôn tập'}
-            </span>
-          </div>
-          <span className="grow" />
-          {session.deadline && (
-            <span className={`timer ${remaining < 5 * 60_000 ? 'timer--low' : ''}`} role="timer" aria-label="Thời gian còn lại">
-              <Clock /> {formatClock(remaining)}
-            </span>
-          )}
-          <span className="quiz__pos" aria-label={`Câu ${index + 1} trên ${total}`}>
-            <span className="num-pixel">{index + 1}</span>/{total}
-          </span>
-        </div>
-        <ProgressBar value={answeredCount} max={total} thin label="Số câu đã làm" />
-      </div>
-
-      <div className="container quiz__layout">
-        <article className="qcard" aria-label={`Câu ${index + 1}`}>
-          <QuestionView question={question} picked={picked} reveal={graded ? 'graded' : 'none'} onPick={pick} />
-
-          {graded && (
-            <div className={`feedback ${correctNow ? 'feedback--good' : 'feedback--bad'}`} role="status" aria-live="polite">
-              <Cat mood={correctNow ? 'happy' : 'sad'} className="feedback__cat" />
-              <div>
-                <p className="feedback__title">{correctNow ? 'Chính xác' : 'Chưa đúng'}</p>
-                <p className="feedback__text">
-                  {correctNow
-                    ? `Đáp án ${question.answer.join(', ')}.`
-                    : `Bạn chọn ${submitted.join(', ')}, đáp án đúng là ${question.answer.join(', ')}. Câu này đã vào danh sách ôn câu sai.`}
-                </p>
-              </div>
-            </div>
-          )}
-          {graded && <Explanation key={question.id} question={question} picked={submitted} />}
-
-          <div className="quiz__actions" ref={feedbackRef}>
-            <button type="button" className="btn btn--quiet" onClick={() => goTo(index - 1)} disabled={index === 0}>
-              <ArrowLeft /> Câu trước
-            </button>
-            {canShowImage && (
-              <button type="button" className="btn btn--quiet" onClick={openImage} title="Xem ảnh gốc (phím I)">
-                <ImageIcon /> Ảnh gốc
-              </button>
-            )}
-            <span className="grow" />
-            {isMock && (
-              <button type="button" className="btn" onClick={() => setConfirmSubmit(true)}>
-                <Flag /> Nộp bài
-              </button>
-            )}
-            <button
-              type="button"
-              className="btn btn--primary"
-              onClick={primary}
-              disabled={!isMock && !graded && (!multi || pending.length === 0)}
-            >
-              {primaryLabel} <ArrowRight />
-            </button>
-          </div>
-        </article>
-
-        <aside className="side" aria-label="Tiến độ bài làm">
-          <div className="side__block">
-            <div className="score-mini">
-              <span>{isMock ? 'Đã làm' : 'Đúng'}</span>
-              <b className="num-pixel">{isMock ? `${answeredCount}/${total}` : `${correctCount}/${answeredCount}`}</b>
-            </div>
-            <div className="navgrid" aria-label="Danh sách câu" ref={navRef}>
-              {questions.map((q, i) => {
-                const ans = session.answers[q.id]
-                const state = !ans ? '' : isMock ? 'answered' : isCorrect(q, ans) ? 'correct' : 'wrong'
-                return (
-                  <button
-                    key={`${i}-${q.id}`}
-                    type="button"
-                    data-state={state}
-                    aria-current={i === index}
-                    aria-label={`Câu ${i + 1}${state === 'correct' ? ', đúng' : state === 'wrong' ? ', sai' : state ? ', đã chọn' : ''}`}
-                    onClick={() => goTo(i)}
-                  >
-                    {i + 1}
-                  </button>
-                )
-              })}
-            </div>
-            <div className="legend">
-              {isMock ? (
-                <span>
-                  <i className="dot dot--answered" /> Đã chọn
-                </span>
-              ) : (
-                <>
-                  <span>
-                    <i className="dot dot--good" /> Đúng
-                  </span>
-                  <span>
-                    <i className="dot dot--bad" /> Sai
-                  </span>
-                </>
-              )}
-            </div>
-            {!isMock && (
-              <button type="button" className="btn btn--quiet btn--sm btn--block" onClick={() => finish('quit')}>
-                <Flag /> Kết thúc và xem kết quả
-              </button>
-            )}
-          </div>
-
-          <details className="keys">
-            <summary>
-              <Keyboard /> Phím tắt
-            </summary>
-            <dl>
-              <dt>
-                <kbd>A</kbd>
-                <kbd>B</kbd>
-                <kbd>C</kbd>
-                <kbd>D</kbd>
-              </dt>
-              <dd>chọn đáp án</dd>
-              <dt>
-                <kbd>Enter</kbd>
-              </dt>
-              <dd>{isMock ? 'câu tiếp' : 'kiểm tra, sang câu tiếp'}</dd>
-              <dt>
-                <kbd>←</kbd>
-                <kbd>→</kbd>
-              </dt>
-              <dd>chuyển câu</dd>
-              <dt>
-                <kbd>I</kbd>
-              </dt>
-              <dd>xem ảnh gốc</dd>
-              {!isMock && (
-                <>
-                  <dt>
-                    <kbd>G</kbd>
-                  </dt>
-                  <dd>mở giải thích</dd>
-                </>
-              )}
-            </dl>
-          </details>
-        </aside>
-      </div>
-
-      {showImage && <ImageModal question={question} onClose={() => setShowImage(false)} />}
-
-      {confirmSubmit && (
-        <div className="modal" role="dialog" aria-modal="true" aria-label="Xác nhận nộp bài" onClick={() => setConfirmSubmit(false)}>
-          <div onClick={(e) => e.stopPropagation()} style={{ width: 'min(460px, 100%)' }}>
-            <Panel title="Nộp bài?" icon={<Flag />} onClose={() => setConfirmSubmit(false)} bodyClassName="empty">
-              <p>
-                Bạn đã làm <b>{answeredCount}</b>/{total} câu.
-                {answeredCount < total && ` Còn ${total - answeredCount} câu chưa chọn sẽ tính là sai.`}
-              </p>
-              <div className="quiz__actions" style={{ justifyContent: 'center' }}>
-                <button type="button" className="btn" onClick={() => setConfirmSubmit(false)}>
-                  Làm tiếp
-                </button>
-                <button type="button" className="btn btn--primary" onClick={() => finish('done')} autoFocus>
-                  <Flag /> Nộp bài
-                </button>
-              </div>
-            </Panel>
-          </div>
-        </div>
-      )}
-    </div>
+    <CenteredCard icon={icon} title={title}>
+      <p className="text-ink-muted">{text}</p>
+      <ButtonLink href={href('/')} variant="accent" className="mt-6">
+        Về tổng quan
+      </ButtonLink>
+    </CenteredCard>
   )
 }
-
-
