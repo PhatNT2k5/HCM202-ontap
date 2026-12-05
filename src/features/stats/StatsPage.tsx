@@ -44,6 +44,7 @@ const MODE_LABEL: Record<SessionRecord['mode'], string> = {
   mock: 'Thi thử',
   wrong: 'Câu sai',
   teacher: 'Đề của thầy',
+  retry: 'Làm lại câu sai',
 }
 
 export function StatsPage() {

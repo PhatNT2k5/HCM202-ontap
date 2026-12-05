@@ -8,8 +8,12 @@ import {
   TEACHER_SET_BY_ID,
   questionsOfChapter,
 } from '../../data/catalog'
+import type { Letter } from '../../data/types'
 import { sample, shuffle } from '../../lib/random'
-import { getProgress, type QuizMode, type SavedSession } from '../progress/progressStore'
+import type { ProgressState, QuizMode, SavedSession } from '../progress/store'
+import { deadlineFor } from './timer'
+
+export { formatClock } from './timer'
 
 export interface QuizConfig {
   mode: QuizMode
@@ -22,11 +26,16 @@ export interface QuizConfig {
   skipUncertain?: boolean
 }
 
-const MODES: QuizMode[] = ['exam', 'chapter', 'random', 'mock', 'wrong', 'teacher']
+const MODES: QuizMode[] = ['exam', 'chapter', 'random', 'mock', 'wrong', 'teacher', 'retry']
 
 /** Modes that replay a fixed question list, so a half-done run is worth resuming. */
 export function isFixedSet(mode: QuizMode): boolean {
   return mode === 'exam' || mode === 'chapter' || mode === 'teacher'
+}
+
+/** Modes whose half-done run is offered back ("Tiếp tục bài đang làm?"). */
+export function isResumable(mode: QuizMode): boolean {
+  return isFixedSet(mode) || mode === 'wrong' || mode === 'retry'
 }
 
 export function configFromParams(params: URLSearchParams): QuizConfig | null {
@@ -80,10 +89,12 @@ export function sessionLabel(cfg: QuizConfig): string {
       return 'Ôn câu sai'
     case 'teacher':
       return TEACHER_SET_BY_ID.get(cfg.examId ?? '')?.title ?? 'Đề của thầy'
+    case 'retry':
+      return 'Làm lại câu sai của bài'
   }
 }
 
-function pickIds(cfg: QuizConfig): string[] {
+function pickIds(cfg: QuizConfig, progress: Pick<ProgressState, 'wrong' | 'retry'>): string[] {
   switch (cfg.mode) {
     case 'exam':
       return EXAM_BY_ID.get(cfg.examId ?? '')?.questionIds ?? []
@@ -101,19 +112,24 @@ function pickIds(cfg: QuizConfig): string[] {
       return sample(QUESTIONS, cfg.count ?? MOCK_DEFAULTS.questions).map((q) => q.id)
     }
     case 'wrong':
-      return shuffle(getProgress().wrong.filter((id) => QUESTION_BY_ID.has(id)))
+      return shuffle(progress.wrong.filter((id) => QUESTION_BY_ID.has(id)))
     case 'teacher': {
       const ids = TEACHER_SET_BY_ID.get(cfg.examId ?? '')?.questionIds ?? []
       return cfg.examId === TEACHER_ALL_ID ? shuffle(ids) : ids
     }
+    case 'retry':
+      // keep the order of the run they came from
+      return (progress.retry ?? []).filter((id) => QUESTION_BY_ID.has(id))
   }
 }
 
-export function createSession(cfg: QuizConfig): SavedSession | null {
-  const questionIds = pickIds(cfg)
+export function createSession(
+  cfg: QuizConfig,
+  progress: Pick<ProgressState, 'wrong' | 'retry'>,
+  now: number = Date.now(),
+): SavedSession | null {
+  const questionIds = pickIds(cfg, progress)
   if (questionIds.length === 0) return null
-  const now = Date.now()
-  const minutes = cfg.minutes ?? MOCK_DEFAULTS.minutes
   return {
     key: sessionKey(cfg),
     mode: cfg.mode,
@@ -124,14 +140,50 @@ export function createSession(cfg: QuizConfig): SavedSession | null {
     answers: {},
     index: 0,
     startedAt: now,
-    deadline: cfg.mode === 'mock' ? now + minutes * 60_000 : undefined,
+    deadline: cfg.mode === 'mock' ? deadlineFor(now, cfg.minutes ?? MOCK_DEFAULTS.minutes) : undefined,
     finished: false,
+    flagged: [],
   }
 }
 
-export function formatClock(ms: number): string {
-  const total = Math.max(0, Math.ceil(ms / 1000))
-  const m = Math.floor(total / 60)
-  const s = total % 60
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+export type StartPlan =
+  | { kind: 'invalid' }
+  | { kind: 'empty'; config: QuizConfig }
+  | { kind: 'prompt'; config: QuizConfig; saved: SavedSession }
+  | { kind: 'play'; config: QuizConfig; session: SavedSession; fresh: boolean }
+
+/**
+ * What opening a quiz URL does:
+ * - `resume=1` (set once a run starts, so a reload lands here) → continue the saved run;
+ * - a saved, untouched fixed set → reuse it silently;
+ * - a saved run with answers in a resumable mode → ask "Tiếp tục bài đang làm?";
+ * - otherwise a fresh run.
+ */
+export function planStart(params: URLSearchParams, progress: ProgressState, now: number = Date.now()): StartPlan {
+  const config = configFromParams(params)
+  if (!config) return { kind: 'invalid' }
+  const saved = progress.active[sessionKey(config)]
+  const resumable = saved !== undefined && !saved.finished
+  const hasAnswers = Object.keys(saved?.answers ?? {}).length > 0
+  if (resumable && (params.get('resume') === '1' || (isFixedSet(config.mode) && !hasAnswers))) {
+    return { kind: 'play', config, session: saved, fresh: false }
+  }
+  if (resumable && hasAnswers && isResumable(config.mode)) return { kind: 'prompt', config, saved }
+  const fresh = createSession(config, progress, now)
+  return fresh ? { kind: 'play', config, session: fresh, fresh: true } : { kind: 'empty', config }
+}
+
+/** Selecting an option: single-answer questions replace, multi-answer questions toggle. */
+export function toggleLetter(current: readonly Letter[], letter: Letter, multi: boolean): Letter[] {
+  if (!multi) return [letter]
+  return current.includes(letter) ? current.filter((l) => l !== letter) : [...current, letter].sort()
+}
+
+/** Mark / unmark a question to come back to. */
+export function toggleFlag(session: SavedSession, questionId: string): SavedSession {
+  const flagged = session.flagged ?? []
+  return {
+    ...session,
+    flagged: flagged.includes(questionId) ? flagged.filter((id) => id !== questionId) : [...flagged, questionId],
+  }
 }

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Cat, type CatMood } from '../../components/art'
 import { Check, Home, Image as ImageIcon, Reload, Undo, X } from '../../components/icons'
 import { ImageModal } from '../../components/ImageModal'
-import { hasSourceImage, isCorrect } from '../../data/catalog'
+import { hasSourceImage } from '../../data/catalog'
+import { missedQuestions } from './grading'
 import type { Question } from '../../data/types'
 import { href } from '../../lib/router'
 import type { SavedSession } from '../progress/progressStore'
@@ -37,7 +38,8 @@ export function ResultView({ result, onRetry }: { result: QuizResult; onRetry: (
   const pct = total ? Math.round((correct / total) * 100) : 0
   const score10 = total ? ((correct / total) * 10).toFixed(1) : '0'
   const v = verdict(pct)
-  const missed = questions.filter((q) => !session.answers[q.id] || !isCorrect(q, session.answers[q.id]))
+  // each missed question once, even when the paper prints it twice
+  const missed = missedQuestions(questions, session.answers)
   const isMock = session.mode === 'mock'
 
   const played = useRef(false)

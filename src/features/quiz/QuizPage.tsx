@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Clock, Flag, Image as ImageIcon, Keyboard, Undo 
 import { ImageModal } from '../../components/ImageModal'
 import { Panel } from '../../components/Panel'
 import { ProgressBar } from '../../components/ProgressBar'
-import { QUESTION_BY_ID, hasSourceImage, isCorrect, optionLetters } from '../../data/catalog'
+import { QUESTION_BY_ID, hasSourceImage, optionLetters } from '../../data/catalog'
 import type { Letter, Question } from '../../data/types'
 import { LETTERS } from '../../data/types'
 import { href } from '../../lib/router'
@@ -22,7 +22,8 @@ import { ResultView, type QuizResult } from './ResultView'
 import { Explanation } from './Explanation'
 import { preloadExplanations } from './explanations'
 import { QuestionView } from './QuestionView'
-import { configFromParams, createSession, formatClock, isFixedSet, sessionKey, type QuizConfig } from './session'
+import { isCorrect } from './grading'
+import { configFromParams, createSession, formatClock, planStart, type QuizConfig } from './session'
 
 type Phase =
   | { kind: 'invalid' }
@@ -32,23 +33,18 @@ type Phase =
   | { kind: 'result'; result: QuizResult }
 
 function initialPhase(params: URLSearchParams): Phase {
-  const config = configFromParams(params)
-  if (!config) return { kind: 'invalid' }
-  const saved = getProgress().active[sessionKey(config)]
-  const resumable = saved && !saved.finished
-  // an untouched saved session is simply reused — nothing to ask about
-  const untouchedFixedSet = isFixedSet(config.mode) && Object.keys(saved?.answers ?? {}).length === 0
-  if (resumable && (params.get('resume') === '1' || untouchedFixedSet)) {
-    return { kind: 'playing', session: saved }
-  }
-  const hasAnswers = Object.keys(saved?.answers ?? {}).length > 0
-  if (resumable && hasAnswers && (isFixedSet(config.mode) || config.mode === 'wrong')) {
-    return { kind: 'prompt', config, saved }
-  }
-  const fresh = createSession(config)
-  if (!fresh) return { kind: 'empty', config }
   // persisted by QuizRunner's effect — never write to the store during render
-  return { kind: 'playing', session: fresh }
+  const plan = planStart(params, getProgress())
+  switch (plan.kind) {
+    case 'invalid':
+      return { kind: 'invalid' }
+    case 'empty':
+      return { kind: 'empty', config: plan.config }
+    case 'prompt':
+      return { kind: 'prompt', config: plan.config, saved: plan.saved }
+    case 'play':
+      return { kind: 'playing', session: plan.session }
+  }
 }
 
 export function QuizPage({ params }: { params: URLSearchParams }) {
@@ -76,7 +72,7 @@ export function QuizPage({ params }: { params: URLSearchParams }) {
   }, [playing, paramsKey])
 
   const startFresh = (config: QuizConfig) => {
-    const fresh = createSession(config)
+    const fresh = createSession(config, getProgress())
     if (!fresh) {
       setPhase({ kind: 'empty', config })
       return
@@ -455,7 +451,7 @@ function QuizRunner({ initial, onFinish }: { initial: SavedSession; onFinish: (r
                 const state = !ans ? '' : isMock ? 'answered' : isCorrect(q, ans) ? 'correct' : 'wrong'
                 return (
                   <button
-                    key={q.id}
+                    key={`${i}-${q.id}`}
                     type="button"
                     data-state={state}
                     aria-current={i === index}

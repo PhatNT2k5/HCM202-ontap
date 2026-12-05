@@ -1,0 +1,138 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { EXAM_BY_ID, QUESTION_BY_ID, TEACHER_ALL_ID } from '../../data/catalog'
+import { EMPTY_PROGRESS, type ProgressState } from '../progress/store'
+import { configFromParams, createSession, isResumable, planStart, sessionKey, toggleFlag, toggleLetter } from './session'
+import { formatClock, remainingMs } from './timer'
+
+const V1 = JSON.parse(readFileSync(new URL('../progress/__fixtures__/progress-v1.json', import.meta.url), 'utf8')) as ProgressState
+const params = (q: string) => new URLSearchParams(q)
+const NOW = 1_800_000_000_000
+
+describe('URLs from app v1 still work', () => {
+  it.each([
+    ['mode=exam&exam=HCM202-FA24-FE', 'exam:HCM202-FA24-FE'],
+    ['mode=chapter&chapter=3', 'chapter:3'],
+    ['mode=teacher&exam=thay-2', 'teacher:thay-2'],
+    ['mode=random&n=30&ch=1,3&skip=1', 'random'],
+    ['mode=mock&n=60&min=60', 'mock'],
+    ['mode=wrong', 'wrong'], // PWA shortcut "Ôn câu sai"
+  ])('%s', (query, key) => {
+    const cfg = configFromParams(params(query))
+    expect(cfg).not.toBeNull()
+    if (cfg) expect(sessionKey(cfg)).toBe(key)
+  })
+
+  it('parses filters', () => {
+    expect(configFromParams(params('mode=random&n=30&ch=1,3,9&skip=1'))).toMatchObject({
+      count: 30,
+      chapters: [1, 3],
+      skipUncertain: true,
+    })
+  })
+
+  it('rejects unknown modes', () => {
+    expect(configFromParams(params('mode=hack'))).toBeNull()
+    expect(planStart(params(''), EMPTY_PROGRESS)).toEqual({ kind: 'invalid' })
+  })
+})
+
+describe('createSession', () => {
+  it('exam mode keeps the original paper order', () => {
+    const s = createSession({ mode: 'exam', examId: 'HCM202-SP24-FE' }, EMPTY_PROGRESS, NOW)
+    expect(s?.questionIds).toEqual(EXAM_BY_ID.get('HCM202-SP24-FE')?.questionIds)
+    expect(s?.deadline).toBeUndefined()
+  })
+
+  it('mock mode has an absolute deadline', () => {
+    const s = createSession({ mode: 'mock', count: 60, minutes: 45 }, EMPTY_PROGRESS, NOW)
+    expect(s?.questionIds).toHaveLength(60)
+    expect(new Set(s?.questionIds).size).toBe(60)
+    expect(s?.deadline).toBe(NOW + 45 * 60_000)
+  })
+
+  it('random mode respects chapter filter and uncertain skip', () => {
+    const s = createSession({ mode: 'random', count: 500, chapters: [1], skipUncertain: true }, EMPTY_PROGRESS, NOW)
+    const qs = (s?.questionIds ?? []).map((id) => QUESTION_BY_ID.get(id))
+    expect(qs.length).toBeGreaterThan(0)
+    expect(qs.every((q) => q?.chapter === 1 && !q.uncertain)).toBe(true)
+  })
+
+  it('wrong mode uses the wrong list; empty list → no session', () => {
+    expect(createSession({ mode: 'wrong' }, EMPTY_PROGRESS, NOW)).toBeNull()
+    const s = createSession({ mode: 'wrong' }, { wrong: ['fa24-001', 'fa24-002'] }, NOW)
+    expect(s?.questionIds.slice().sort()).toEqual(['fa24-001', 'fa24-002'])
+  })
+
+  it('retry mode replays exactly the missed questions of the last run, in order', () => {
+    const s = createSession({ mode: 'retry' }, { wrong: [], retry: ['fa24-010', 'fa24-002', 'gone'] }, NOW)
+    expect(s?.questionIds).toEqual(['fa24-010', 'fa24-002'])
+    expect(s?.label).toBe('Làm lại câu sai của bài')
+    expect(isResumable('retry')).toBe(true)
+  })
+
+  it('teacher "all" set is shuffled, single sets are not', () => {
+    const one = createSession({ mode: 'teacher', examId: 'thay-1' }, EMPTY_PROGRESS, NOW)
+    expect(one?.questionIds[0]).toBe('thay1-c1-01')
+    const all = createSession({ mode: 'teacher', examId: TEACHER_ALL_ID }, EMPTY_PROGRESS, NOW)
+    expect(all?.questionIds).toHaveLength(195)
+  })
+})
+
+describe('opening a quiz URL (reload safety)', () => {
+  it('reload of a running mock resumes the same run with the same deadline', () => {
+    const plan = planStart(params('mode=mock&n=5&min=60&resume=1'), V1, NOW)
+    expect(plan.kind).toBe('play')
+    if (plan.kind !== 'play') return
+    expect(plan.fresh).toBe(false)
+    expect(plan.session).toBe(V1.active.mock)
+    expect(plan.session.answers).toEqual({ 'fa26-re-038': ['B'], 'fa26-c2-027': ['D'] })
+    // 10 minutes after the v1 run started, 50 minutes are left
+    expect(formatClock(remainingMs(plan.session.deadline ?? 0, plan.session.startedAt + 10 * 60_000))).toBe('50:00')
+  })
+
+  it('an exam started earlier asks to continue or restart', () => {
+    const plan = planStart(params('mode=exam&exam=HCM202-SP24-FE'), V1, NOW)
+    expect(plan.kind).toBe('prompt')
+    if (plan.kind === 'prompt') expect(plan.saved.index).toBe(2)
+  })
+
+  it('a saved but untouched fixed set is reused without asking', () => {
+    const untouched: ProgressState = {
+      ...EMPTY_PROGRESS,
+      active: { 'chapter:2': { ...V1.active['exam:HCM202-SP24-FE'], key: 'chapter:2', mode: 'chapter', answers: {} } },
+    }
+    const plan = planStart(params('mode=chapter&chapter=2'), untouched, NOW)
+    expect(plan).toMatchObject({ kind: 'play', fresh: false })
+  })
+
+  it('a mock without resume=1 starts fresh (v1 behaviour)', () => {
+    const plan = planStart(params('mode=mock&n=5&min=60'), V1, NOW)
+    expect(plan).toMatchObject({ kind: 'play', fresh: true })
+  })
+
+  it('a finished run is never resumed', () => {
+    const done: ProgressState = { ...V1, active: { mock: { ...V1.active.mock, finished: true } } }
+    expect(planStart(params('mode=mock&n=5&min=60&resume=1'), done, NOW)).toMatchObject({ kind: 'play', fresh: true })
+  })
+
+  it('empty wrong list → empty notice', () => {
+    expect(planStart(params('mode=wrong'), EMPTY_PROGRESS, NOW).kind).toBe('empty')
+  })
+})
+
+describe('picking and flagging', () => {
+  it('single answer replaces, multi answer toggles and stays sorted', () => {
+    expect(toggleLetter(['A'], 'C', false)).toEqual(['C'])
+    expect(toggleLetter(['C'], 'A', true)).toEqual(['A', 'C'])
+    expect(toggleLetter(['A', 'C'], 'A', true)).toEqual(['C'])
+  })
+
+  it('flags toggle and work on v1 sessions that have no flag list', () => {
+    const v1Session = V1.active['exam:HCM202-SP24-FE']
+    expect(v1Session.flagged).toBeUndefined()
+    const flagged = toggleFlag(v1Session, 'sp24-008')
+    expect(flagged.flagged).toEqual(['sp24-008'])
+    expect(toggleFlag(flagged, 'sp24-008').flagged).toEqual([])
+  })
+})
