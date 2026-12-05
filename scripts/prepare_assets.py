@@ -67,7 +67,7 @@ def main() -> None:
             icon = trim(sheet.crop(box), pad=2)
             fit(icon, 96).save(out / "icons" / f"{slug}.webp", quality=92, method=6)
 
-    # app icons, favicon and header mark come from scripts/make_icons.py (uses cat-read.webp)
+    # app icons and favicons come from scripts/make_icons.py (drawn from the leaf logo)
     print("assets written to", out)
 
 

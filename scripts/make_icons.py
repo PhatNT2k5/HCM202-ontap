@@ -1,7 +1,9 @@
 """Render the app icons (PWA, Apple touch, favicon) from the three-leaf logo in src/app/Logo.tsx.
 
 Run: python scripts/make_icons.py   (needs Pillow)
-Writes into public/art/. The SVG favicon is written as text, the PNGs are drawn at 4x and
+Writes into public/art/. The PNG names differ from the old cat icons on purpose:
+installed apps only refresh their launcher/desktop icon when the manifest icon URLs change.
+ The SVG favicon is written as text, the PNGs are drawn at 4x and
 downscaled for smooth edges.
 """
 
@@ -117,13 +119,13 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     targets = {
         # "any" icons: rounded tile, as shown in launchers that do not mask
-        "app-icon-192.png": render(192, logo_ratio=0.72, rounded=True),
-        "app-icon-512.png": render(512, logo_ratio=0.72, rounded=True),
+        "leaf-icon-192.png": render(192, logo_ratio=0.72, rounded=True),
+        "leaf-icon-512.png": render(512, logo_ratio=0.72, rounded=True),
         # maskable: full bleed, logo inside the 80% safe zone
-        "app-icon-maskable-512.png": render(512, logo_ratio=0.56, rounded=False),
+        "leaf-icon-maskable-512.png": render(512, logo_ratio=0.56, rounded=False),
         # iOS rounds the corners itself and dislikes transparency
-        "apple-touch-icon.png": render(180, logo_ratio=0.66, rounded=False).convert("RGB"),
-        "favicon-32.png": render(32, logo_ratio=0.86, rounded=True),
+        "leaf-apple-touch-icon.png": render(180, logo_ratio=0.66, rounded=False).convert("RGB"),
+        "leaf-favicon-32.png": render(32, logo_ratio=0.86, rounded=True),
     }
     for name, img in targets.items():
         img.save(OUT / name, optimize=True)
