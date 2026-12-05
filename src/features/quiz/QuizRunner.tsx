@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Flag, Image as ImageIcon, Keyboard, LayoutGrid, Send } from 'lucide-react'
+import { ArrowLeft, ArrowRight, FastForward, Flag, Image as ImageIcon, Keyboard, LayoutGrid, Send } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { QUESTION_BY_ID, hasSourceImage, optionLetters } from '../../data/catalog'
 import type { Letter, Question } from '../../data/types'
@@ -11,6 +11,7 @@ import { cn } from '../../lib/cn'
 import { addSessionRecord, recordAnswer, recordAnswers, saveSession, type SavedSession } from '../progress/progressStore'
 import { masteryNow } from '../progress/useMastery'
 import { playSfx } from '../sound/sound'
+import { AUTO_NEXT_DELAY_MS, setAutoNext, shouldAutoAdvance, useAutoNext } from './autoNext'
 import { Explanation } from './Explanation'
 import { preloadExplanations } from './explanations'
 import { isCorrect } from './grading'
@@ -37,6 +38,9 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
   const [confirmSubmit, setConfirmSubmit] = useState(false)
   const [listOpen, setListOpen] = useState(false)
   const [masteryBefore] = useState(masteryNow)
+  /** the question graded last, so auto-advance only follows a fresh answer */
+  const [justGradedId, setJustGradedId] = useState<string | null>(null)
+  const autoNext = useAutoNext()
   const finishedRef = useRef(false)
   const feedbackRef = useRef<HTMLDivElement>(null)
 
@@ -83,7 +87,10 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
   )
 
   const goTo = useCallback(
-    (i: number) => setSession((prev) => ({ ...prev, index: Math.max(0, Math.min(total - 1, i)) })),
+    (i: number) => {
+      setJustGradedId(null) // any move ends the "just answered" moment
+      setSession((prev) => ({ ...prev, index: Math.max(0, Math.min(total - 1, i)) }))
+    },
     [total],
   )
 
@@ -93,6 +100,7 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
       const correct = isCorrect(question, letters)
       playSfx(correct ? 'correct' : 'wrong')
       recordAnswer(question.id, correct)
+      setJustGradedId(question.id)
       setSession((prev) => ({ ...prev, answers: { ...prev.answers, [question.id]: letters } }))
     },
     [question, session.answers],
@@ -127,9 +135,9 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
   const canShowImage = hasSourceImage(question)
 
   // keyboard: 1–4 / A–D pick, Enter confirm or next, ←/→ move, I image, G explanation, F flag
-  const handlers = useRef({ pick, primary, goTo, index, flag, canShowImage })
+  const handlers = useRef({ pick, primary, goTo, index, flag, canShowImage, isMock, autoNext })
   useEffect(() => {
-    handlers.current = { pick, primary, goTo, index, flag, canShowImage }
+    handlers.current = { pick, primary, goTo, index, flag, canShowImage, isMock, autoNext }
   })
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -170,6 +178,9 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
         case 'flag':
           h.flag()
           break
+        case 'autoNext':
+          if (!h.isMock) setAutoNext(!h.autoNext)
+          break
       }
     }
     window.addEventListener('keydown', onKey)
@@ -183,6 +194,14 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
 
   const picked = isMock ? (submitted ?? []) : graded ? submitted : pending
   const correctNow = graded && isCorrect(question, submitted)
+  const advancing = shouldAutoAdvance({ enabled: autoNext, isMock, isLast, correct: correctNow, justGradedId, questionId: question.id })
+
+  // leaving the question (or switching the option off) cancels the pending move
+  useEffect(() => {
+    if (!advancing) return
+    const id = window.setTimeout(() => goTo(index + 1), AUTO_NEXT_DELAY_MS)
+    return () => window.clearTimeout(id)
+  }, [advancing, goTo, index])
 
   let primaryLabel = 'Câu tiếp'
   if (!isMock && !graded) primaryLabel = multi ? 'Kiểm tra' : 'Chọn một đáp án'
@@ -278,7 +297,7 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
                   <b className="font-display text-base">{correctNow ? '✓ Chính xác.' : '✕ Chưa đúng.'}</b>{' '}
                   <span className="text-ink">
                     {correctNow
-                      ? `Đáp án ${question.answer.join(', ')}.`
+                      ? `Đáp án ${question.answer.join(', ')}.${advancing ? ' Đang chuyển sang câu tiếp…' : ''}`
                       : `Bạn chọn ${submitted.join(', ')}, đáp án đúng là ${question.answer.join(', ')}. Câu này đã vào danh sách ôn câu sai.`}
                   </span>
                 </p>
@@ -299,6 +318,18 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
               <Button variant="ghost" size="sm" icon={<Flag className={cn(isFlagged && 'fill-warn text-warn')} />} aria-pressed={isFlagged} onClick={flag} title="Đánh dấu để xem lại (phím F)">
                 {isFlagged ? 'Đã đánh dấu' : 'Đánh dấu'}
               </Button>
+              {!isMock && (
+                <Button
+                  variant={autoNext ? 'soft' : 'ghost'}
+                  size="sm"
+                  icon={<FastForward className={cn(autoNext && 'text-accent-ink')} />}
+                  aria-pressed={autoNext}
+                  onClick={() => setAutoNext(!autoNext)}
+                  title="Trả lời đúng thì tự chuyển sang câu tiếp (phím N)"
+                >
+                  Tự qua câu khi đúng: {autoNext ? 'bật' : 'tắt'}
+                </Button>
+              )}
             </div>
           </Card>
 
@@ -346,6 +377,8 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
                   <>
                     <dt>G</dt>
                     <dd>mở giải thích</dd>
+                    <dt>N</dt>
+                    <dd>bật/tắt tự qua câu khi đúng</dd>
                   </>
                 )}
               </dl>

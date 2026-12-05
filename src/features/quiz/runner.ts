@@ -16,6 +16,7 @@ export type KeyAction =
   | { kind: 'image' }
   | { kind: 'explain' }
   | { kind: 'flag' }
+  | { kind: 'autoNext' }
 
 export interface KeyInput {
   key: string
@@ -28,7 +29,7 @@ export interface KeyInput {
   targetHandlesEnter?: boolean
 }
 
-/** 1–4 or A–D choose, Enter confirms / moves on, ←/→ move, I image, G explanation, F flag. */
+/** 1–4 or A–D choose, Enter confirms / moves on, ←/→ move, I image, G explanation, F flag, N auto-advance. */
 export function keyAction(e: KeyInput): KeyAction | null {
   if (e.ctrlKey || e.metaKey || e.altKey) return null
   if (e.targetTag && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.targetTag)) return null
@@ -49,6 +50,8 @@ export function keyAction(e: KeyInput): KeyAction | null {
       return { kind: 'explain' }
     case 'F':
       return { kind: 'flag' }
+    case 'N':
+      return { kind: 'autoNext' }
     default:
       return null
   }
@@ -112,6 +115,7 @@ export function recordOf(result: QuizResult, now: number): SessionRecord {
     label: session.label,
     examId: session.examId,
     chapter: session.chapter,
+    part: session.part,
     total: score.total,
     correct: score.correct,
     answered: score.answered,

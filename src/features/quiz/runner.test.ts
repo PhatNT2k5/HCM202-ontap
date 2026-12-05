@@ -35,6 +35,7 @@ describe('keyAction', () => {
     expect(keyAction({ key: 'i' })).toEqual({ kind: 'image' })
     expect(keyAction({ key: 'g' })).toEqual({ kind: 'explain' })
     expect(keyAction({ key: 'f' })).toEqual({ kind: 'flag' })
+    expect(keyAction({ key: 'n' })).toEqual({ kind: 'autoNext' })
   })
 
   it('leaves modified keys, form fields and links alone', () => {
