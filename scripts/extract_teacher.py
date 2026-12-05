@@ -199,7 +199,7 @@ def main(argv: list[str]) -> int:
     if len(argv) < 4:
         print(__doc__, file=sys.stderr)
         return 2
-    out_dir = Path(argv[4]) if len(argv) > 4 else Path("src/data")
+    out_dir = Path(argv[4]) if len(argv) > 4 else Path(".cache/data")  # staging dir, then npm run data:migrate
     sets: list[dict[str, Any]] = []
     all_questions: list[Question] = []
     all_why: dict[str, str] = {}

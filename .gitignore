@@ -28,3 +28,6 @@ dist-ssr
 
 __pycache__/
 .cache/review/flagged.json
+
+# pipeline staging dir (scripts/build_all.sh)
+.cache/data/

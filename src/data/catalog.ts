@@ -1,10 +1,10 @@
 import examsJson from './exams.json'
-import questionsJson from './questions.json'
-import teacherJson from './teacher.json'
+import feJson from './bank/fe.json'
+import teacherJson from './bank/teacher.json'
 import type { Chapter, Exam, Letter, Question, TeacherSet } from './types'
 
 /** FE exam bank. Teacher questions are kept apart so FE stats, random and mock modes stay FE-only. */
-export const QUESTIONS = questionsJson as Question[]
+export const QUESTIONS = feJson as Question[]
 
 /** "Đề của thầy": questions extracted from the teacher's mini-games (scripts/extract_teacher.py). */
 export const TEACHER_QUESTIONS = teacherJson.questions as Question[]
@@ -96,11 +96,6 @@ export const CHAPTER_BY_ID = new Map(CHAPTERS.map((c) => [c.id, c]))
 
 export function questionsOfChapter(chapter: number): Question[] {
   return QUESTIONS.filter((q) => q.chapter === chapter)
-}
-
-export function isCorrect(question: Question, picked: readonly Letter[]): boolean {
-  if (picked.length !== question.answer.length) return false
-  return question.answer.every((l) => picked.includes(l))
 }
 
 export function optionLetters(question: Question): Letter[] {
