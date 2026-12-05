@@ -1,10 +1,11 @@
 /**
- * Flat-shaded island drawn in SVG. It is the stand-in until the 3D island loads (GĐ 4)
+ * Flat-shaded island drawn in SVG. It is the stand-in until the 3D island loads
  * and the fallback when WebGL is missing, so it follows the same rules: level 1 is bare
  * rock and soil, each level adds greenery, a completed chapter adds its cluster.
  */
 import type { CSSProperties } from 'react'
 import type { IslandLevel } from '../progress/mastery'
+import { TREES_BY_LEVEL } from './islandPlan'
 
 const v = (name: string): CSSProperties => ({ fill: `var(--island-${name})` })
 
@@ -66,7 +67,6 @@ const GROVE: Spot[] = [
   { x: 284, y: 142, s: 0.8 },
   { x: 176, y: 156, s: 0.7 },
 ]
-const TREES_BY_LEVEL: Record<IslandLevel, number> = { 1: 0, 2: 2, 3: 5, 4: 9, 5: 14 }
 const SPROUTS: Spot[] = [
   { x: 160, y: 120, s: 1 },
   { x: 250, y: 120, s: 1 },
@@ -140,10 +140,12 @@ interface IslandStillProps {
   level: IslandLevel
   /** chapter ids whose score reached the completion mark */
   clusters: readonly number[]
+  /** spoken description; defaults to the level alone */
+  label?: string
   className?: string
 }
 
-export function IslandStill({ level, clusters, className }: IslandStillProps) {
+export function IslandStill({ level, clusters, label, className }: IslandStillProps) {
   const trees = GROVE.slice(0, TREES_BY_LEVEL[level])
   const items = [
     ...trees.map((t, i) => ({ y: t.y, el: i % 3 === 2 ? <RoundTree key={`t${i}`} {...t} /> : <Pine key={`t${i}`} {...t} /> })),
@@ -154,7 +156,7 @@ export function IslandStill({ level, clusters, className }: IslandStillProps) {
   ].sort((a, b) => a.y - b.y)
 
   return (
-    <svg viewBox="0 36 400 282" className={className} role="img" aria-label={`Đảo cấp ${level}`}>
+    <svg viewBox="0 36 400 282" className={className} role="img" aria-label={label ?? `Đảo cấp ${level}`}>
       <ellipse cx={200} cy={306} rx={110} ry={9} style={{ fill: "var(--ink)" }} opacity={0.08} />
       {UNDERSIDE.map((f) => (
         <polygon key={f.points} points={f.points} style={v(f.tone)} />

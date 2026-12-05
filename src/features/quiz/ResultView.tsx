@@ -1,5 +1,4 @@
 import { Check, Home, Image as ImageIcon, RefreshCw, RotateCcw, X } from 'lucide-react'
-import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { PageLayout } from '../../app/PageLayout'
 import { hasSourceImage } from '../../data/catalog'
@@ -9,7 +8,7 @@ import { Card } from '../../design/components/Card'
 import { LevelChip } from '../../design/components/LevelChip'
 import { ScoreScale } from '../../design/components/ScoreScale'
 import { href } from '../../lib/router'
-import { IslandStill } from '../island/IslandStill'
+import { Island } from '../island/Island'
 import { formatScore10 } from '../progress/coverage'
 import { useProgress } from '../progress/progressStore'
 import { useMastery } from '../progress/useMastery'
@@ -107,9 +106,7 @@ export function ResultView({ result, masteryBefore, fresh, onRestart }: ResultVi
         <div className="text-center">
           <div className="relative mx-auto w-full max-w-[300px] md:max-w-[460px]">
             <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-accent-soft opacity-70 blur-3xl" />
-            <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} className="relative">
-              <IslandStill level={summary.level.level} clusters={summary.completeChapters} className="h-auto w-full" />
-            </motion.div>
+            <Island level={summary.level.level} levelName={summary.level.name} clusters={summary.completeChapters} className="relative" />
           </div>
           <div className="mt-3 flex flex-col items-center gap-2">
             <LevelChip level={summary.level.level} name={summary.level.name} />

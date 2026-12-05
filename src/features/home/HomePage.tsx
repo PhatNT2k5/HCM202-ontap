@@ -1,5 +1,4 @@
 import { BookOpen, FileText, Info } from 'lucide-react'
-import { motion } from 'motion/react'
 import { useState } from 'react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
 import { EXAMS, QUESTIONS } from '../../data/catalog'
@@ -8,7 +7,7 @@ import { LevelChip } from '../../design/components/LevelChip'
 import { ProgressBar } from '../../design/components/ProgressBar'
 import { ScoreScale } from '../../design/components/ScoreScale'
 import { href } from '../../lib/router'
-import { IslandStill } from '../island/IslandStill'
+import { Island } from '../island/Island'
 import { coverage } from '../progress/coverage'
 import { useProgress } from '../progress/progressStore'
 import { useInsights, useMastery } from '../progress/useMastery'
@@ -94,9 +93,7 @@ export function HomePage() {
 
         <div className="relative mx-auto w-full max-w-[320px] md:max-w-[560px]">
           <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-accent-soft opacity-70 blur-3xl" />
-          <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }} className="relative">
-            <IslandStill level={level.level} clusters={summary.completeChapters} className="h-auto w-full" />
-          </motion.div>
+          <Island level={level.level} levelName={level.name} clusters={summary.completeChapters} className="relative" />
         </div>
       </section>
 
