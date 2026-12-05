@@ -197,7 +197,7 @@ def game5(html: str, title: str) -> tuple[list[Question], dict[str, str]]:
 
     After an answer the game shows "Nguồn: <source>", so that line becomes the explanation.
     The game also keeps a second bank, QUESTIONS_DANG_KHONG_DUNG, marked as not used in
-    this game; it is left out on purpose.
+    this game; it is included too (ids thay5-dang-NN).
     """
     bank = json.loads(slice_literal(html, "const QUESTIONS = [", "\n];"))
     questions: list[Question] = []
@@ -206,6 +206,15 @@ def game5(html: str, title: str) -> tuple[list[Question], dict[str, str]]:
         if len(opts) != 4:
             raise ValueError(f"Giải Mã Mê Cung question {i} has {len(opts)} options")
         qid = f"thay5-{i:02d}"
+        questions.append(make_question(qid, title, 4, text, opts[0], opts[1:]))
+        if source.strip():
+            why[qid] = f"Nguồn: {source.strip()}"
+    # the Party bank the game keeps but does not play; included on request
+    extra = json.loads(slice_literal(html, "const QUESTIONS_DANG_KHONG_DUNG = [", "\n];"))
+    for i, (text, opts, source) in enumerate(extra, start=1):
+        if len(opts) != 4:
+            raise ValueError(f"Giải Mã Mê Cung (Đảng) question {i} has {len(opts)} options")
+        qid = f"thay5-dang-{i:02d}"
         questions.append(make_question(qid, title, 4, text, opts[0], opts[1:]))
         if source.strip():
             why[qid] = f"Nguồn: {source.strip()}"

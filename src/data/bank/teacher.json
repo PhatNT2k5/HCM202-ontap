@@ -259,7 +259,26 @@
     "thay5-29",
     "thay5-30",
     "thay5-31",
-    "thay5-32"
+    "thay5-32",
+    "thay5-dang-01",
+    "thay5-dang-02",
+    "thay5-dang-03",
+    "thay5-dang-04",
+    "thay5-dang-05",
+    "thay5-dang-06",
+    "thay5-dang-07",
+    "thay5-dang-08",
+    "thay5-dang-09",
+    "thay5-dang-10",
+    "thay5-dang-11",
+    "thay5-dang-12",
+    "thay5-dang-13",
+    "thay5-dang-14",
+    "thay5-dang-15",
+    "thay5-dang-16",
+    "thay5-dang-17",
+    "thay5-dang-18",
+    "thay5-dang-19"
    ]
   },
   {
@@ -5081,6 +5100,405 @@
    },
    "answer": [
     "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-01",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, Đảng Cộng sản Việt Nam ra đời là sản phẩm của sự kết hợp giữa những yếu tố nào?",
+   "options": {
+    "A": "Chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào yêu nước",
+    "B": "Chủ nghĩa Mác - Lênin với phong trào yêu nước và phong trào văn hóa",
+    "C": "Chủ nghĩa Mác - Lênin với phong trào nông dân và phong trào yêu nước",
+    "D": "Chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào trí thức"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-02",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong tác phẩm \"Đường cách mệnh\" (1927), Hồ Chí Minh khẳng định trước hết cách mạng muốn thành công phải có yếu tố nào?",
+   "options": {
+    "A": "Chính quyền cách mệnh",
+    "B": "Quân đội cách mệnh",
+    "C": "Đảng cách mệnh",
+    "D": "Đoàn thể cách mệnh"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-03",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong tác phẩm \"Đường cách mệnh\" (1927), Hồ Chí Minh khẳng định yếu tố nào đóng vai trò nòng cốt qua câu nói \"Đảng muốn vững thì phải có... làm cốt\"?",
+   "options": {
+    "A": "quần chúng",
+    "B": "kỷ luật",
+    "C": "cán bộ",
+    "D": "chủ nghĩa"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-04",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, học thuyết nào được Người đánh giá là \"chân chính nhất, chắc chắn nhất, cách mệnh nhất\"?",
+   "options": {
+    "A": "Tư tưởng Khai sáng",
+    "B": "Chủ nghĩa Tam dân",
+    "C": "Chủ nghĩa nhân đạo",
+    "D": "Chủ nghĩa Lênin"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-05",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, nguyên tắc nào được xác định là nguyên tắc tổ chức cơ bản của Đảng Cộng sản Việt Nam?",
+   "options": {
+    "A": "Tập thể lãnh đạo",
+    "B": "Tập trung dân chủ",
+    "C": "Kỷ luật nghiêm minh",
+    "D": "Tự phê bình và phê bình"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-06",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, nguyên tắc lãnh đạo của Đảng Cộng sản Việt Nam là gì?",
+   "options": {
+    "A": "Hiệp thương dân chủ, thống nhất hành động",
+    "B": "Tập trung dân chủ, kỷ luật tự giác",
+    "C": "Tự phê bình và phê bình thường xuyên",
+    "D": "Tập thể lãnh đạo, cá nhân phụ trách"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-07",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, tự phê bình và phê bình giữ vị trí vai trò gì trong công tác xây dựng Đảng?",
+   "options": {
+    "A": "Là quy luật phát triển và nguyên tắc sinh hoạt cơ bản của Đảng",
+    "B": "Là hình thức kỷ luật nội bộ áp dụng đối với đảng viên vi phạm",
+    "C": "Là biện pháp hành chính thuộc thẩm quyền riêng của cấp ủy trên",
+    "D": "Là nguyên tắc tổ chức bộ máy và phương thức quản lý của Đảng"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-08",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Câu nói \"Một Đảng mà giấu giếm khuyết điểm của mình là một Đảng hỏng\" trích từ tác phẩm nào của Hồ Chí Minh?",
+   "options": {
+    "A": "\"Đường cách mệnh\" (1927)",
+    "B": "\"Bản án chế độ thực dân Pháp\" (1925)",
+    "C": "\"Di chúc\" (1969)",
+    "D": "\"Sửa đổi lối làm việc\" (1947)"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-09",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong tác phẩm \"Di chúc\" (1969), Hồ Chí Minh căn dặn các đồng chí trong Đảng phải giữ gìn sự đoàn kết nhất trí như giữ gìn yếu tố nào?",
+   "options": {
+    "A": "Sinh mệnh của bản thân",
+    "B": "Con ngươi của mắt mình",
+    "C": "Báu vật thiêng liêng nhất",
+    "D": "Truyền thống của dân tộc"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-10",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong tác phẩm \"Di chúc\" (1969), Hồ Chí Minh khẳng định vị thế lịch sử của Đảng qua câu nói \"Đảng ta là một Đảng...\" bằng từ nào?",
+   "options": {
+    "A": "lãnh đạo",
+    "B": "tiên phong",
+    "C": "cầm quyền",
+    "D": "cách mệnh"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-11",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong bài phát biểu tại Lễ kỷ niệm 30 năm ngày thành lập Đảng (1960), Hồ Chí Minh khẳng định bản chất của Đảng qua câu nói \"Đảng ta là đạo đức, là...\"?",
+   "options": {
+    "A": "trí tuệ",
+    "B": "văn minh",
+    "C": "danh dự",
+    "D": "lương tâm"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-12",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong tác phẩm \"Sửa đổi lối làm việc\" (1947), Hồ Chí Minh khẳng định vai trò quyết định của đội ngũ cán bộ qua câu nói \"Cán bộ là... của mọi công việc\"?",
+   "options": {
+    "A": "linh hồn",
+    "B": "lực lượng",
+    "C": "cái gốc",
+    "D": "nòng cốt"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-13",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong tác phẩm \"Sửa đổi lối làm việc\" (1947), Hồ Chí Minh khẳng định vai trò quyết định của công tác cán bộ qua câu nói \"Muôn việc thành công hoặc thất bại đều do cán bộ...\" bằng cụm từ nào?",
+   "options": {
+    "A": "đông hoặc ít",
+    "B": "trẻ hoặc già",
+    "C": "hăng hoặc trầm",
+    "D": "tốt hoặc kém"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-14",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong tác phẩm \"Di chúc\" (1969), Hồ Chí Minh khẳng định mối quan hệ giữa Đảng với nhân dân qua câu nói \"Đảng vừa là người lãnh đạo, vừa là người... thật trung thành của nhân dân\"?",
+   "options": {
+    "A": "đầy tớ",
+    "B": "bạn đường",
+    "C": "người thầy",
+    "D": "người bảo hộ"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-15",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong tác phẩm \"Sửa đổi lối làm việc\" (1947), Hồ Chí Minh đã ví chủ nghĩa cá nhân như hình ảnh nào sau đây?",
+   "options": {
+    "A": "Một căn bệnh mãn tính",
+    "B": "Một thứ kẻ thù giấu mặt",
+    "C": "Một thứ vi trùng rất độc",
+    "D": "Một loại nọc độc nguy hiểm"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-16",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Trong bài nói chuyện với học sinh, sinh viên năm 1955, Hồ Chí Minh khẳng định mối quan hệ giữa đức và tài qua câu nói \"Có tài mà không có đức là người...\"?",
+   "options": {
+    "A": "nguy hiểm",
+    "B": "vô dụng",
+    "C": "tầm thường",
+    "D": "ích kỷ"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-17",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Tác phẩm \"Nâng cao đạo đức cách mạng, quét sạch chủ nghĩa cá nhân\" được Hồ Chí Minh viết và đăng trên báo Nhân dân vào thời gian nào?",
+   "options": {
+    "A": "Năm 1951",
+    "B": "Năm 1960",
+    "C": "Năm 1947",
+    "D": "Năm 1969"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-18",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Tại Đại hội đại biểu toàn quốc lần thứ II của Đảng (1951), Hồ Chí Minh khẳng định Đảng Lao động Việt Nam phải là Đảng của lực lượng nào?",
+   "options": {
+    "A": "Tầng lớp trí thức, giới văn nghệ sĩ và công nhân kỹ thuật",
+    "B": "Giai cấp công nhân, nhân dân lao động và dân tộc Việt Nam",
+    "C": "Toàn thể nhân dân các dân tộc thuộc địa trên toàn Đông Dương",
+    "D": "Tầng lớp tiểu tư sản, thương gia và địa chủ yêu nước Việt Nam"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay5-dang-19",
+   "exams": [
+    "Giải Mã Mê Cung"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, kỷ luật của Đảng Cộng sản Việt Nam mang đặc điểm tính chất nào sau đây?",
+   "options": {
+    "A": "Chặt chẽ và cưỡng chế",
+    "B": "Cố định và hành chính",
+    "C": "Linh hoạt và ngẫu nhiên",
+    "D": "Nghiêm minh và tự giác"
+   },
+   "answer": [
+    "D"
    ],
    "uncertain": false,
    "note": "",
