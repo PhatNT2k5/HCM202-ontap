@@ -5,7 +5,8 @@
 import type { Letter, Question } from '../../data/types'
 import { LETTERS } from '../../data/types'
 import type { SavedSession, SessionRecord } from '../progress/store'
-import { isCorrect, scoreSession, type SessionScore } from './grading'
+import { isCorrect, missedQuestions, scoreSession, type SessionScore } from './grading'
+import { repeatsUntilRight, roundOf, scoredRun } from './rounds'
 import { toggleLetter } from './session'
 
 export type KeyAction =
@@ -91,19 +92,33 @@ export type FinishReason = 'done' | 'timeout' | 'quit'
 
 export interface QuizResult {
   session: SavedSession
+  /** every question of the run (the whole part, also after rounds of re-doing wrong ones) */
   questions: Question[]
+  /** the answers the score counts: the first time through */
+  answers: Record<string, Letter[]>
   score: SessionScore
   durationSec: number
   reason: FinishReason
+  /** passes through the part: 1, or more when wrong questions had to be re-done */
+  rounds: number
+  /** a part run that ended with every question answered right */
+  cleared: boolean
 }
 
+/** `questions`: the questions of `scoredRun(session).ids`, in that order. */
 export function buildResult(session: SavedSession, questions: Question[], now: number, reason: FinishReason): QuizResult {
+  const { answers } = scoredRun(session)
+  const byId = new Map(questions.map((q) => [q.id, q]))
+  const lastRound = session.questionIds.map((id) => byId.get(id)).filter((q): q is Question => q !== undefined)
   return {
     session,
     questions,
-    score: scoreSession(questions, session.answers),
+    answers,
+    score: scoreSession(questions, answers),
     durationSec: Math.max(0, Math.round((now - session.startedAt) / 1000)),
     reason,
+    rounds: roundOf(session),
+    cleared: repeatsUntilRight(session) && reason === 'done' && missedQuestions(lastRound, session.answers).length === 0,
   }
 }
 

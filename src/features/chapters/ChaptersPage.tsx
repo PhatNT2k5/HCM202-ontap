@@ -1,6 +1,6 @@
 import { ArrowRight, Check, GraduationCap, PlayCircle, Shuffle } from 'lucide-react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
-import { resumeHref } from '../quiz/links'
+import { listPlan } from '../quiz/partProgress'
 import { PartLinks } from '../quiz/PartLinks'
 import { CHAPTERS, TEACHER_SETS, questionsOfChapter } from '../../data/catalog'
 import { ButtonLink } from '../../design/components/Button'
@@ -46,7 +46,6 @@ function ChaptersAside() {
 export function ChaptersPage() {
   const summary = useMastery()
   const progress = useProgress()
-  const active = progress.active
   return (
     <PageLayout crumbs={[{ label: 'HCM202', href: href('/') }, { label: 'Theo chương' }]} aside={<ChaptersAside />} asideLabel="Cách ôn khác">
       <PageTitle
@@ -58,8 +57,12 @@ export function ChaptersPage() {
         {CHAPTERS.map((ch) => {
           const m = summary.chapters.find((c) => c.chapter === ch.id)
           const score = m?.score ?? 0
-          const saved = active[`chapter:${ch.id}`]
-          const answered = saved && !saved.finished ? Object.keys(saved.answers).length : 0
+          const ids = questionsOfChapter(ch.id).map((q) => q.id)
+          const plan = listPlan({ mode: 'chapter', chapter: ch.id }, ids, progress, {
+            start: 'Ôn chương này',
+            again: 'Ôn lại cả chương',
+            unit: 'chương',
+          })
           return (
             <li key={ch.id}>
               <Card className="grid gap-4 p-4 sm:grid-cols-[56px_minmax(0,1fr)_200px] sm:items-center sm:p-5">
@@ -93,20 +96,28 @@ export function ChaptersPage() {
                   </div>
                   <ProgressBar value={score} max={100} label={`Điểm thành thạo chương ${ch.roman}`} />
                   <ButtonLink
-                    href={answered > 0 ? resumeHref(saved) : href('/quiz', { mode: 'chapter', chapter: ch.id })}
-                    variant={answered > 0 ? 'solid' : 'soft'}
+                    href={plan.main.href}
+                    variant={plan.main.resumes ? 'solid' : 'soft'}
                     size="sm"
                     className="mt-3 w-full"
                     icon={<PlayCircle />}
-                    aria-label={answered > 0 ? `Làm tiếp chương ${ch.roman}` : `Ôn chương ${ch.roman}`}
+                    aria-label={`${plan.main.label}, chương ${ch.roman}`}
                   >
-                    {answered > 0 ? `Làm tiếp ${answered}/${saved.questionIds.length}` : 'Ôn chương này'}
+                    {plan.main.label}
                   </ButtonLink>
+                {plan.whole && (
+                  <a
+                    href={plan.whole.href}
+                    className="mt-2 block text-center text-sm font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-focus"
+                  >
+                    {plan.whole.label}
+                  </a>
+                )}
                 </div>
                 <PartLinks
                   mode="chapter"
                   chapter={ch.id}
-                  ids={questionsOfChapter(ch.id).map((q) => q.id)}
+                  ids={ids}
                   name={`chương ${ch.roman}`}
                   progress={progress}
                   className="sm:col-span-3"

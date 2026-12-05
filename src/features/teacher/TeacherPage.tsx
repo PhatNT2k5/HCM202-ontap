@@ -1,6 +1,6 @@
 import { Check, PlayCircle, Star, X } from 'lucide-react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
-import { resumeHref } from '../quiz/links'
+import { listPlan } from '../quiz/partProgress'
 import { PartLinks } from '../quiz/PartLinks'
 import { CHAPTER_BY_ID, QUESTION_BY_ID, TEACHER_ALL_ID, TEACHER_QUESTIONS, TEACHER_SETS, TEACHER_SET_BY_ID } from '../../data/catalog'
 import type { TeacherSet } from '../../data/types'
@@ -20,8 +20,12 @@ function badgeOf(set: TeacherSet): string | null {
 function SetRow({ set, progress }: { set: TeacherSet; progress: ProgressState }) {
   const c = coverage(set.questionIds, progress.stats)
   const roman = badgeOf(set)
-  const saved = progress.active[`teacher:${set.id}`]
-  const answered = saved && !saved.finished ? Object.keys(saved.answers).length : 0
+  // the shuffled "all questions" set is one long run, not cut into parts
+  const plan = listPlan({ mode: 'teacher', examId: set.id }, set.id === TEACHER_ALL_ID ? [] : set.questionIds, progress, {
+    start: 'Làm bộ này',
+    again: 'Ôn lại cả bộ',
+    unit: 'bộ',
+  })
   return (
     <li>
       <Card className="grid gap-4 p-4 sm:grid-cols-[56px_minmax(0,1fr)_220px] sm:items-center sm:p-5">
@@ -55,15 +59,23 @@ function SetRow({ set, progress }: { set: TeacherSet; progress: ProgressState })
           </p>
           <ProgressBar value={c.done} max={c.total} label={`Tiến độ ${set.title}`} />
           <ButtonLink
-            href={answered > 0 ? resumeHref(saved) : href('/quiz', { mode: 'teacher', exam: set.id })}
-            variant={answered > 0 ? 'solid' : 'soft'}
+            href={plan.main.href}
+            variant={plan.main.resumes ? 'solid' : 'soft'}
             size="sm"
             className="mt-3 w-full"
             icon={<PlayCircle />}
-            aria-label={`${answered > 0 ? 'Làm tiếp' : 'Làm'} ${set.title}`}
+            aria-label={`${plan.main.label}, ${set.title}`}
           >
-            {answered > 0 ? `Làm tiếp ${answered}/${saved.questionIds.length}` : 'Làm bộ này'}
+            {plan.main.label}
           </ButtonLink>
+          {plan.whole && (
+            <a
+              href={plan.whole.href}
+              className="mt-2 block text-center text-sm font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-focus"
+            >
+              {plan.whole.label}
+            </a>
+          )}
         </div>
         {set.id !== TEACHER_ALL_ID && (
           <PartLinks mode="teacher" examId={set.id} ids={set.questionIds} name={`bộ ${set.title}`} progress={progress} className="sm:col-span-3" />

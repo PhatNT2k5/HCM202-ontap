@@ -8,6 +8,7 @@ import { href } from '../../lib/router'
 import { getProgress, type SavedSession } from '../progress/progressStore'
 import { QuizRunner } from './QuizRunner'
 import { ResultView } from './ResultView'
+import { roundOf, scoredRun } from './rounds'
 import { buildResult, type FinishReason, type QuizResult } from './runner'
 import { createSession, planStart, type QuizConfig } from './session'
 
@@ -20,7 +21,7 @@ type Phase =
 
 /** Rebuilds the result of a finished run that is still stored (the result page was reloaded). */
 function storedResult(session: SavedSession): QuizResult {
-  const questions = session.questionIds.map((id) => QUESTION_BY_ID.get(id)).filter((q): q is Question => Boolean(q))
+  const questions = scoredRun(session).ids.map((id) => QUESTION_BY_ID.get(id)).filter((q): q is Question => Boolean(q))
   const record = getProgress().sessions.find((s) => s.id === `${session.key}-${session.startedAt}`)
   const finishedAt = record?.finishedAt ?? session.startedAt
   const reason: FinishReason = session.deadline !== undefined && finishedAt >= session.deadline ? 'timeout' : 'done'
@@ -99,7 +100,8 @@ export function QuizPage({ params }: { params: URLSearchParams }) {
       return (
         <CenteredCard icon={RotateCcw} title="Tiếp tục bài đang làm?" eyebrow={saved.label}>
           <p className="text-ink-muted">
-            Bạn đã làm {answered}/{saved.questionIds.length} câu, dừng ở câu {saved.index + 1}.
+            {roundOf(saved) > 1 ? `Đang ở vòng ${roundOf(saved)} (làm lại câu chưa đúng): ` : 'Bạn '}đã làm {answered}/{saved.questionIds.length} câu, dừng ở câu{' '}
+            {saved.index + 1}.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-2.5">
             <Button variant="accent" trailing={<ArrowRight />} onClick={() => setPhase({ kind: 'playing', config, session: saved })} autoFocus>

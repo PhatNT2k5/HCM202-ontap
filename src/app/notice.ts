@@ -6,6 +6,7 @@
 import { CHAPTER_COMPLETE, type MasterySummary } from '../features/progress/mastery'
 import type { ProgressState } from '../features/progress/store'
 import { resumeHref } from '../features/quiz/links'
+import { roundOf } from '../features/quiz/rounds'
 import { href } from '../lib/router'
 
 export type NoticeAction = { kind: 'link'; label: string; href: string } | { kind: 'update'; label: string }
@@ -53,13 +54,16 @@ export function pickNotice({ needRefresh, offlineReady, progress, summary, now, 
   }
 
   const started = running
-    .filter((s) => s.mode !== 'mock' && Object.keys(s.answers).length > 0)
+    .filter((s) => s.mode !== 'mock' && (Object.keys(s.answers).length > 0 || roundOf(s) > 1))
     .sort((a, b) => b.startedAt - a.startedAt)[0]
   if (started) {
     const answered = Object.keys(started.answers).length
     return {
       id: 'resume',
-      text: `${started.label} đang làm dở: ${answered}/${started.questionIds.length} câu.`,
+      text:
+        roundOf(started) > 1
+          ? `${started.label} đang ở vòng ${roundOf(started)}: làm lại câu chưa đúng, ${answered}/${started.questionIds.length} câu.`
+          : `${started.label} đang làm dở: ${answered}/${started.questionIds.length} câu.`,
       action: { kind: 'link', label: 'Làm tiếp', href: resumeHref(started) },
     }
   }

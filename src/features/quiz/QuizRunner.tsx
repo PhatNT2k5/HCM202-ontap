@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, FastForward, Flag, Image as ImageIcon, Keyboard, LayoutGrid, Send } from 'lucide-react'
+import { ArrowLeft, ArrowRight, FastForward, Flag, Image as ImageIcon, Keyboard, LayoutGrid, RotateCcw, Send } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { QUESTION_BY_ID, hasSourceImage, optionLetters } from '../../data/catalog'
 import type { Letter, Question } from '../../data/types'
@@ -19,6 +19,7 @@ import { MODE_LABEL, parentCrumb, runCrumbs } from './links'
 import { MockClock } from './MockClock'
 import { Navigator } from './Navigator'
 import { QuestionCard } from './QuestionCard'
+import { missedIds, nextRound, repeatsUntilRight, roundOf, scoredRun } from './rounds'
 import { buildResult, keyAction, mockAnswerResults, mockPick, recordOf, type FinishReason, type QuizResult } from './runner'
 import { toggleFlag, toggleLetter } from './session'
 import { SourceImageDialog } from './SourceImageDialog'
@@ -71,13 +72,20 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
   const answeredCount = Object.keys(session.answers).length
   const correctCount = questions.filter((q) => isCorrect(q, session.answers[q.id])).length
 
+  const repeats = repeatsUntilRight(session)
+  const round = roundOf(session)
+  /** wrong or blank in this round; in a part run they come back as the next round */
+  const missed = useMemo(() => (repeats ? missedIds(questions, session.answers) : []), [repeats, questions, session.answers])
+
   const finish = useCallback(
     (reason: FinishReason) => {
       if (finishedRef.current) return
       finishedRef.current = true
       const now = Date.now()
       if (session.mode === 'mock') recordAnswers(mockAnswerResults(questions, session.answers))
-      const result = buildResult(session, questions, now, reason)
+      // after rounds of re-doing, the result covers the whole part
+      const scored = scoredRun(session).ids.map((id) => QUESTION_BY_ID.get(id)).filter((q): q is Question => Boolean(q))
+      const result = buildResult(session, scored, now, reason)
       addSessionRecord(recordOf(result, now))
       // kept (finished) so reloading the result page shows it again; the next run of this list replaces it
       saveSession({ ...session, finished: true })
@@ -128,8 +136,12 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
     }
     if (!isLast) goTo(index + 1)
     else if (isMock) setConfirmSubmit(true)
-    else finish('done')
-  }, [isMock, multi, graded, pending, grade, isLast, finish, goTo, index])
+    else if (missed.length > 0) {
+      setJustGradedId(null)
+      setSession((prev) => nextRound(prev, missed))
+      window.scrollTo({ top: 0 })
+    } else finish('done')
+  }, [isMock, multi, graded, pending, grade, isLast, finish, goTo, index, missed])
 
   const flag = useCallback(() => setSession((prev) => toggleFlag(prev, question.id)), [question.id])
   const canShowImage = hasSourceImage(question)
@@ -205,7 +217,7 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
 
   let primaryLabel = 'Câu tiếp'
   if (!isMock && !graded) primaryLabel = multi ? 'Kiểm tra' : 'Chọn một đáp án'
-  else if (isLast) primaryLabel = isMock ? 'Nộp bài' : 'Xem kết quả'
+  else if (isLast) primaryLabel = isMock ? 'Nộp bài' : missed.length > 0 ? `Làm lại ${missed.length} câu chưa đúng` : repeats ? 'Hoàn thành phần' : 'Xem kết quả'
   const primaryDisabled = !isMock && !graded && (!multi || pending.length === 0)
 
   const unanswered = total - answeredCount
@@ -237,7 +249,7 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
           </Button>
         ) : (
           <Button variant="outline" className="w-full" onClick={() => finish('quit')}>
-            Kết thúc và xem kết quả
+            {repeats ? 'Dừng phần này, xem kết quả' : 'Kết thúc và xem kết quả'}
           </Button>
         )}
       </div>
@@ -277,6 +289,21 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
           </div>
         </div>
         <ProgressBar value={answeredCount} max={total} label="Số câu đã làm" className="mt-3" />
+        {repeats && (
+          <p className={cn('mt-3 flex items-start gap-2 rounded-md text-sm', round > 1 ? 'bg-warn-soft px-3 py-2 text-ink' : 'text-ink-muted')}>
+            {round > 1 && <RotateCcw className="mt-0.5 size-4 shrink-0 text-warn" aria-hidden="true" />}
+            <span>
+              {round > 1 ? (
+                <>
+                  <b className="font-display">Vòng {round}:</b> làm lại {total} câu chưa đúng trong {session.partIds?.length ?? total} câu của phần. Còn
+                  sai thì có vòng tiếp theo.
+                </>
+              ) : (
+                'Câu nào sai sẽ được làm lại ở vòng sau; đúng hết mới tính là hoàn thành phần.'
+              )}
+            </span>
+          </p>
+        )}
       </header>
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8">

@@ -33,6 +33,16 @@ function verdict(pct: number): { title: string; text: string } {
   return { title: 'Cần ôn thêm', text: 'Xem lại các câu sai bên dưới, rồi làm lại riêng những câu đó.' }
 }
 
+function clearedVerdict(part: number, total: number, rounds: number): { title: string; text: string } {
+  return {
+    title: `Hoàn thành phần ${part}`,
+    text:
+      rounds > 1
+        ? `Đã làm đúng cả ${total} câu sau ${rounds} vòng. Điểm tính theo lần làm đầu; các câu sai lần đầu ở bên dưới để xem lại.`
+        : `Đúng cả ${total} câu ngay lần đầu.`,
+  }
+}
+
 const optionText = (q: Question, letters: readonly Letter[]) => letters.map((l) => `${l}. ${q.options[l] ?? ''}`).join('; ')
 
 interface ResultViewProps {
@@ -48,10 +58,12 @@ export function ResultView({ result, masteryBefore, fresh, onRestart }: ResultVi
   const [imageFor, setImageFor] = useState<Question | null>(null)
   const summary = useMastery()
   const wrongTotal = useProgress((p) => p.wrong.length)
-  const { session, questions, score, durationSec, reason } = result
+  const { session, questions, answers, score, durationSec, reason, rounds, cleared } = result
   const isMock = session.mode === 'mock'
-  const missed = missedQuestions(questions, session.answers)
-  const v = verdict(score.percent)
+  /** wrong the first time through; after rounds in a part they are already re-done */
+  const missed = missedQuestions(questions, answers)
+  const v = cleared ? clearedVerdict(session.part ?? 0, score.total, rounds) : verdict(score.percent)
+  const unfinishedPart = session.part !== undefined && !isMock && !cleared
   const delta = masteryBefore === null ? null : Math.round((summary.score - masteryBefore) * 10) / 10
   const partCount = session.part ? splitParts(fixedListIds(session)).length : 0
   const nextPart = session.part && session.part < partCount ? session.part + 1 : null
@@ -75,7 +87,12 @@ export function ResultView({ result, masteryBefore, fresh, onRestart }: ResultVi
             {v.title}
           </h1>
           <div className="grid gap-6 md:grid-cols-[300px_minmax(0,1fr)] lg:grid-cols-1 xl:grid-cols-[300px_minmax(0,1fr)]">
-            <ScoreScale value={score.percent} display={String(score.percent)} caption="Điểm bài làm" marker={{ value: PASS, label: 'Đạt' }} />
+            <ScoreScale
+              value={score.percent}
+              display={String(score.percent)}
+              caption={rounds > 1 ? 'Điểm lần làm đầu' : 'Điểm bài làm'}
+              marker={{ value: PASS, label: 'Đạt' }}
+            />
             <dl className="grid grid-cols-2 content-start gap-3">
               <Stat label="Điểm hệ 10" value={formatScore10(score.score10)} />
               <Stat label="Câu đúng" value={`${score.correct}/${score.total}`} />
@@ -87,23 +104,28 @@ export function ResultView({ result, masteryBefore, fresh, onRestart }: ResultVi
             </dl>
           </div>
           <p className="mt-5 text-[15px] text-ink-muted">{v.text}</p>
+          {unfinishedPart && (
+            <p className="mt-3 rounded-md bg-warn-soft px-4 py-3 text-[15px]">
+              Phần {session.part} chưa hoàn thành: còn câu chưa làm đúng. Làm lại phần này, câu sai sẽ quay lại cho tới khi đúng hết.
+            </p>
+          )}
           <div className="mt-5 flex flex-wrap gap-2.5">
-            {missed.length > 0 && (
+            {missed.length > 0 && !cleared && !unfinishedPart && (
               <Button variant="accent" size="lg" icon={<RotateCcw />} onClick={() => retryNow(missed.map((q) => q.id))}>
                 Làm lại {missed.length} câu sai
               </Button>
             )}
-            <Button variant={missed.length > 0 ? 'soft' : 'accent'} size="lg" icon={<RefreshCw />} onClick={onRestart}>
+            <Button variant={unfinishedPart || (cleared ? !nextPart : missed.length === 0) ? 'accent' : 'soft'} size="lg" icon={<RefreshCw />} onClick={onRestart}>
               {isMock ? 'Thi lại' : session.part ? 'Làm lại phần này' : 'Làm lại cả bài'}
             </Button>
             {nextPart && (
               <ButtonLink
                 href={href('/quiz', { mode: session.mode, exam: session.examId, chapter: session.chapter, part: nextPart })}
-                variant="soft"
+                variant={cleared ? 'accent' : 'soft'}
                 size="lg"
                 trailing={<ArrowRight />}
               >
-                Phần {nextPart}/{partCount}
+                {cleared ? 'Sang ' : ''}Phần {nextPart}/{partCount}
               </ButtonLink>
             )}
             {wrongTotal > 0 && (
@@ -135,11 +157,11 @@ export function ResultView({ result, masteryBefore, fresh, onRestart }: ResultVi
       {missed.length > 0 ? (
         <section aria-labelledby="review-title" className="mt-12">
           <h2 id="review-title" className="mb-4 font-display text-2xl font-semibold">
-            Xem lại {missed.length} câu sai hoặc bỏ trống
+            {rounds > 1 ? `Xem lại ${missed.length} câu sai ở lần làm đầu` : `Xem lại ${missed.length} câu sai hoặc bỏ trống`}
           </h2>
           <ol className="space-y-3">
             {missed.map((q) => {
-              const mine = session.answers[q.id]
+              const mine = answers[q.id]
               return (
                 <li key={q.id}>
                   <Card className="space-y-3 p-5">
@@ -158,7 +180,7 @@ export function ResultView({ result, masteryBefore, fresh, onRestart }: ResultVi
                     <p className="flex items-start gap-2 text-[15px]">
                       <X className="mt-1 size-4 shrink-0 text-bad" aria-hidden="true" />
                       <span>
-                        <span className="font-semibold text-bad">Bạn chọn: </span>
+                        <span className="font-semibold text-bad">{rounds > 1 ? 'Lần đầu bạn chọn: ' : 'Bạn chọn: '}</span>
                         {mine && mine.length ? optionText(q, mine) : 'Bỏ trống'}
                       </span>
                     </p>

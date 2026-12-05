@@ -3,7 +3,7 @@
  *
  * Compatibility rules (both ways, so rolling back to v1 never loses data):
  * - the stored JSON is the plain state object, not zustand's `{ state, version }` wrapper;
- * - new fields are optional and ignored by v1 (`retry`, `seenClusters`, `SavedSession.flagged`, `part`);
+ * - new fields are optional and ignored by v1 (`retry`, `seenClusters`, `SavedSession.flagged`, `part`, `round`, `partIds`, `firstAnswers`);
  * - fields this version does not know are kept as they are.
  */
 import { useStore } from 'zustand'
@@ -53,6 +53,12 @@ export interface SavedSession {
   finished: boolean
   /** v2: questions the learner marked to come back to */
   flagged?: string[]
+  /** v2, part runs: 2+ while re-doing the questions still wrong (see quiz/rounds.ts) */
+  round?: number
+  /** v2, part runs from round 2: every question of the part */
+  partIds?: string[]
+  /** v2, part runs from round 2: the answers of the first round, used for the score */
+  firstAnswers?: Record<string, Letter[]>
 }
 
 export interface ProgressState {
