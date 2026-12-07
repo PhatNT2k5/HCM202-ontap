@@ -16,6 +16,8 @@ export interface TimelinePeriod {
   id: string
   /** e.g. "1911 – 1920" */
   range: string
+  /** first year that belongs to this period; questions are filed under the last period that starts at or before their year */
+  from: number
   title: string
   /** one-line memory hook for the whole period */
   hook: string
@@ -26,6 +28,7 @@ export const PERIODS: TimelinePeriod[] = [
   {
     id: 'truoc-1911',
     range: 'Trước 1911',
+    from: 0,
     title: 'Hình thành tư tưởng yêu nước',
     hook: 'Quê hương, gia đình và cảnh nước mất nhà tan nuôi lòng yêu nước.',
     events: [
@@ -45,6 +48,7 @@ export const PERIODS: TimelinePeriod[] = [
   {
     id: '1911-1920',
     range: '1911 – 1920',
+    from: 1911,
     title: 'Tìm thấy con đường cứu nước, giải phóng dân tộc',
     hook: 'Đi – Mỹ – Anh – Pháp; 1919 đòi quyền, 1920 tìm ra đường (Lênin).',
     events: [
@@ -86,6 +90,7 @@ export const PERIODS: TimelinePeriod[] = [
   {
     id: '1921-1930',
     range: '1921 – 1930',
+    from: 1921,
     title: 'Hình thành cơ bản tư tưởng về cách mạng Việt Nam',
     hook: '21 lập hội, 22 ra báo, 25 "quả trứng" Thanh niên, 27 sách, 29 ba tổ chức, 30 "con chim" Đảng.',
     events: [
@@ -124,6 +129,7 @@ export const PERIODS: TimelinePeriod[] = [
   {
     id: '1930-1941',
     range: '1930 – 1941',
+    from: 1931,
     title: 'Vượt qua thử thách, kiên trì giữ vững đường lối',
     hook: '31 bị bắt, 34 học Lênin, 35 Đại hội VII, 38 rời Liên Xô, 40 Côn Minh, 41 về nước.',
     events: [
@@ -137,6 +143,7 @@ export const PERIODS: TimelinePeriod[] = [
   {
     id: '1941-1969',
     range: '1941 – 1969',
+    from: 1941,
     title: 'Bổ sung, phát triển và hoàn thiện',
     hook: 'Về nước sau 30 năm (1911 → 1941). 19/5 và 2/9 mỗi ngày gắn hai sự kiện.',
     events: [
@@ -182,6 +189,7 @@ export const PERIODS: TimelinePeriod[] = [
   {
     id: 'sau-1969',
     range: 'Sau 1969',
+    from: 1970,
     title: 'Tư tưởng Hồ Chí Minh được tôn vinh',
     hook: 'UNESCO 1987, Đại hội VII 1991.',
     events: [

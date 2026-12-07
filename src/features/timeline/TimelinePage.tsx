@@ -1,4 +1,4 @@
-import { CalendarHeart, Eye, EyeOff, Flame, Lightbulb, MapPin, PlayCircle, Timer } from 'lucide-react'
+import { CalendarHeart, CalendarRange, Eye, EyeOff, Flame, Lightbulb, ListChecks, MapPin, PlayCircle, Timer } from 'lucide-react'
 import { useState } from 'react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
 import { QUESTIONS, TEACHER_QUESTIONS } from '../../data/catalog'
@@ -8,11 +8,21 @@ import { SectionHeading } from '../../design/components/SectionHeading'
 import { cn } from '../../lib/cn'
 import { href } from '../../lib/router'
 import { DATE_PAIRS, PERIODS, type TimelineEvent, type TimelinePeriod } from './events'
+import { RevealButton } from './RevealButton'
+import { QuestionReview } from './QuestionReview'
+import { QUESTION_SECTIONS, QUESTION_TOTAL, questionSectionId } from './reviewData'
 import { OFTEN_ASKED, countYearMentions } from './yearCounts'
 
 const YEAR_COUNTS = countYearMentions([...QUESTIONS, ...TEACHER_QUESTIONS])
 const EVENT_TOTAL = PERIODS.reduce((n, p) => n + p.events.length, 0)
 const TOP_YEARS = [...YEAR_COUNTS.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8)
+
+type Tab = 'events' | 'questions'
+
+const TABS: { id: Tab; label: string }[] = [
+  { id: 'events', label: 'Dòng sự kiện' },
+  { id: 'questions', label: `Ôn câu hỏi (${QUESTION_TOTAL})` },
+]
 
 type View = 'all' | 'hide-year' | 'hide-event'
 
@@ -22,20 +32,13 @@ const VIEWS: { id: View; label: string }[] = [
   { id: 'hide-event', label: 'Che sự kiện' },
 ]
 
-const eventKey = (period: TimelinePeriod, index: number) => `${period.id}:${index}`
-
-function Hidden({ label, onReveal }: { label: string; onReveal: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onReveal}
-      aria-label={label}
-      className="inline-flex h-8 items-center gap-1.5 rounded-md border border-dashed border-line-strong px-2.5 text-sm font-medium whitespace-nowrap text-ink-muted transition-colors hover:bg-surface-soft hover:text-ink [&_svg]:size-4"
-    >
-      <EyeOff aria-hidden="true" /> Lật xem
-    </button>
+const pillClass = (active: boolean) =>
+  cn(
+    'inline-flex h-10 items-center gap-1.5 rounded-md px-3.5 font-display text-sm font-medium transition-colors [&_svg]:size-4',
+    active ? 'bg-ink text-canvas' : 'border border-line-strong bg-surface text-ink hover:bg-surface-soft',
   )
-}
+
+const eventKey = (period: TimelinePeriod, index: number) => `${period.id}:${index}`
 
 function AskedBadge({ year }: { year: number }) {
   const count = YEAR_COUNTS.get(year) ?? 0
@@ -60,7 +63,7 @@ function EventRow({ event, hideYear, hideEvent, onReveal }: { event: TimelineEve
     <li className="relative grid grid-cols-[92px_minmax(0,1fr)] gap-x-5 pb-5 last:pb-0 sm:grid-cols-[124px_minmax(0,1fr)]">
       <div className="pt-0.5 text-right">
         {hideYear ? (
-          <Hidden label={`Xem thời gian của mốc: ${event.text}`} onReveal={onReveal} />
+          <RevealButton label={`Xem thời gian của mốc: ${event.text}`} onReveal={onReveal} />
         ) : (
           <span className="font-display text-[15px] leading-snug font-semibold tabular-nums sm:text-base">{event.when}</span>
         )}
@@ -68,7 +71,7 @@ function EventRow({ event, hideYear, hideEvent, onReveal }: { event: TimelineEve
       <div className="relative border-l-2 border-line pl-5">
         <span aria-hidden="true" className="absolute top-1.5 -left-[7px] size-3 rounded-full border-2 border-surface bg-accent-ink" />
         {hideEvent ? (
-          <Hidden label={`Xem sự kiện năm ${event.when}`} onReveal={onReveal} />
+          <RevealButton label={`Xem sự kiện năm ${event.when}`} onReveal={onReveal} />
         ) : (
           <>
             <p className="text-[15px] leading-relaxed">{event.text}</p>
@@ -179,49 +182,85 @@ function TimelineAside() {
   )
 }
 
-/** "Mốc thời gian": the dates the exams ask about, by period, with a hide-and-reveal self test. */
+/** "Mốc thời gian": the dates the exams ask about, by period, with a hide-and-reveal self test, and every dated bank question in time order. */
 export function TimelinePage() {
+  const [tab, setTab] = useState<Tab>('events')
   const [view, setView] = useState<View>('all')
+  const [hideAnswers, setHideAnswers] = useState(false)
   const [revealed, setRevealed] = useState<Set<string>>(() => new Set())
-  const testing = view !== 'all'
+  const onQuestions = tab === 'questions'
+  const testing = onQuestions ? hideAnswers : view !== 'all'
+  const revealTotal = onQuestions ? QUESTION_TOTAL : EVENT_TOTAL
 
+  const switchTab = (next: Tab) => {
+    setTab(next)
+    setRevealed(new Set())
+  }
   const choose = (next: View) => {
     setView(next)
     setRevealed(new Set())
   }
+  const chooseHide = (next: boolean) => {
+    setHideAnswers(next)
+    setRevealed(new Set())
+  }
   const reveal = (key: string) => setRevealed((prev) => new Set(prev).add(key))
-  const jump = (id: string) => document.getElementById(`moc-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+
+  const sections = onQuestions
+    ? QUESTION_SECTIONS.map((sec) => ({ target: questionSectionId(sec.id), label: sec.label }))
+    : PERIODS.map((p) => ({ target: `moc-${p.id}`, label: p.range }))
 
   return (
     <PageLayout crumbs={[{ label: 'HCM202', href: href('/') }, { label: 'Mốc thời gian' }]} aside={<TimelineAside />} asideLabel="Mẹo nhớ và luyện tập">
-      <PageTitle lead="Các mốc đề hay hỏi, xếp theo 5 giai đoạn hình thành tư tưởng Hồ Chí Minh. Học khung giai đoạn trước, rồi che năm hoặc che sự kiện để tự kiểm tra.">
+      <PageTitle lead="Các mốc đề hay hỏi, xếp theo 5 giai đoạn hình thành tư tưởng Hồ Chí Minh. Học khung giai đoạn trước, rồi che năm hoặc che sự kiện để tự kiểm tra. Tab Ôn câu hỏi gom mọi câu có mốc thời gian trong ngân hàng đề, xếp theo đúng trình tự.">
         Mốc thời gian
       </PageTitle>
+
+      <div role="group" aria-label="Nội dung" className="mb-4 inline-flex rounded-lg bg-surface-soft p-1">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            aria-pressed={tab === t.id}
+            onClick={() => switchTab(t.id)}
+            className={cn(
+              'inline-flex h-10 items-center gap-2 rounded-md px-4 font-display text-[15px] font-semibold tabular-nums transition-colors [&_svg]:size-4',
+              tab === t.id ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted hover:text-ink',
+            )}
+          >
+            {t.id === 'events' ? <CalendarRange aria-hidden="true" /> : <ListChecks aria-hidden="true" />}
+            {t.label}
+          </button>
+        ))}
+      </div>
 
       {/* sticky only where there is room for it; on phones it would cover a quarter of the screen */}
       <div className="mb-5 space-y-3 md:sticky md:top-0 md:z-10 md:-mx-8 md:bg-canvas/95 md:px-8 md:py-3 md:backdrop-blur">
         <div className="flex flex-wrap items-center gap-2">
           <div role="group" aria-label="Cách xem" className="flex flex-wrap gap-2">
-            {VIEWS.map((v) => (
-              <button
-                key={v.id}
-                type="button"
-                aria-pressed={view === v.id}
-                onClick={() => choose(v.id)}
-                className={cn(
-                  'inline-flex h-10 items-center gap-1.5 rounded-md px-3.5 font-display text-sm font-medium transition-colors [&_svg]:size-4',
-                  view === v.id ? 'bg-ink text-canvas' : 'border border-line-strong bg-surface text-ink hover:bg-surface-soft',
-                )}
-              >
-                {v.id === 'all' ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}
-                {v.label}
-              </button>
-            ))}
+            {onQuestions ? (
+              <>
+                <button type="button" aria-pressed={!hideAnswers} onClick={() => chooseHide(false)} className={pillClass(!hideAnswers)}>
+                  <Eye aria-hidden="true" /> Hiện đáp án
+                </button>
+                <button type="button" aria-pressed={hideAnswers} onClick={() => chooseHide(true)} className={pillClass(hideAnswers)}>
+                  <EyeOff aria-hidden="true" /> Che đáp án
+                </button>
+              </>
+            ) : (
+              VIEWS.map((v) => (
+                <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => choose(v.id)} className={pillClass(view === v.id)}>
+                  {v.id === 'all' ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}
+                  {v.label}
+                </button>
+              ))
+            )}
           </div>
           {testing && (
             <>
               <span className="ml-1 text-sm text-ink-muted tabular-nums" aria-live="polite">
-                Đã lật {revealed.size}/{EVENT_TOTAL}
+                Đã lật {revealed.size}/{revealTotal}
               </span>
               <Button variant="ghost" size="sm" onClick={() => setRevealed(new Set())} disabled={revealed.size === 0}>
                 Che lại hết
@@ -230,14 +269,14 @@ export function TimelinePage() {
           )}
         </div>
         <nav aria-label="Giai đoạn" className="flex gap-2 overflow-x-auto pb-0.5">
-          {PERIODS.map((p) => (
+          {sections.map((sec) => (
             <button
-              key={p.id}
+              key={sec.target}
               type="button"
-              onClick={() => jump(p.id)}
+              onClick={() => jump(sec.target)}
               className="h-8 shrink-0 rounded-full bg-surface-soft px-3 text-sm font-medium tabular-nums text-ink-muted transition-colors hover:text-ink"
             >
-              {p.range}
+              {sec.label}
             </button>
           ))}
         </nav>
@@ -245,17 +284,23 @@ export function TimelinePage() {
 
       {testing && (
         <p className="mb-5 rounded-md bg-surface-soft px-4 py-3 text-[15px]">
-          {view === 'hide-year'
-            ? 'Đọc sự kiện, tự nhớ ra thời gian rồi bấm để kiểm tra.'
-            : 'Nhìn thời gian, tự kể ra sự kiện rồi bấm để kiểm tra.'}
+          {onQuestions
+            ? 'Đọc câu hỏi theo thứ tự thời gian, tự trả lời rồi bấm để kiểm tra.'
+            : view === 'hide-year'
+              ? 'Đọc sự kiện, tự nhớ ra thời gian rồi bấm để kiểm tra.'
+              : 'Nhìn thời gian, tự kể ra sự kiện rồi bấm để kiểm tra.'}
         </p>
       )}
 
-      <div className="space-y-5">
-        {PERIODS.map((period) => (
-          <PeriodSection key={period.id} period={period} view={view} revealed={revealed} reveal={reveal} />
-        ))}
-      </div>
+      {onQuestions ? (
+        <QuestionReview hideAnswers={hideAnswers} revealed={revealed} reveal={reveal} />
+      ) : (
+        <div className="space-y-5">
+          {PERIODS.map((period) => (
+            <PeriodSection key={period.id} period={period} view={view} revealed={revealed} reveal={reveal} />
+          ))}
+        </div>
+      )}
     </PageLayout>
   )
 }
