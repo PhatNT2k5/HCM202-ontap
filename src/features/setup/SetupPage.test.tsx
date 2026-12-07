@@ -50,7 +50,7 @@ describe('PT setup', () => {
     render(<SetupPage params={new URLSearchParams('mode=mock&kind=pt')} />)
     fireEvent.click(screen.getByRole('button', { name: /Trúc Xanh/ }))
     fireEvent.click(screen.getByRole('button', { name: 'Bắt đầu thi PT' }))
-    expect(window.location.hash).toBe('#/quiz?mode=mock&exam=pt&sets=thay-1%2Cthay-2%2Cthay-3%2Cthay-4%2Cthay-5&n=20&min=20')
+    expect(window.location.hash).toBe('#/quiz?mode=mock&exam=pt&sets=thay-1%2Cthay-2%2Cthay-3%2Cthay-4%2Cthay-5%2Cthay-7&n=20&min=20')
   })
 })
 

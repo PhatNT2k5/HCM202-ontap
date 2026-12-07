@@ -337,6 +337,78 @@
     "thay6-49",
     "thay6-50"
    ]
+  },
+  {
+   "id": "thay-7",
+   "title": "Ghép Hình Đoàn Kết",
+   "subtitle": "Chương V: đại đoàn kết toàn dân tộc và đoàn kết quốc tế (trò chơi không kèm giải thích, bỏ phần đuổi hình bắt chữ)",
+   "questionIds": [
+    "thay7-01",
+    "thay7-02",
+    "thay7-03",
+    "thay7-04",
+    "thay7-05",
+    "thay7-06",
+    "thay7-07",
+    "thay7-08",
+    "thay7-09",
+    "thay7-10",
+    "thay7-11",
+    "thay7-12",
+    "thay7-13",
+    "thay7-14",
+    "thay7-15",
+    "thay7-16",
+    "thay7-17",
+    "thay7-18",
+    "thay7-19",
+    "thay7-20",
+    "thay7-21",
+    "thay7-22",
+    "thay7-23",
+    "thay7-24",
+    "thay7-25",
+    "thay7-26",
+    "thay7-27",
+    "thay7-28",
+    "thay7-29",
+    "thay7-30",
+    "thay7-31",
+    "thay7-32",
+    "thay7-33",
+    "thay7-34",
+    "thay7-35",
+    "thay7-36",
+    "thay7-37",
+    "thay7-38",
+    "thay7-39",
+    "thay7-40",
+    "thay7-41",
+    "thay7-42",
+    "thay7-43",
+    "thay7-44",
+    "thay7-45",
+    "thay7-46",
+    "thay7-47",
+    "thay7-48",
+    "thay7-49",
+    "thay7-50",
+    "thay7-51",
+    "thay7-52",
+    "thay7-53",
+    "thay7-54",
+    "thay7-55",
+    "thay7-56",
+    "thay7-57",
+    "thay7-58",
+    "thay7-59",
+    "thay7-60",
+    "thay7-61",
+    "thay7-62",
+    "thay7-63",
+    "thay7-64",
+    "thay7-65"
+   ]
   }
  ],
  "questions": [
@@ -6549,6 +6621,1371 @@
    },
    "answer": [
     "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-01",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Theo Hồ Chí Minh, đại đoàn kết toàn dân tộc được xác định là:",
+   "options": {
+    "A": "Một sách lược trong đấu tranh.",
+    "B": "Một chiến lược lâu dài, nhất quán.",
+    "C": "Một phương thức đối phó kẻ thù.",
+    "D": "Một thủ đoạn chính trị nhất thời."
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-02",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Lực lượng làm nền tảng cho khối đại đoàn kết toàn dân tộc là:",
+   "options": {
+    "A": "Các dân tộc ít người và các tôn giáo.",
+    "B": "Những người Việt Nam yêu nước.",
+    "C": "Giai cấp tư sản và tầng lớp trí thức.",
+    "D": "Công nhân, nông dân và trí thức."
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-03",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Hình thức tổ chức của khối đại đoàn kết toàn dân tộc là:",
+   "options": {
+    "A": "Quân đội nhân dân Việt Nam.",
+    "B": "Đảng Cộng sản Việt Nam.",
+    "C": "Hệ thống chính quyền các cấp.",
+    "D": "Mặt trận dân tộc thống nhất."
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-04",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Hồ Chí Minh tóm gọn mục đích Đảng Lao động Việt Nam (1951) là:",
+   "options": {
+    "A": "Đoàn kết toàn dân, phụng sự Tổ quốc.",
+    "B": "Độc lập dân tộc, chủ nghĩa xã hội.",
+    "C": "Kháng chiến tất thắng, kiến quốc tất thành.",
+    "D": "Vì nước vì dân, tận trung tận hiếu."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-05",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Khẩu hiệu chiến lược nổi tiếng của Hồ Chí Minh về đoàn kết là:",
+   "options": {
+    "A": "Làm bạn với tất cả các nước dân chủ.",
+    "B": "Không có gì quý hơn độc lập tự do.",
+    "C": "Đoàn kết, đoàn kết, đại đoàn kết.",
+    "D": "Tự lực cánh sinh, dựa vào sức mình."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-06",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Tại sao đại đoàn kết toàn dân tộc là yêu cầu khách quan của quần chúng?",
+   "options": {
+    "A": "Vì nếu không đoàn kết họ sẽ thất bại khi tự giải phóng.",
+    "B": "Vì đây là điều kiện để nhận được viện trợ quốc tế.",
+    "C": "Vì đây là phương thức duy nhất để xây dựng Đảng.",
+    "D": "Vì đây là chủ trương riêng của Đảng Cộng sản."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-07",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Khái niệm \"Nhân dân\" trong tư tưởng Hồ Chí Minh được hiểu là:",
+   "options": {
+    "A": "Chỉ tập hợp những người theo lý tưởng cộng sản.",
+    "B": "Chỉ bao gồm các giai cấp lao động sản xuất vật chất.",
+    "C": "Những người tham gia vào Mặt trận Việt Minh.",
+    "D": "Bao gồm mọi người dân nước Việt, không phân biệt."
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-08",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Trong xây dựng đại đoàn kết, việc \"đứng vững trên lập trường giai cấp công nhân\" nhằm:",
+   "options": {
+    "A": "Loại bỏ các giai cấp bóc lột ra khỏi khối đoàn kết.",
+    "B": "Giải quyết hài hòa mối quan hệ giai cấp và dân tộc.",
+    "C": "Ưu tiên quyền lợi tuyệt đối cho giai cấp công nhân.",
+    "D": "Hạn chế sự tham gia của tầng lớp tư sản dân tộc."
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-09",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Yếu tố nào được coi là \"hạt nhân\" để củng cố đoàn kết ngoài xã hội?",
+   "options": {
+    "A": "Sự nhất trí của các thành viên trong Mặt trận.",
+    "B": "Sức mạnh tổng hợp của lực lượng vũ trang.",
+    "C": "Sự đoàn kết và thống nhất trong nội bộ Đảng.",
+    "D": "Sự đồng tình ủng hộ của phe xã hội chủ nghĩa."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-10",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Điều kiện để lấy lợi ích chung làm điểm quy tụ khối đại đoàn kết là:",
+   "options": {
+    "A": "Tôn trọng các lợi ích khác biệt nhưng chính đáng.",
+    "B": "Tuyệt đối không chấp nhận các lợi ích riêng biệt.",
+    "C": "Yêu cầu mọi thành viên từ bỏ hoàn toàn tư hữu.",
+    "D": "Chỉ tập trung vào các mục tiêu kinh tế ngắn hạn."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-11",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Hình ảnh \"bàn tay có ngón ngắn ngón dài\" của Hồ Chí Minh nhấn mạnh:",
+   "options": {
+    "A": "Sự phân chia giai cấp tất yếu trong xã hội.",
+    "B": "Sự cần thiết của việc áp đặt kỷ luật nghiêm ngặt.",
+    "C": "Lòng khoan dung trân trọng phần thiện ở mỗi người.",
+    "D": "Sự khác biệt không thể dung hòa giữa các tầng lớp."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-12",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Theo Hồ Chí Minh, niềm tin vào nhân dân có nguồn gốc từ:",
+   "options": {
+    "A": "Sự chỉ đạo máy móc từ Quốc tế Cộng sản.",
+    "B": "Nguyên lý Cách mạng là sự nghiệp của quần chúng.",
+    "C": "Việc thực hiện quyền làm chủ của giai cấp tư sản.",
+    "D": "Nhu cầu kêu gọi vốn đầu tư từ người dân."
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-13",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Mục tiêu xuyên suốt của các tên gọi Mặt trận dân tộc thống nhất là:",
+   "options": {
+    "A": "Xây dựng nền kinh tế thị trường tư bản chủ nghĩa.",
+    "B": "Đưa Việt Nam trở thành cường quốc quân sự.",
+    "C": "Vì độc lập, thống nhất và tự do, hạnh phúc.",
+    "D": "Thành lập chính quyền của giai cấp công nhân."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-14",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Nguyên tắc Hiệp thương dân chủ trong hoạt động của Mặt trận nghĩa là:",
+   "options": {
+    "A": "Bàn bạc công khai để nhất trí, loại bỏ sự áp đặt.",
+    "B": "Chỉ thảo luận những vấn đề mà Đảng đã phê duyệt.",
+    "C": "Cấp trên ra lệnh và các thành viên cấp dưới phục tùng.",
+    "D": "Thiểu số phục tùng đa số theo nguyên tắc máy móc."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-15",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Phương châm \"Cầu đồng tồn dị\" trong khối đại đoàn kết được hiểu là:",
+   "options": {
+    "A": "Chỉ đoàn kết với những người có chung quan điểm.",
+    "B": "Chấp nhận mọi sự khác biệt kể cả trái lợi ích dân tộc.",
+    "C": "Yêu cầu xóa bỏ mọi tôn giáo để thống nhất tư tưởng.",
+    "D": "Lấy cái chung để hạn chế cái riêng, cái khác biệt."
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-16",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "\"Đoàn kết thực sự\" theo tư tưởng Hồ Chí Minh bao gồm nội dung:",
+   "options": {
+    "A": "Luôn thỏa hiệp để giữ gìn sự hòa bình hình thức.",
+    "B": "Chỉ phê bình những người không thuộc phe cánh mình.",
+    "C": "Tuyệt đối không được nêu ra những điểm sai sót.",
+    "D": "Vừa đoàn kết vừa đấu tranh, học tập cái tốt của nhau."
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-17",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Bản chất của công tác \"Dân vận\" trong xây dựng khối đoàn kết là:",
+   "options": {
+    "A": "Chỉ đơn thuần là việc thực hiện các thủ tục hành chính.",
+    "B": "Vận động, giáo dục để dân hiểu rõ quyền và nghĩa vụ.",
+    "C": "Cung cấp lợi ích vật chất trực tiếp để thu hút quần chúng.",
+    "D": "Dùng quyền lực nhà nước để ép dân tham gia cách mạng."
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-18",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Vai trò của các đoàn thể quần chúng đối với Đảng và Nhân dân là:",
+   "options": {
+    "A": "Kiểm soát tư tưởng của mọi thành viên trong xã hội.",
+    "B": "Thay thế hoàn toàn vai trò quản lý của Nhà nước.",
+    "C": "Sợi dây gắn kết mật thiết giữa Đảng với nhân dân.",
+    "D": "Tổ chức thực hiện các hoạt động kinh doanh sinh lời."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-19",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Đoàn kết quốc tế theo Hồ Chí Minh nhằm kết hợp:",
+   "options": {
+    "A": "Sức mạnh quân sự nội bộ với vũ khí nước ngoài.",
+    "B": "Văn hóa truyền thống với văn minh các nước lớn.",
+    "C": "Sức mạnh dân tộc với sức mạnh trào lưu thời đại.",
+    "D": "Kinh tế trong nước với nguồn vốn đầu tư quốc tế."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-20",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Sức mạnh dân tộc theo tư tưởng Hồ Chí Minh trước hết là:",
+   "options": {
+    "A": "Quy mô dân số đông và trình độ học vấn rất cao.",
+    "B": "Vị trí địa chính trị quan trọng trên bản đồ thế giới.",
+    "C": "Chủ nghĩa yêu nước và ý thức tự lực tự cường.",
+    "D": "Sự giàu có về tài nguyên và khoáng sản quốc gia."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-21",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Sức mạnh thời đại trong đoàn kết quốc tế gắn liền với:",
+   "options": {
+    "A": "Sự phát triển vượt bậc của khoa học kỹ thuật số.",
+    "B": "Sự giàu có của các tập đoàn kinh tế đa quốc gia.",
+    "C": "Ảnh hưởng chính trị của các cường quốc tư bản.",
+    "D": "Phong trào cách mạng thế giới và chủ nghĩa Mác."
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-22",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Mối quan hệ giữa đoàn kết dân tộc và đoàn kết quốc tế là:",
+   "options": {
+    "A": "Hai yếu tố này hoàn toàn độc lập và tách biệt nhau.",
+    "B": "Đoàn kết quốc tế quan trọng hơn đoàn kết dân tộc.",
+    "C": "Đoàn kết quốc tế là tiền đề bắt buộc để có dân tộc.",
+    "D": "Đại đoàn kết dân tộc là cơ sở cho đoàn kết quốc tế."
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-23",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Theo Hồ Chí Minh, chủ nghĩa yêu nước chân chính phải gắn liền với:",
+   "options": {
+    "A": "Chủ nghĩa vị kỷ dân tộc để ưu tiên lợi ích mình.",
+    "B": "Chủ nghĩa quốc tế vô sản trong sáng, cao cả.",
+    "C": "Chủ nghĩa dân tộc hẹp hòi, biệt lập quốc gia.",
+    "D": "Chủ nghĩa sôvanh nước lớn để gây tầm ảnh hưởng."
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-24",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Tại sao các đảng cộng sản phải chống chủ nghĩa vị kỷ dân tộc?",
+   "options": {
+    "A": "Vì nó ngăn cản việc thành lập các liên minh quân sự.",
+    "B": "Vì nó trái với quy luật cung cầu của thị trường.",
+    "C": "Vì nó làm suy yếu sức mạnh đoàn kết thế giới.",
+    "D": "Vì nó gây lãng phí nguồn lực kinh tế của quốc gia."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-25",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Lực lượng đoàn kết quốc tế bao gồm các thành phần:",
+   "options": {
+    "A": "Các cường quốc có khả năng viện trợ quân sự lớn.",
+    "B": "Chỉ gồm các nước đang theo chế độ xã hội chủ nghĩa.",
+    "C": "Tất cả các tổ chức kinh tế và tài chính trên thế giới.",
+    "D": "Phong trào cộng sản, giải phóng dân tộc và hòa bình."
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-26",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Ý tưởng \"Mặt trận thống nhất chính quốc và thuộc địa\" (1924) nhằm:",
+   "options": {
+    "A": "Chống chủ nghĩa đế quốc trên quy mô toàn cầu.",
+    "B": "Thành lập một chính phủ chung cho nhiều dân tộc.",
+    "C": "Hợp nhất hai nền văn hóa Đông – Tây làm một.",
+    "D": "Xây dựng một liên minh kinh tế thương mại tự do."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-27",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Hệ thống \"Bốn tầng mặt trận\" trong tư tưởng Hồ Chí Minh là:",
+   "options": {
+    "A": "Các giai đoạn phát triển của lực lượng quân đội.",
+    "B": "Sự phát triển rực rỡ của tư tưởng đại đoàn kết.",
+    "C": "Sự phân cấp quản lý từ trung ương đến địa phương.",
+    "D": "Các cấp bậc đào tạo cán bộ trong hệ thống Đảng."
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-28",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Nguyên tắc \"Có lý, có tình\" trong đoàn kết quốc tế nghĩa là:",
+   "options": {
+    "A": "Luôn chấp nhận yêu cầu của các nước lớn hơn mình.",
+    "B": "Chỉ quan tâm đến lợi ích kinh tế mà bỏ qua lý tưởng.",
+    "C": "Thống nhất trên nền tảng Mác – Lênin và nhân ái.",
+    "D": "Dùng tình cảm cá nhân để giải quyết xung đột bang giao."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-29",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Chính sách đối ngoại của nước Việt Nam sau năm 1945 là:",
+   "options": {
+    "A": "Làm bạn với tất cả các nước dân chủ, không thù oán.",
+    "B": "Chỉ làm bạn với các nước xã hội chủ nghĩa anh em.",
+    "C": "Đóng cửa để tự lực cánh sinh bảo vệ nền độc lập.",
+    "D": "Tuyệt đối không quan hệ với các nước tư bản chủ nghĩa."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-30",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Quan điểm \"Một dân tộc không tự lực cánh sinh...\" nhấn mạnh:",
+   "options": {
+    "A": "Nội lực là nhân tố quyết định, ngoại lực là quan trọng.",
+    "B": "Sức mạnh quân sự là yếu tố duy nhất để có độc lập.",
+    "C": "Việc từ chối mọi sự giúp đỡ từ phía bạn bè quốc tế.",
+    "D": "Dân tộc nhỏ phải tự đấu tranh mà không cần liên minh."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-31",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Hình ảnh ví von \"Chiêng\" và \"Tiếng\" của Hồ Chí Minh nói về:",
+   "options": {
+    "A": "Sự kết hợp giữa đấu tranh chính trị và quân sự.",
+    "B": "Mối quan hệ giữa lý luận cách mạng và thực tiễn.",
+    "C": "Mối quan hệ giữa thực lực và hoạt động ngoại giao.",
+    "D": "Sự gắn kết giữa giai cấp công nhân và nông dân."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-32",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Nghị quyết 07/NQ-TW (1993) của Bộ Chính trị khóa VII có ý nghĩa:",
+   "options": {
+    "A": "Hạn chế quyền hạn của Mặt trận dân tộc thống nhất.",
+    "B": "Phản ánh tập trung nhất sự kế thừa tư tưởng đoàn kết.",
+    "C": "Chỉ tập trung vào việc phát triển kinh tế vùng sâu.",
+    "D": "Thay thế hoàn toàn tư tưởng đoàn kết của Hồ Chí Minh."
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-33",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "\"Điểm tương đồng\" để tăng cường đại đoàn kết dân tộc hiện nay là:",
+   "options": {
+    "A": "Mục tiêu dân giàu, nước mạnh, công bằng, văn minh.",
+    "B": "Việc xóa bỏ hoàn toàn các tôn giáo trong xã hội.",
+    "C": "Chỉ tập trung phát triển công nghiệp nặng và quân sự.",
+    "D": "Mọi người dân đều phải tham gia vào tổ chức Đảng."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-34",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Vai trò của Đảng Cộng sản đối với Mặt trận dân tộc thống nhất là:",
+   "options": {
+    "A": "Vừa là thành viên, vừa là lực lượng lãnh đạo.",
+    "B": "Chỉ tham gia khi có các sự kiện đối ngoại quan trọng.",
+    "C": "Là tổ chức cấp dưới thực hiện chỉ thị của Mặt trận.",
+    "D": "Là người đứng ngoài để giám sát và ra mệnh lệnh."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-35",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Để nâng cao hiệu quả hợp tác quốc tế hiện nay, cần quán triệt:",
+   "options": {
+    "A": "Chỉ hội nhập về kinh tế mà không quan tâm đến chính trị.",
+    "B": "Luôn ưu tiên lợi ích của các đối tác lớn hơn quốc gia.",
+    "C": "Độc lập tự chủ kết hợp sức mạnh dân tộc và thời đại.",
+    "D": "Chờ đợi sự giúp đỡ của nước ngoài rồi mới hành động."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-36",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Tại sao đại đoàn kết là chiến lược lâu dài suốt cả hai giai đoạn cách mạng?",
+   "options": {
+    "A": "Vì Đảng chưa đủ mạnh để tự thực hiện các nhiệm vụ.",
+    "B": "Vì đây là vấn đề mang tính sống còn của dân tộc.",
+    "C": "Vì đây là yêu cầu bắt buộc của Hiến pháp nhà nước.",
+    "D": "Vì để thu hút sự chú ý của các phương tiện truyền thông."
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-37",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "\"Ta\" trong chủ thể khối đại đoàn kết (theo Hồ Chí Minh) bao gồm:",
+   "options": {
+    "A": "Chỉ những người lãnh đạo cao cấp trong hệ thống Đảng.",
+    "B": "Những quốc gia đang hỗ trợ Việt Nam đánh đuổi ngoại xâm.",
+    "C": "Đảng Cộng sản Việt Nam và mọi người dân Việt Nam.",
+    "D": "Các tổ chức quốc tế bảo vệ quyền con người trên thế giới."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-38",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Ý nghĩa của việc tôn trọng lợi ích khác biệt chính đáng là để:",
+   "options": {
+    "A": "Khuyến khích sự phân hóa giàu nghèo trong xã hội.",
+    "B": "Làm giảm vai trò lãnh đạo của giai cấp công nhân.",
+    "C": "Quy tụ tối đa mọi lực lượng vào khối đại đoàn kết.",
+    "D": "Tạo ra sự cạnh tranh không lành mạnh giữa các tầng lớp."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-39",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Tại sao đoàn kết quốc tế là đòi hỏi khách quan của cách mạng?",
+   "options": {
+    "A": "Vì vận mệnh dân tộc không tách rời vận mệnh nhân loại.",
+    "B": "Vì Việt Nam là một nước nhỏ và không có tài nguyên.",
+    "C": "Vì đây là phương thức duy nhất để mở rộng thị trường.",
+    "D": "Vì Đảng cần có sự công nhận pháp lý từ các nước lớn."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-40",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Nhiệm vụ then chốt để thực hiện thành công đại đoàn kết hiện nay là:",
+   "options": {
+    "A": "Xây dựng Đảng trong sạch, vững mạnh làm hạt nhân.",
+    "B": "Chỉ tập trung đoàn kết với các nước láng giềng gần.",
+    "C": "Tăng cường quyền lực tuyệt đối cho các cá nhân lãnh đạo.",
+    "D": "Phát triển kinh tế quân sự lên mức hiện đại nhất."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-41",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Tại sao đại đoàn kết toàn dân tộc phải được quán triệt trong tất cả các lĩnh vực, từ đường lối đến hoạt động thực tiễn?",
+   "options": {
+    "A": "Vì đại đoàn kết là nhiệm vụ hàng đầu quyết định sự thành bại của cách mạng.",
+    "B": "Vì Đảng cần sự ủng hộ của quần chúng để duy trì quyền lực.",
+    "C": "Vì đây là yêu cầu của các tổ chức quốc tế đối với Việt Nam.",
+    "D": "Vì đây là công việc riêng của Mặt trận dân tộc thống nhất."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-42",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Khái niệm \"Nhân dân\" trong tư tưởng Hồ Chí Minh về đoàn kết được hiểu như thế nào?",
+   "options": {
+    "A": "Bao gồm mọi người dân nước Việt cụ thể và tập hợp đông đảo quần chúng, không phân biệt dân tộc, giai cấp, tôn giáo.",
+    "B": "Là những người trực tiếp cầm súng chống ngoại xâm.",
+    "C": "Chỉ bao gồm giai cấp công nhân và nông dân ở trong nước.",
+    "D": "Chỉ gồm những người theo lý tưởng cộng sản."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-43",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "\"Hạt nhân\" quyết định sự đoàn kết ngoài xã hội theo Hồ Chí Minh là yếu tố nào?",
+   "options": {
+    "A": "Sự hỗ trợ của các nước xã hội chủ nghĩa anh em.",
+    "B": "Sức mạnh của lực lượng vũ trang.",
+    "C": "Sự nghiêm minh của pháp luật nhà nước.",
+    "D": "Sự đoàn kết và thống nhất trong Đảng."
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-44",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Hồ Chí Minh ví hình ảnh \"bàn tay có ngón ngắn ngón dài nhưng đều họp lại nơi bàn tay\" để nói lên điều kiện gì trong xây dựng khối đoàn kết?",
+   "options": {
+    "A": "Phải lấy sức mạnh quyền lực để áp đặt sự thống nhất.",
+    "B": "Phải có lòng khoan dung, độ lượng, trân trọng phần thiện dù nhỏ nhất ở mỗi người.",
+    "C": "Phải có sự phân biệt đối xử giữa các tầng lớp.",
+    "D": "Phải bắt buộc mọi người có suy nghĩ giống hệt nhau."
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-45",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Theo giáo trình, nguyên tắc \"Hiệp thương dân chủ\" trong hoạt động của Mặt trận được hiểu là:",
+   "options": {
+    "A": "Đảng ra chỉ thị và các thành viên khác phải tuyệt đối tuân theo.",
+    "B": "Mọi vấn đề được bàn bạc công khai, đi đến nhất trí, loại bỏ sự áp đặt hoặc dân chủ hình thức.",
+    "C": "Việc thiểu số phải phục tùng đa số một cách máy móc.",
+    "D": "Các thành viên tự do hành động theo lợi ích riêng của tổ chức mình."
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-46",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Phương châm \"Cầu đồng tồn dị\" trong xây dựng khối đại đoàn kết có ý nghĩa là gì?",
+   "options": {
+    "A": "Lấy cái chung làm điểm tương đồng để hạn chế cái riêng, cái khác biệt.",
+    "B": "Yêu cầu các thành viên phải từ bỏ hoàn toàn lợi ích riêng.",
+    "C": "Chấp nhận mọi sự khác biệt kể cả những điều trái với lợi ích dân tộc.",
+    "D": "Đoàn kết với những người có cùng tôn giáo và giai cấp."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-47",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Theo Hồ Chí Minh, \"Dân vận\" là gì trong phương thức xây dựng khối đại đoàn kết?",
+   "options": {
+    "A": "Vận động, giáo dục, tuyên truyền để quần chúng hiểu rõ quyền lợi và nghĩa vụ, tự giác phấn đấu cho cách mạng.",
+    "B": "Ép buộc quần chúng tham gia các tổ chức đoàn thể.",
+    "C": "Cung cấp lợi ích vật chất để quần chúng theo Đảng.",
+    "D": "Chỉ đơn thuần là việc kêu gọi quần chúng đi bỏ phiếu."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-48",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Tại sao liên minh công - nông - trí thức được coi là nền tảng của Mặt trận dân tộc thống nhất?",
+   "options": {
+    "A": "Vì họ là những người trực tiếp sản xuất tài phú, đông đảo nhất và bị áp bức nặng nề nhất.",
+    "B": "Vì đây là những người có trình độ văn hóa cao nhất xã hội.",
+    "C": "Vì họ có khả năng tài chính lớn nhất để đóng góp cho cách mạng.",
+    "D": "Vì đây là yêu cầu bắt buộc từ Quốc tế Cộng sản."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-49",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Sức mạnh thời đại trong tư tưởng đoàn kết quốc tế của Hồ Chí Minh bao gồm yếu tố chủ chốt nào?",
+   "options": {
+    "A": "Sức mạnh quân sự của các cường quốc tư bản.",
+    "B": "Sự giàu có của các tập đoàn kinh tế đa quốc gia.",
+    "C": "Sự phát triển của khoa học công nghệ hiện đại.",
+    "D": "Sức mạnh của phong trào cách mạng thế giới và chủ nghĩa Mác - Lênin."
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-50",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Theo Hồ Chí Minh, thực hiện đoàn kết quốc tế nhằm kết hợp:",
+   "options": {
+    "A": "Sức mạnh dân tộc với sức mạnh thời đại.",
+    "B": "Quyền lợi giai cấp với quyền lợi cá nhân.",
+    "C": "Truyền thống dân tộc với văn hóa phương Tây.",
+    "D": "Sức mạnh quân sự với sức mạnh ngoại giao."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-51",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Luận điểm \"Đoàn kết, đoàn kết, đại đoàn kết / Thành công, thành công, đại thành công\" khẳng định mối liên hệ gì?",
+   "options": {
+    "A": "Đoàn kết là nguyên nhân, sức mạnh then chốt dẫn đến thắng lợi cuối cùng của cách mạng.",
+    "B": "Đoàn kết là hệ quả tất yếu của sự thành công.",
+    "C": "Chỉ cần có thành công thì tự nhiên sẽ có đoàn kết.",
+    "D": "Thành công càng lớn thì đoàn kết càng bị rạn nứt."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-52",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Phân tích mối quan hệ giữa đoàn kết trong Đảng và đoàn kết toàn dân tộc:",
+   "options": {
+    "A": "Đoàn kết toàn dân tộc là tiền đề bắt buộc phải có trước khi đoàn kết trong Đảng.",
+    "B": "Đoàn kết trong Đảng độc lập hoàn toàn với đoàn kết xã hội.",
+    "C": "Đoàn kết trong Đảng là điều kiện, là hạt nhân để xây dựng đoàn kết toàn dân tộc và đoàn kết quốc tế.",
+    "D": "Đoàn kết trong Đảng chỉ có ý nghĩa trong giai đoạn đấu tranh giành chính quyền."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-53",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Việc Hồ Chí Minh khẳng định \"Đảng không có lợi ích riêng, mà gắn liền với lợi ích toàn xã hội\" nhằm mục đích gì trong xây dựng Mặt trận?",
+   "options": {
+    "A": "Để xác lập tư cách thành viên và vai trò lãnh đạo tự nhiên, thuyết phục của Đảng đối với các lực lượng khác.",
+    "B": "Để chứng minh Đảng không cần sự đóng góp của nhân dân.",
+    "C": "Để phủ nhận vai trò của giai cấp công nhân.",
+    "D": "Để tránh việc các đảng phái khác cạnh tranh quyền lực."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-54",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Thế nào là \"Đoàn kết thực sự\" theo quan điểm của Hồ Chí Minh?",
+   "options": {
+    "A": "Là việc mọi thành viên đều phải trở thành đảng viên cộng sản.",
+    "B": "Là sự thống nhất tuyệt đối về mọi mặt đời sống cá nhân.",
+    "C": "Là mục tiêu và lập trường phải nhất trí, vừa đoàn kết vừa đấu tranh, học cái tốt và phê bình cái sai của nhau trên lập trường thân ái.",
+    "D": "Là sự thỏa hiệp, không bao giờ đấu tranh phê bình nhau."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-55",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Ý nghĩa của việc \"Lấy lợi ích chung làm điểm quy tụ\" trong điều kiện xã hội có nhiều giai cấp, tầng lớp khác nhau là gì?",
+   "options": {
+    "A": "Để che giấu những mâu thuẫn giai cấp không thể giải quyết.",
+    "B": "Để xóa bỏ hoàn toàn các lợi ích cá nhân chính đáng.",
+    "C": "Để tạo ra \"mẫu số chung\", ngọn cờ quy tụ các lực lượng có khác biệt vào mục tiêu chung vì nước, vì dân.",
+    "D": "Để thu hút sự viện trợ từ các nước tư bản chủ nghĩa."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-56",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Phân tích quan điểm của Hồ Chí Minh: \"Một dân tộc không tự lực cánh sinh... thì không xứng đáng được độc lập\". Câu này nhấn mạnh nguyên tắc nào trong đoàn kết quốc tế?",
+   "options": {
+    "A": "Đoàn kết trên cơ sở sự giúp đỡ tuyệt đối từ bên ngoài.",
+    "B": "Chỉ cần tự lực cánh sinh mà không cần đoàn kết quốc tế.",
+    "C": "Đoàn kết trên cơ sở độc lập, tự chủ; nội lực là nhân tố quyết định.",
+    "D": "Dân tộc nhỏ phải phục tùng hoàn toàn dân tộc lớn để có độc lập."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-57",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Hệ thống \"Bốn tầng mặt trận\" trong tư tưởng Hồ Chí Minh phản ánh điều gì?",
+   "options": {
+    "A": "Sự phát triển rực rỡ và quy mô rộng lớn của tư tưởng đại đoàn kết, từ dân tộc đến quốc tế.",
+    "B": "Sự lúng túng trong việc tìm kiếm đồng minh.",
+    "C": "Việc ưu tiên quan hệ ngoại giao hơn thực lực quốc gia.",
+    "D": "Sự phân hóa phức tạp của các lực lượng cách mạng."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-58",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Việc giáo dục \"Chủ nghĩa yêu nước chân chính\" gắn liền với \"Chủ nghĩa quốc tế vô sản\" nhằm chống lại khuynh hướng sai lầm nào?",
+   "options": {
+    "A": "Tinh thần độc lập, tự cường.",
+    "B": "Chủ nghĩa nhân đạo cộng sản.",
+    "C": "Chủ nghĩa vị kỷ dân tộc và chủ nghĩa sôvanh.",
+    "D": "Chủ nghĩa anh hùng cách mạng."
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-59",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Tại sao trong giai đoạn cách mạng xã hội chủ nghĩa, Hồ Chí Minh vẫn khẳng định đại đoàn kết toàn dân tộc là một chiến lược lâu dài?",
+   "options": {
+    "A": "Vì đây là yêu cầu của các nước trong phe xã hội chủ nghĩa.",
+    "B": "Vì đây là vấn đề sống còn của dân tộc, là động lực chính để vượt qua nghèo nàn, lạc hậu và xây dựng xã hội mới.",
+    "C": "Vì cần sự hỗ trợ kinh tế từ các giai cấp hữu sản.",
+    "D": "Vì Đảng chưa đủ mạnh để tự xây dựng chủ nghĩa xã hội."
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-60",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, mối quan hệ giữa nội lực dân tộc và sự đồng tình của quốc tế được diễn đạt qua hình ảnh nào?",
+   "options": {
+    "A": "Thực lực là cái chiêng, ngoại giao là cái tiếng; chiêng có to tiếng mới lớn.",
+    "B": "Hai bánh xe của một cỗ xe cách mạng.",
+    "C": "Con đỉa hai vòi bám vào chính quốc và thuộc địa.",
+    "D": "Ngôi nhà và nền móng vững chắc."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-61",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Nghị quyết 07-NQ/TW (1993) của Bộ Chính trị khóa VII có ý nghĩa gì đối với tư tưởng Hồ Chí Minh về đoàn kết?",
+   "options": {
+    "A": "Phản ánh sự kế thừa và phát triển tập trung nhất tư tưởng Hồ Chí Minh về đại đoàn kết trong sự nghiệp đổi mới.",
+    "B": "Hạn chế tầm ảnh hưởng của Mặt trận dân tộc thống nhất.",
+    "C": "Chỉ áp dụng tư tưởng Hồ Chí Minh trong lĩnh vực quân sự.",
+    "D": "Thay thế hoàn toàn tư tưởng của Hồ Chí Minh bằng tư tưởng mới."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-62",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Điểm khác biệt lớn nhất giữa đoàn kết dân tộc hiện nay với thời kỳ kháng chiến là gì?",
+   "options": {
+    "A": "Chỉ tập trung đoàn kết với các nước tư bản phát triển.",
+    "B": "Không còn liên minh công - nông làm nền tảng.",
+    "C": "Không còn cần đến sự lãnh đạo của Đảng.",
+    "D": "Sức mạnh đoàn kết để chiến thắng nghèo nàn, lạc hậu, vì mục tiêu \"dân giàu, nước mạnh, dân chủ, công bằng, văn minh\"."
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-63",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Tại sao xây dựng Đảng trong sạch, vững mạnh lại là điều kiện tiên quyết để thực hiện đại đoàn kết trong giai đoạn hiện nay?",
+   "options": {
+    "A": "Để Đảng thực sự là hạt nhân quy tụ sức mạnh, làm cho dân tin, dân theo và dẫn dắt khối đoàn kết đi đúng hướng.",
+    "B": "Để đảm bảo Đảng được nhận nhiều viện trợ quốc tế hơn.",
+    "C": "Để Đảng có thể áp đặt ý chí lên mọi tầng lớp nhân dân.",
+    "D": "Để loại bỏ hoàn toàn các đảng phái chính trị khác."
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-64",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Phân tích vai trò của \"Lòng tin vào nhân dân\" trong tư tưởng Hồ Chí Minh:",
+   "options": {
+    "A": "Chỉ cần thiết khi nhân dân đã có trình độ dân trí cao.",
+    "B": "Là nguyên tắc tối cao, vì dân là chỗ dựa vững chắc và nguồn sức mạnh vô địch quyết định thắng lợi cách mạng.",
+    "C": "Là một thủ thuật để lôi kéo nhân dân làm việc cho mình.",
+    "D": "Là sự tin tưởng mù quáng không cần sự lãnh đạo của Đảng."
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay7-65",
+   "exams": [
+    "Ghép Hình Đoàn Kết"
+   ],
+   "question": "Để nâng cao hiệu quả hợp tác quốc tế hiện nay, Việt Nam cần vận dụng bài học nào của Hồ Chí Minh?",
+   "options": {
+    "A": "Chỉ làm bạn với những nước có cùng chế độ chính trị.",
+    "B": "Nêu cao tinh thần độc lập tự chủ, tự lực tự cường, kết hợp sức mạnh dân tộc với sức mạnh thời đại.",
+    "C": "Từ bỏ độc lập, tự chủ để đổi lấy lợi ích kinh tế.",
+    "D": "Chờ đợi sự giúp đỡ của các nước lớn rồi mới hành động."
+   },
+   "answer": [
+    "B"
    ],
    "uncertain": false,
    "note": "",

@@ -75,7 +75,7 @@ describe('createSession', () => {
     const one = createSession({ mode: 'teacher', examId: 'thay-1' }, EMPTY_PROGRESS, NOW)
     expect(one?.questionIds[0]).toBe('thay1-c1-01')
     const all = createSession({ mode: 'teacher', examId: TEACHER_ALL_ID }, EMPTY_PROGRESS, NOW)
-    expect(all?.questionIds).toHaveLength(296)
+    expect(all?.questionIds).toHaveLength(361)
   })
 })
 

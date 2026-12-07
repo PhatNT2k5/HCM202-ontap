@@ -18,6 +18,8 @@ Only the named sets are (re)extracted; the other sets in the staging teacher.jso
   thay-4 = Lá Thư Từ Hương Cảng       (Chương 4, Đảng)
   thay-5 = Giải Mã Mê Cung            (Chương 4, Nhà nước; shows the textbook section as its source)
   thay-6 = Trúc Xanh                  (Chương 5, đại đoàn kết; the game has no explanations)
+  thay-7 = Ghép Hình Đoàn Kết         (Chương 5, đại đoàn kết; a Vite app, pass its JS bundle
+                                       assets/index-*.js; the picture-word rounds are skipped)
 """
 
 from __future__ import annotations
@@ -237,6 +239,42 @@ def game6(html: str, title: str) -> tuple[list[Question], dict[str, str]]:
     return questions, {}
 
 
+JS_STRING = r"\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'"
+
+
+def js_string(token: str) -> str:
+    """Decode a JS string literal ('...' or "...") as minifiers emit it."""
+    body = token[1:-1]
+    if token[0] == "'":
+        # single-quoted: bare " must be escaped for JSON, \' becomes a plain quote
+        body = re.sub(r'(?<!\\)"', r"\"", body).replace("\\'", "'")
+    return json.loads(f'"{body}"')
+
+
+def game7(bundle: str, title: str) -> tuple[list[Question], dict[str, str]]:
+    """Ghép Hình Đoàn Kết: the minified bundle holds
+    `{id:N,type:"multiple-choice",question:S,options:[S,S,S,S],correctAnswer:K,image:null}`.
+
+    Unlike the other games the correct option is at index K, not first. The
+    `type:"fill-blank"` rounds (Đuổi hình bắt chữ, a picture to name) are skipped on request.
+    """
+    item_re = re.compile(
+        rf'\{{id:(\d+),type:"multiple-choice",question:({JS_STRING}),options:\[((?:{JS_STRING}|,)*)\],'
+        r"correctAnswer:(\d+),"
+    )
+    questions: list[Question] = []
+    for m in item_re.finditer(bundle):
+        num, text, opts_src, correct = int(m[1]), js_string(m[2]), m[3], int(m[4])
+        opts = [js_string(t) for t in re.findall(JS_STRING, opts_src)]
+        if len(opts) != 4 or not 0 <= correct < 4:
+            raise ValueError(f"Ghép Hình question {num}: {len(opts)} options, answer index {correct}")
+        wrong = [o for i, o in enumerate(opts) if i != correct]
+        questions.append(make_question(f"thay7-{num:02d}", title, 5, text, opts[correct], wrong))
+    if bundle.count('type:"multiple-choice"') != len(questions):
+        raise ValueError("Ghép Hình: some multiple-choice items did not match the expected shape")
+    return questions, {}
+
+
 Extractor = Callable[[str, str], tuple[list[Question], dict[str, str]]]
 
 GAMES: list[tuple[str, str, str, Extractor]] = [
@@ -255,6 +293,12 @@ GAMES: list[tuple[str, str, str, Extractor]] = [
         "Trúc Xanh",
         "Chương V: đại đoàn kết toàn dân tộc và đoàn kết quốc tế (trò chơi không kèm giải thích)",
         game6,
+    ),
+    (
+        "thay-7",
+        "Ghép Hình Đoàn Kết",
+        "Chương V: đại đoàn kết toàn dân tộc và đoàn kết quốc tế (trò chơi không kèm giải thích, bỏ phần đuổi hình bắt chữ)",
+        game7,
     ),
 ]
 GAME_ORDER = [g[0] for g in GAMES]
