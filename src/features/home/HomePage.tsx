@@ -1,7 +1,7 @@
 import { BookOpen, FileText, Info } from 'lucide-react'
 import { useState } from 'react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
-import { EXAMS, QUESTIONS } from '../../data/catalog'
+import { EXAMS, MASTERY_QUESTIONS, QUESTIONS, TEACHER_QUESTIONS } from '../../data/catalog'
 import { ButtonLink } from '../../design/components/Button'
 import { LevelChip } from '../../design/components/LevelChip'
 import { ProgressBar } from '../../design/components/ProgressBar'
@@ -15,14 +15,14 @@ import { InsightsPanel } from './InsightsPanel'
 import { MasteryDialog } from './MasteryDialog'
 
 const TARGET = 80
-const FE_IDS = QUESTIONS.map((q) => q.id)
+const MASTERY_IDS = MASTERY_QUESTIONS.map((q) => q.id)
 
 const fmt = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 1 })
 
 function QuickStats() {
   const stats = useProgress((p) => p.stats)
   const wrong = useProgress((p) => p.wrong.length)
-  const all = coverage(FE_IDS, stats)
+  const all = coverage(MASTERY_IDS, stats)
   const rate = all.done ? Math.round((all.correct / all.done) * 100) : null
   return (
     <dl className="grid grid-cols-2 gap-3 sm:grid-cols-[1.6fr_1fr_1fr]">
@@ -32,7 +32,7 @@ function QuickStats() {
           {all.done}
           <span className="text-base font-medium text-ink-muted">/{all.total} câu</span>
         </dd>
-        <ProgressBar value={all.done} max={all.total} label="Độ phủ ngân hàng câu FE" />
+        <ProgressBar value={all.done} max={all.total} label="Độ phủ ngân hàng câu (đề FE và đề của thầy)" />
       </div>
       <div className="rounded-md bg-surface px-4 py-3">
         <dt className="text-sm text-ink-muted">Trả lời đúng</dt>
@@ -68,7 +68,7 @@ export function HomePage() {
     >
       <PageTitle
         extra={<LevelChip level={level.level} name={level.name} />}
-        lead={`${QUESTIONS.length} câu trắc nghiệm từ ${EXAMS.length} đề FE (SP24 → FA26), đã gộp câu trùng. Làm đúng nhiều, đảo càng xanh.`}
+        lead={`${QUESTIONS.length} câu từ ${EXAMS.length} đề FE (SP24 → FA26) và ${TEACHER_QUESTIONS.length} câu đề của thầy. Làm đúng nhiều, đảo càng xanh.`}
       >
         Ôn thi Tư tưởng Hồ Chí Minh
       </PageTitle>

@@ -3,7 +3,7 @@ import feJson from './bank/fe.json'
 import teacherJson from './bank/teacher.json'
 import type { Chapter, Exam, Letter, Question, TeacherSet } from './types'
 
-/** FE exam bank. Teacher questions are kept apart so FE stats, random and mock modes stay FE-only. */
+/** FE exam bank. Teacher questions are kept apart so random and FE mock modes stay FE-only; mastery counts both. */
 export const QUESTIONS = feJson as Question[]
 
 /** "Đề của thầy": questions extracted from the teacher's mini-games (scripts/extract_teacher.py). */
@@ -26,6 +26,14 @@ export const TEACHER_SET_BY_ID = new Map<string, TeacherSet>([
     },
   ],
 ])
+
+/** Every question that counts towards the mastery score and the island: FE bank plus the teacher's sets. */
+export const MASTERY_QUESTIONS: Question[] = [...QUESTIONS, ...TEACHER_QUESTIONS]
+
+/** Mastery questions of one chapter (FE and teacher). */
+export function masteryIdsOfChapter(chapter: number): string[] {
+  return MASTERY_QUESTIONS.filter((q) => q.chapter === chapter).map((q) => q.id)
+}
 
 export const QUESTION_BY_ID = new Map([...QUESTIONS, ...TEACHER_QUESTIONS].map((q) => [q.id, q]))
 

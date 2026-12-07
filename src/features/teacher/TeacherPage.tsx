@@ -92,7 +92,7 @@ export function TeacherPage() {
   return (
     <PageLayout crumbs={[{ label: 'HCM202', href: href('/') }, { label: 'Đề của thầy' }]}>
       <PageTitle
-        lead={`${TEACHER_QUESTIONS.length} câu trích từ ${TEACHER_SETS.length} trò chơi ôn tập thầy làm, kèm giải thích theo giáo trình nếu trò chơi có. Tiến độ ở đây tính riêng, không vào điểm thành thạo FE.`}
+        lead={`${TEACHER_QUESTIONS.length} câu trích từ ${TEACHER_SETS.length} trò chơi ôn tập thầy làm, kèm giải thích theo giáo trình nếu trò chơi có. Làm đúng ở đây cũng được tính vào điểm thành thạo và hòn đảo.`}
       >
         Đề của thầy
       </PageTitle>

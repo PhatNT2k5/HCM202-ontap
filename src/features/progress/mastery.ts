@@ -2,7 +2,7 @@
  * Mastery score and island level. The formulas are shown to the learner as written here
  * (see MASTERY_RULES), so keep both in step.
  *
- * Only the 518 FE questions count; teacher questions have their own progress bars.
+ * FE questions and the teacher's questions both count (see MASTERY_QUESTIONS in data/catalog).
  */
 import type { Question } from '../../data/types'
 import type { QuestionStat } from './store'
@@ -37,8 +37,8 @@ export const LEVELS: readonly LevelInfo[] = [
 /** Plain-language rules, rendered in the "Cách tính điểm" panel. */
 export const MASTERY_RULES = {
   question: `Mỗi câu: chưa làm = 0; đã làm = ${LAST_WEIGHT} × (lần gần nhất đúng ? 1 : 0) + ${RATE_WEIGHT} × (số lần đúng ÷ số lần làm).`,
-  overall: 'Điểm thành thạo = trung bình điểm của tất cả câu FE × 100 (câu chưa làm tính 0).',
-  chapter: `Điểm chương = trung bình điểm các câu FE của chương × 100. Chương đạt từ ${CHAPTER_COMPLETE} điểm là hoàn thành.`,
+  overall: 'Điểm thành thạo = trung bình điểm của tất cả câu (đề FE và đề của thầy) × 100, câu chưa làm tính 0.',
+  chapter: `Điểm chương = trung bình điểm các câu của chương (đề FE và đề của thầy) × 100. Chương đạt từ ${CHAPTER_COMPLETE} điểm là hoàn thành.`,
   level: 'Cấp đảo: 1 dưới 20 · 2 từ 20 · 3 từ 40 · 4 từ 60 · 5 từ 80.',
 } as const
 

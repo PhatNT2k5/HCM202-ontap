@@ -1,7 +1,7 @@
 import { CalendarDays, ChartColumn, ChartNoAxesCombined, History, Radar, Trash2 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
-import { CHAPTERS, EXAMS, QUESTIONS, questionsOfChapter } from '../../data/catalog'
+import { CHAPTERS, EXAMS, QUESTIONS, masteryIdsOfChapter } from '../../data/catalog'
 import { Button, ButtonLink } from '../../design/components/Button'
 import { Card } from '../../design/components/Card'
 import { Dialog } from '../../design/components/Dialog'
@@ -20,7 +20,6 @@ import { chapterPoints, dailyActivity } from './chartData'
 import { RadarChart } from './RadarChart'
 
 const FE_IDS = QUESTIONS.map((q) => q.id)
-const chapterIds = (chapter: number) => questionsOfChapter(chapter).map((q) => q.id)
 const fmt = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 1 })
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : '–')
 
@@ -50,7 +49,7 @@ export function StatsPage() {
   const all = coverage(FE_IDS, progress.stats)
   const best = bestMock(progress.sessions)
   const empty = all.done === 0 && progress.sessions.length === 0
-  const points = chapterPoints(CHAPTERS, summary.chapters, chapterIds, progress.stats)
+  const points = chapterPoints(CHAPTERS, summary.chapters, masteryIdsOfChapter, progress.stats)
   const [now] = useState(Date.now)
   const days = dailyActivity(progress.sessions, now, 14)
 
@@ -224,10 +223,7 @@ export function StatsPage() {
                 <tbody className="divide-y divide-line">
                   {CHAPTERS.map((ch) => {
                     const m = summary.chapters.find((c) => c.chapter === ch.id)
-                    const c = coverage(
-                      QUESTIONS.filter((q) => q.chapter === ch.id).map((q) => q.id),
-                      progress.stats,
-                    )
+                    const c = coverage(masteryIdsOfChapter(ch.id), progress.stats)
                     return (
                       <tr key={ch.id}>
                         <th scope="row" className={`${TD} text-left font-normal`}>

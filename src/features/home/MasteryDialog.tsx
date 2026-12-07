@@ -30,8 +30,7 @@ export function MasteryDialog({
             <li>{MASTERY_RULES.level}</li>
           </ul>
           <p className="mt-3">
-            Hiện tại: <b>{fmt(summary.score)}</b> điểm, đã làm {summary.done}/{summary.total} câu FE. Câu của thầy có tiến độ riêng, không
-            tính vào điểm này.
+            Hiện tại: <b>{fmt(summary.score)}</b> điểm, đã làm {summary.done}/{summary.total} câu (gồm cả câu đề của thầy).
           </p>
         </section>
 
