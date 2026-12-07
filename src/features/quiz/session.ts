@@ -2,10 +2,14 @@ import {
   CHAPTER_BY_ID,
   EXAM_BY_ID,
   MOCK_DEFAULTS,
+  PT_DEFAULTS,
+  PT_EXAM_ID,
   QUESTIONS,
   QUESTION_BY_ID,
   TEACHER_ALL_ID,
+  TEACHER_SETS,
   TEACHER_SET_BY_ID,
+  ptPoolIds,
   questionsOfChapter,
 } from '../../data/catalog'
 import type { Letter } from '../../data/types'
@@ -27,6 +31,12 @@ export interface QuizConfig {
   skipUncertain?: boolean
   /** 1-based part of an exam, chapter or teacher set (see parts.ts); absent = the whole list */
   part?: number
+  /** PT mock (examId = PT_EXAM_ID): teacher sets to draw from; absent = all of them */
+  sets?: string[]
+}
+
+export function isPtMock(cfg: Pick<QuizConfig, 'mode' | 'examId'>): boolean {
+  return cfg.mode === 'mock' && cfg.examId === PT_EXAM_ID
 }
 
 const MODES: QuizMode[] = ['exam', 'chapter', 'random', 'mock', 'wrong', 'teacher', 'retry']
@@ -52,6 +62,7 @@ export function configFromParams(params: URLSearchParams): QuizConfig | null {
     .split(',')
     .map(Number)
     .filter((n) => CHAPTER_BY_ID.has(n))
+  const sets = (params.get('sets') ?? '').split(',').filter((id) => TEACHER_SETS.some((s) => s.id === id))
   return {
     mode,
     examId: params.get('exam') ?? undefined,
@@ -61,6 +72,7 @@ export function configFromParams(params: URLSearchParams): QuizConfig | null {
     minutes: num('min'),
     skipUncertain: params.get('skip') === '1',
     part: isFixedSet(mode) ? num('part') : undefined,
+    sets: sets.length ? sets : undefined,
   }
 }
 
@@ -107,6 +119,7 @@ function baseLabel(cfg: QuizConfig): string {
     case 'random':
       return `Trộn ${cfg.count ?? 20} câu`
     case 'mock': {
+      if (isPtMock(cfg)) return 'Thi thử PT'
       const exam = cfg.examId ? EXAM_BY_ID.get(cfg.examId) : undefined
       return exam ? `Thi thử ${exam.code}` : 'Thi thử'
     }
@@ -137,6 +150,7 @@ function pickIds(cfg: QuizConfig, progress: Pick<ProgressState, 'wrong' | 'retry
       return sample(pool, cfg.count ?? 20).map((q) => q.id)
     }
     case 'mock': {
+      if (isPtMock(cfg)) return sample(ptPoolIds(cfg.sets), cfg.count ?? PT_DEFAULTS.questions)
       const exam = cfg.examId ? EXAM_BY_ID.get(cfg.examId) : undefined
       if (exam) return shuffle(exam.questionIds)
       return sample(QUESTIONS, cfg.count ?? MOCK_DEFAULTS.questions).map((q) => q.id)
@@ -171,7 +185,8 @@ export function createSession(
     answers: {},
     index: 0,
     startedAt: now,
-    deadline: cfg.mode === 'mock' ? deadlineFor(now, cfg.minutes ?? MOCK_DEFAULTS.minutes) : undefined,
+    deadline:
+      cfg.mode === 'mock' ? deadlineFor(now, cfg.minutes ?? (isPtMock(cfg) ? PT_DEFAULTS.minutes : MOCK_DEFAULTS.minutes)) : undefined,
     finished: false,
     flagged: [],
   }

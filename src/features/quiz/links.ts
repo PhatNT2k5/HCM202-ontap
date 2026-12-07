@@ -1,5 +1,6 @@
 /** URLs and jumps into the quiz, shared by every page that starts or resumes a run. */
 import type { Crumb } from '../../design/components/Breadcrumb'
+import { PT_EXAM_ID } from '../../data/catalog'
 import { href, navigate } from '../../lib/router'
 import { dropSession, setRetry } from '../progress/progressStore'
 import type { QuizMode, SavedSession } from '../progress/store'
@@ -16,7 +17,7 @@ export function retryNow(ids: readonly string[]): void {
 }
 
 /** The list a run belongs to, for the breadcrumb. */
-export function parentCrumb(mode: QuizMode): Crumb {
+export function parentCrumb(mode: QuizMode, examId?: string): Crumb {
   switch (mode) {
     case 'exam':
       return { label: 'Đề thi', href: href('/exams') }
@@ -25,7 +26,7 @@ export function parentCrumb(mode: QuizMode): Crumb {
     case 'teacher':
       return { label: 'Đề của thầy', href: href('/teacher') }
     case 'mock':
-      return { label: 'Thi thử', href: href('/setup', { mode: 'mock' }) }
+      return { label: 'Thi thử', href: href('/setup', { mode: 'mock', kind: examId === PT_EXAM_ID ? 'pt' : undefined }) }
     case 'random':
       return { label: 'Trộn câu', href: href('/setup', { mode: 'random' }) }
     case 'wrong':
@@ -35,8 +36,8 @@ export function parentCrumb(mode: QuizMode): Crumb {
 }
 
 /** Home › list › run, without repeating the list when the run carries the same name (e.g. "Thi thử"). */
-export function runCrumbs(mode: QuizMode, label: string): Crumb[] {
-  const parent = parentCrumb(mode)
+export function runCrumbs(mode: QuizMode, label: string, examId?: string): Crumb[] {
+  const parent = parentCrumb(mode, examId)
   const crumbs: Crumb[] = [{ label: 'HCM202', href: href('/') }, parent]
   if (label !== parent.label) crumbs.push({ label })
   return crumbs

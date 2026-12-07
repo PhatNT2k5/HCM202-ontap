@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { EXAM_BY_ID, QUESTION_BY_ID, TEACHER_ALL_ID } from '../../data/catalog'
+import { EXAM_BY_ID, PT_EXAM_ID, QUESTION_BY_ID, TEACHER_ALL_ID, TEACHER_SET_BY_ID, isTeacherQuestion } from '../../data/catalog'
 import { EMPTY_PROGRESS, type ProgressState } from '../progress/store'
 import { configFromParams, createSession, isResumable, planStart, sessionKey, toggleFlag, toggleLetter } from './session'
 import { formatClock, remainingMs } from './timer'
@@ -173,5 +173,29 @@ describe('studying one part of a list', () => {
   it('ignores parts where a list has no fixed order, and finds nothing past the last part', () => {
     expect(configFromParams(params('mode=random&part=2'))?.part).toBeUndefined()
     expect(createSession(configFromParams(params('mode=teacher&exam=thay-2&part=9'))!, EMPTY_PROGRESS, NOW)).toBeNull()
+  })
+})
+
+describe('PT mock (midterm progress test)', () => {
+  it('draws 20 distinct teacher questions with a 20-minute deadline by default', () => {
+    const cfg = configFromParams(params(`mode=mock&exam=${PT_EXAM_ID}`))
+    expect(cfg).not.toBeNull()
+    if (!cfg) return
+    const s = createSession(cfg, EMPTY_PROGRESS, NOW)
+    expect(s?.label).toBe('Thi thử PT')
+    expect(s?.questionIds).toHaveLength(20)
+    expect(new Set(s?.questionIds).size).toBe(20)
+    expect(s?.questionIds.every((id) => isTeacherQuestion(QUESTION_BY_ID.get(id)!))).toBe(true)
+    expect(s?.deadline).toBe(NOW + 20 * 60_000)
+  })
+
+  it('only uses the chosen sets', () => {
+    const cfg = configFromParams(params(`mode=mock&exam=${PT_EXAM_ID}&sets=thay-2,bogus&n=10&min=15`))
+    expect(cfg?.sets).toEqual(['thay-2'])
+    const s = cfg && createSession(cfg, EMPTY_PROGRESS, NOW)
+    const allowed = new Set(TEACHER_SET_BY_ID.get('thay-2')?.questionIds)
+    expect(s?.questionIds).toHaveLength(10)
+    expect(s?.questionIds.every((id) => allowed.has(id))).toBe(true)
+    expect(s?.deadline).toBe(NOW + 15 * 60_000)
   })
 })

@@ -1,7 +1,20 @@
-import { Check, Clock, Shuffle } from 'lucide-react'
+import { Check, Clock, GraduationCap, Shuffle } from 'lucide-react'
 import { useId, useState, type FormEvent, type ReactNode } from 'react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
-import { CHAPTERS, EXAMS, EXAM_BY_ID, MOCK_DEFAULTS, QUESTIONS } from '../../data/catalog'
+import {
+  CHAPTERS,
+  CHAPTER_BY_ID,
+  EXAMS,
+  EXAM_BY_ID,
+  MOCK_DEFAULTS,
+  PT_DEFAULTS,
+  PT_EXAM_ID,
+  QUESTIONS,
+  QUESTION_BY_ID,
+  TEACHER_SETS,
+  ptPoolIds,
+} from '../../data/catalog'
+import type { TeacherSet } from '../../data/types'
 import { Button } from '../../design/components/Button'
 import { Card } from '../../design/components/Card'
 import { cn } from '../../lib/cn'
@@ -183,21 +196,112 @@ function MockSetup() {
   )
 }
 
+function setChapter(set: TeacherSet): string {
+  const first = QUESTION_BY_ID.get(set.questionIds[0] ?? '')
+  return CHAPTER_BY_ID.get(first?.chapter ?? 0)?.roman ?? '?'
+}
+
+/** Midterm progress test: a short timed run drawn only from the teacher's questions. */
+function PtSetup() {
+  const countId = useId()
+  const minId = useId()
+  const [sets, setSets] = useState<string[]>(TEACHER_SETS.map((s) => s.id))
+  const [count, setCount] = useState(String(PT_DEFAULTS.questions))
+  const [minutes, setMinutes] = useState(String(PT_DEFAULTS.minutes))
+
+  const pool = ptPoolIds(sets).length
+  const n = Math.min(clampInt(count, 5, Math.max(pool, 5), PT_DEFAULTS.questions), pool)
+  const min = clampInt(minutes, 1, 180, PT_DEFAULTS.minutes)
+  const all = sets.length === TEACHER_SETS.length
+
+  const toggle = (id: string) =>
+    setSets((list) => (list.includes(id) ? list.filter((s) => s !== id) : TEACHER_SETS.map((s) => s.id).filter((s) => s === id || list.includes(s))))
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    if (sets.length === 0 || pool === 0) return
+    navigate('/quiz', { mode: 'mock', exam: PT_EXAM_ID, sets: all ? undefined : sets.join(','), n, min })
+  }
+
+  return (
+    <form onSubmit={submit} className="space-y-6">
+      <Field label="Lấy câu từ đề của thầy" hint="Bỏ chọn những bộ không nằm trong phạm vi thi giữa kỳ.">
+        <div role="group" aria-label="Bộ đề của thầy" className="flex flex-wrap gap-2">
+          {TEACHER_SETS.map((set) => (
+            <Chip key={set.id} pressed={sets.includes(set.id)} onClick={() => toggle(set.id)} title={set.subtitle}>
+              <span className="text-ink-faint">{setChapter(set)}</span> {set.title}
+            </Chip>
+          ))}
+          <Button variant="ghost" size="sm" className="h-10" onClick={() => setSets(TEACHER_SETS.map((s) => s.id))}>
+            Chọn tất cả
+          </Button>
+        </div>
+      </Field>
+      <div className="grid max-w-md grid-cols-2 gap-4">
+        <Field label="Số câu" htmlFor={countId}>
+          <input id={countId} className={INPUT} type="number" inputMode="numeric" min={5} max={pool} value={count} onChange={(e) => setCount(e.target.value)} />
+        </Field>
+        <Field label="Số phút" htmlFor={minId}>
+          <input id={minId} className={INPUT} type="number" inputMode="numeric" min={1} max={180} value={minutes} onChange={(e) => setMinutes(e.target.value)} />
+        </Field>
+      </div>
+      <p className="rounded-md bg-surface-soft px-4 py-3 text-[15px]" aria-live="polite">
+        Có <b>{pool}</b> câu của thầy, sẽ bốc ngẫu nhiên <b>{n}</b> câu trong <b>{min}</b> phút. Bài PT thật có {PT_DEFAULTS.questions} câu trong{' '}
+        {PT_DEFAULTS.minutes} phút; không hiện đúng sai cho đến khi nộp, hết giờ bài tự nộp.
+      </p>
+      <Button type="submit" variant="accent" size="lg" icon={<GraduationCap />} disabled={pool === 0}>
+        Bắt đầu thi PT
+      </Button>
+    </form>
+  )
+}
+
+type MockKind = 'fe' | 'pt'
+
+function MockTabs({ kind }: { kind: MockKind }) {
+  const tabs: { id: MockKind; label: string; note: string }[] = [
+    { id: 'fe', label: 'Cuối kỳ (FE)', note: `${MOCK_DEFAULTS.questions} câu · ${MOCK_DEFAULTS.minutes}′` },
+    { id: 'pt', label: 'Giữa kỳ (PT)', note: `${PT_DEFAULTS.questions} câu · ${PT_DEFAULTS.minutes}′` },
+  ]
+  return (
+    <nav aria-label="Kiểu thi thử" className="mb-6 flex max-w-3xl gap-2">
+      {tabs.map((t) => (
+        <a
+          key={t.id}
+          href={href('/setup', { mode: 'mock', kind: t.id === 'pt' ? 'pt' : undefined })}
+          aria-current={kind === t.id ? 'page' : undefined}
+          className={cn(
+            'flex flex-1 flex-col rounded-md px-4 py-3 font-display transition-colors focus-visible:outline-2 focus-visible:outline-focus sm:flex-none sm:min-w-48',
+            kind === t.id ? 'bg-ink text-canvas' : 'border border-line-strong bg-surface text-ink hover:bg-surface-soft',
+          )}
+        >
+          <span className="text-[15px] font-semibold">{t.label}</span>
+          <span className={cn('text-sm tabular-nums', kind === t.id ? 'opacity-80' : 'text-ink-muted')}>{t.note}</span>
+        </a>
+      ))}
+    </nav>
+  )
+}
+
 export function SetupPage({ params }: { params: URLSearchParams }) {
   const mode = params.get('mode') === 'mock' ? 'mock' : 'random'
+  const kind: MockKind = params.get('kind') === 'pt' ? 'pt' : 'fe'
   const title = mode === 'mock' ? 'Thi thử hẹn giờ' : 'Trộn câu ngẫu nhiên'
   return (
     <PageLayout crumbs={[{ label: 'HCM202', href: href('/') }, { label: title }]}>
       <PageTitle
         lead={
           mode === 'mock'
-            ? 'Làm như phòng thi: không hiện đúng sai cho đến khi nộp bài.'
+            ? kind === 'pt'
+              ? 'Thi giữa kỳ (Progress Test) do thầy ra đề, nên câu hỏi chỉ lấy từ đề của thầy.'
+              : 'Làm như phòng thi: không hiện đúng sai cho đến khi nộp bài.'
             : 'Bốc ngẫu nhiên từ ngân hàng câu hỏi, có đáp án ngay sau mỗi câu.'
         }
       >
         {title}
       </PageTitle>
-      <Card className="max-w-3xl p-5 sm:p-8">{mode === 'mock' ? <MockSetup /> : <RandomSetup />}</Card>
+      {mode === 'mock' && <MockTabs kind={kind} />}
+      <Card className="max-w-3xl p-5 sm:p-8">{mode === 'mock' ? kind === 'pt' ? <PtSetup /> : <MockSetup /> : <RandomSetup />}</Card>
     </PageLayout>
   )
 }

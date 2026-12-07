@@ -1,8 +1,8 @@
-import { Check, PlayCircle, Star, X } from 'lucide-react'
+import { Check, GraduationCap, PlayCircle, Star, X } from 'lucide-react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
 import { listPlan } from '../quiz/partProgress'
 import { PartLinks } from '../quiz/PartLinks'
-import { CHAPTER_BY_ID, QUESTION_BY_ID, TEACHER_ALL_ID, TEACHER_QUESTIONS, TEACHER_SETS, TEACHER_SET_BY_ID } from '../../data/catalog'
+import { CHAPTER_BY_ID, PT_DEFAULTS, QUESTION_BY_ID, TEACHER_ALL_ID, TEACHER_QUESTIONS, TEACHER_SETS, TEACHER_SET_BY_ID } from '../../data/catalog'
 import type { TeacherSet } from '../../data/types'
 import { ButtonLink } from '../../design/components/Button'
 import { Card } from '../../design/components/Card'
@@ -96,6 +96,17 @@ export function TeacherPage() {
       >
         Đề của thầy
       </PageTitle>
+      <Card className="mb-4 flex max-w-4xl flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
+        <div>
+          <h2 className="font-display text-lg font-semibold">Thi thử giữa kỳ (PT)</h2>
+          <p className="text-sm text-ink-muted">
+            {PT_DEFAULTS.questions} câu bốc ngẫu nhiên từ đề của thầy, {PT_DEFAULTS.minutes} phút, nộp bài mới biết đáp án.
+          </p>
+        </div>
+        <ButtonLink href={href('/setup', { mode: 'mock', kind: 'pt' })} variant="accent" size="sm" icon={<GraduationCap />}>
+          Thi thử PT
+        </ButtonLink>
+      </Card>
       <ol className="max-w-4xl space-y-3">
         {TEACHER_SETS.map((set) => (
           <SetRow key={set.id} set={set} progress={progress} />

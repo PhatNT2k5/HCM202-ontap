@@ -108,3 +108,13 @@ export function assetUrl(path: string): string {
 
 /** Real FE format used for the timed mock exam. */
 export const MOCK_DEFAULTS = { questions: 60, minutes: 60 } as const
+
+/** Midterm progress test ("PT"): drawn from the teacher's questions, since the teacher writes the test. */
+export const PT_EXAM_ID = 'pt'
+export const PT_DEFAULTS = { questions: 20, minutes: 20 } as const
+
+/** Distinct teacher questions of the chosen sets (all sets when none is given). */
+export function ptPoolIds(setIds?: readonly string[]): string[] {
+  const sets = setIds?.length ? TEACHER_SETS.filter((s) => setIds.includes(s.id)) : TEACHER_SETS
+  return [...new Set(sets.flatMap((s) => s.questionIds))].filter((id) => TEACHER_QUESTION_IDS.has(id))
+}

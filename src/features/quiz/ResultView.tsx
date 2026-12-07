@@ -76,7 +76,7 @@ export function ResultView({ result, masteryBefore, fresh, onRestart }: ResultVi
   }, [fresh, score.percent])
 
   return (
-    <PageLayout crumbs={[...runCrumbs(session.mode, session.label), { label: 'Kết quả' }]}>
+    <PageLayout crumbs={[...runCrumbs(session.mode, session.label, session.examId), { label: 'Kết quả' }]}>
       <section aria-labelledby="result-title" className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
         <div>
           <p className="text-sm font-medium text-ink-muted">

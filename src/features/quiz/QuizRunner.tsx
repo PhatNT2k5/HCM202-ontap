@@ -268,10 +268,10 @@ export function QuizRunner({ initial, onFinish }: QuizRunnerProps) {
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="hidden md:block">
-              <Breadcrumb items={runCrumbs(session.mode, session.label)} />
+              <Breadcrumb items={runCrumbs(session.mode, session.label, session.examId)} />
             </div>
-            <a href={parentCrumb(session.mode).href} className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted md:hidden">
-              <ArrowLeft className="size-4" aria-hidden="true" /> {parentCrumb(session.mode).label}
+            <a href={parentCrumb(session.mode, session.examId).href} className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-muted md:hidden">
+              <ArrowLeft className="size-4" aria-hidden="true" /> {parentCrumb(session.mode, session.examId).label}
             </a>
             <h1 className="mt-1 truncate font-display text-xl font-semibold md:text-2xl">
               {session.label}
