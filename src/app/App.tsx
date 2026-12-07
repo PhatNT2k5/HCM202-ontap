@@ -16,6 +16,7 @@ const pageLoaders = {
   exams: () => import('../features/exams/ExamsPage'),
   chapters: () => import('../features/chapters/ChaptersPage'),
   teacher: () => import('../features/teacher/TeacherPage'),
+  timeline: () => import('../features/timeline/TimelinePage'),
   quiz: () => import('../features/quiz/QuizPage'),
   setup: () => import('../features/setup/SetupPage'),
   stats: () => import('../features/stats/StatsPage'),
@@ -24,6 +25,7 @@ const pageLoaders = {
 const ExamsPage = lazy(() => pageLoaders.exams().then((m) => ({ default: m.ExamsPage })))
 const ChaptersPage = lazy(() => pageLoaders.chapters().then((m) => ({ default: m.ChaptersPage })))
 const TeacherPage = lazy(() => pageLoaders.teacher().then((m) => ({ default: m.TeacherPage })))
+const TimelinePage = lazy(() => pageLoaders.timeline().then((m) => ({ default: m.TimelinePage })))
 const QuizPage = lazy(() => pageLoaders.quiz().then((m) => ({ default: m.QuizPage })))
 const SetupPage = lazy(() => pageLoaders.setup().then((m) => ({ default: m.SetupPage })))
 const StatsPage = lazy(() => pageLoaders.stats().then((m) => ({ default: m.StatsPage })))
@@ -73,6 +75,9 @@ export default function App() {
       break
     case '/teacher':
       page = <TeacherPage />
+      break
+    case '/timeline':
+      page = <TimelinePage />
       break
     case '/quiz':
       page = <QuizPage params={route.params} />

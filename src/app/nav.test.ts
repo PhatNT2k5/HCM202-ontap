@@ -14,6 +14,7 @@ describe('activeNav', () => {
     ['/quiz', 'mode=chapter&chapter=3', 'chapters'],
     ['/quiz', 'mode=teacher&exam=thay-all', 'teacher'],
     ['/quiz', 'mode=retry', 'wrong'],
+    ['/timeline', '', 'timeline'],
     ['/stats', '', 'stats'],
     ['/sync', '', 'sync'],
   ])('%s?%s → %s', (path, query, id) => {

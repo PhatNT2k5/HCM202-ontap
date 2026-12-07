@@ -1,7 +1,7 @@
 import type { Route } from '../lib/router'
 import { href } from '../lib/router'
 
-export type NavId = 'home' | 'exams' | 'chapters' | 'teacher' | 'mock' | 'random' | 'wrong' | 'stats' | 'sync'
+export type NavId = 'home' | 'exams' | 'chapters' | 'teacher' | 'timeline' | 'mock' | 'random' | 'wrong' | 'stats' | 'sync'
 
 export interface NavItem {
   id: NavId
@@ -14,6 +14,7 @@ export const NAV: Record<NavId, NavItem> = {
   exams: { id: 'exams', label: 'Đề thi', href: href('/exams') },
   chapters: { id: 'chapters', label: 'Chương', href: href('/chapters') },
   teacher: { id: 'teacher', label: 'Đề của thầy', href: href('/teacher') },
+  timeline: { id: 'timeline', label: 'Mốc thời gian', href: href('/timeline') },
   mock: { id: 'mock', label: 'Thi thử', href: href('/setup', { mode: 'mock' }) },
   random: { id: 'random', label: 'Trộn câu', href: href('/setup', { mode: 'random' }) },
   wrong: { id: 'wrong', label: 'Câu sai', href: href('/quiz', { mode: 'wrong' }) },
@@ -42,6 +43,8 @@ export function activeNav({ path, params }: Route): NavId | null {
       return 'chapters'
     case '/teacher':
       return 'teacher'
+    case '/timeline':
+      return 'timeline'
     case '/stats':
       return 'stats'
     case '/sync':
@@ -63,7 +66,7 @@ const LEGACY_ANCHORS: Record<string, string> = {
   main: '/',
 }
 
-export const KNOWN_PATHS = new Set(['/', '/exams', '/chapters', '/teacher', '/quiz', '/setup', '/stats', '/sync'])
+export const KNOWN_PATHS = new Set(['/', '/exams', '/chapters', '/teacher', '/timeline', '/quiz', '/setup', '/stats', '/sync'])
 
 /** The path a hash should be replaced with, or null when it is fine as it is. */
 export function redirectFor(path: string): string | null {

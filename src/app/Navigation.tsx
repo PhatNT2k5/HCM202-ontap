@@ -6,6 +6,7 @@ import {
   Ellipsis,
   FileText,
   GraduationCap,
+  History,
   LayoutDashboard,
   Moon,
   RotateCcw,
@@ -32,6 +33,7 @@ const ICONS: Record<NavId, LucideIcon> = {
   exams: FileText,
   chapters: BookOpen,
   teacher: GraduationCap,
+  timeline: History,
   mock: Timer,
   random: Shuffle,
   wrong: RotateCcw,
@@ -39,9 +41,9 @@ const ICONS: Record<NavId, LucideIcon> = {
   sync: CloudCheck,
 }
 
-const RAIL_ORDER: NavId[] = ['home', 'exams', 'chapters', 'teacher', 'mock', 'random', 'wrong', 'stats', 'sync']
+const RAIL_ORDER: NavId[] = ['home', 'exams', 'chapters', 'teacher', 'timeline', 'mock', 'random', 'wrong', 'stats', 'sync']
 const BAR_ORDER: NavId[] = ['home', 'exams', 'chapters', 'wrong']
-const MORE_ORDER: NavId[] = ['teacher', 'mock', 'random', 'stats', 'sync']
+const MORE_ORDER: NavId[] = ['teacher', 'timeline', 'mock', 'random', 'stats', 'sync']
 
 function CountBadge({ count, className }: { count: number; className?: string }) {
   if (count <= 0) return null
