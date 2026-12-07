@@ -12,7 +12,7 @@ import type { Letter } from '../../data/types'
 
 export const PROGRESS_KEY = 'hcm202:progress:v1'
 
-export type QuizMode = 'exam' | 'chapter' | 'random' | 'mock' | 'wrong' | 'teacher' | 'retry'
+export type QuizMode = 'exam' | 'chapter' | 'random' | 'mock' | 'wrong' | 'teacher' | 'retry' | 'timeline'
 
 export interface QuestionStat {
   attempts: number

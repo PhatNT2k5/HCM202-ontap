@@ -25,7 +25,7 @@ import { toggleFlag, toggleLetter } from './session'
 import { SourceImageDialog } from './SourceImageDialog'
 
 /** modes whose run label does not already say what kind of run it is */
-const SHOW_MODE = new Set<SavedSession['mode']>(['exam', 'chapter', 'teacher'])
+const SHOW_MODE = new Set<SavedSession['mode']>(['exam', 'chapter', 'teacher', 'timeline'])
 
 interface QuizRunnerProps {
   initial: SavedSession

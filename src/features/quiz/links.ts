@@ -27,6 +27,8 @@ export function parentCrumb(mode: QuizMode, examId?: string): Crumb {
       return { label: 'Đề của thầy', href: href('/teacher') }
     case 'mock':
       return { label: 'Thi thử', href: href('/setup', { mode: 'mock', kind: examId === PT_EXAM_ID ? 'pt' : undefined }) }
+    case 'timeline':
+      return { label: 'Mốc thời gian', href: href('/timeline', { tab: 'quiz' }) }
     case 'random':
       return { label: 'Trộn câu', href: href('/setup', { mode: 'random' }) }
     case 'wrong':
@@ -51,4 +53,5 @@ export const MODE_LABEL: Record<QuizMode, string> = {
   wrong: 'Ôn câu sai',
   teacher: 'Đề của thầy',
   retry: 'Làm lại câu sai',
+  timeline: 'Mốc thời gian',
 }

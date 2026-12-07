@@ -14,6 +14,7 @@ import {
 } from '../../data/catalog'
 import type { Letter } from '../../data/types'
 import { sample, shuffle } from '../../lib/random'
+import { TIMELINE_SET_BY_ID } from '../timeline/reviewData'
 import type { ProgressState, QuizMode, SavedSession } from '../progress/store'
 import { partIds } from './parts'
 import { deadlineFor } from './timer'
@@ -22,7 +23,7 @@ export { formatClock } from './timer'
 
 export interface QuizConfig {
   mode: QuizMode
-  /** FE exam id, or the teacher set id in 'teacher' mode */
+  /** FE exam id, the teacher set id in 'teacher' mode, or the timeline set id in 'timeline' mode */
   examId?: string
   chapter?: number
   chapters?: number[]
@@ -39,11 +40,11 @@ export function isPtMock(cfg: Pick<QuizConfig, 'mode' | 'examId'>): boolean {
   return cfg.mode === 'mock' && cfg.examId === PT_EXAM_ID
 }
 
-const MODES: QuizMode[] = ['exam', 'chapter', 'random', 'mock', 'wrong', 'teacher', 'retry']
+const MODES: QuizMode[] = ['exam', 'chapter', 'random', 'mock', 'wrong', 'teacher', 'retry', 'timeline']
 
 /** Modes that replay a fixed question list, so a half-done run is worth resuming. */
 export function isFixedSet(mode: QuizMode): boolean {
-  return mode === 'exam' || mode === 'chapter' || mode === 'teacher'
+  return mode === 'exam' || mode === 'chapter' || mode === 'teacher' || mode === 'timeline'
 }
 
 /** Modes whose half-done run is offered back ("Tiếp tục bài đang làm?"). */
@@ -86,6 +87,8 @@ export function sessionKey(cfg: QuizConfig): string {
       return `chapter:${cfg.chapter}${part}`
     case 'teacher':
       return `teacher:${cfg.examId}${part}`
+    case 'timeline':
+      return `timeline:${cfg.examId}${part}`
     default:
       return cfg.mode
   }
@@ -100,6 +103,8 @@ export function fixedListIds(cfg: Pick<QuizConfig, 'mode' | 'examId' | 'chapter'
       return questionsOfChapter(cfg.chapter ?? 0).map((q) => q.id)
     case 'teacher':
       return TEACHER_SET_BY_ID.get(cfg.examId ?? '')?.questionIds ?? []
+    case 'timeline':
+      return TIMELINE_SET_BY_ID.get(cfg.examId ?? '')?.ids ?? []
     default:
       return []
   }
@@ -129,6 +134,8 @@ function baseLabel(cfg: QuizConfig): string {
       return TEACHER_SET_BY_ID.get(cfg.examId ?? '')?.title ?? 'Đề của thầy'
     case 'retry':
       return 'Làm lại câu sai của bài'
+    case 'timeline':
+      return `Mốc thời gian: ${TIMELINE_SET_BY_ID.get(cfg.examId ?? '')?.title ?? '?'}`
   }
 }
 
@@ -164,6 +171,9 @@ function pickIds(cfg: QuizConfig, progress: Pick<ProgressState, 'wrong' | 'retry
     case 'retry':
       // keep the order of the run they came from
       return (progress.retry ?? []).filter((id) => QUESTION_BY_ID.has(id))
+    case 'timeline':
+      // time order is the point of this mode: never shuffled
+      return fixedListIds(cfg)
   }
 }
 

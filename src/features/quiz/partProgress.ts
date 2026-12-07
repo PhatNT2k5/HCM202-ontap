@@ -12,7 +12,7 @@ import { roundOf } from './rounds'
 import { sessionKey } from './session'
 
 export interface ListRef {
-  mode: 'exam' | 'chapter' | 'teacher'
+  mode: 'exam' | 'chapter' | 'teacher' | 'timeline'
   examId?: string
   chapter?: number
 }

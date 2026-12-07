@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { EXAM_BY_ID, PT_EXAM_ID, QUESTION_BY_ID, TEACHER_ALL_ID, TEACHER_SET_BY_ID, isTeacherQuestion } from '../../data/catalog'
 import { EMPTY_PROGRESS, type ProgressState } from '../progress/store'
+import { TIMELINE_SET_BY_ID } from '../timeline/reviewData'
 import { configFromParams, createSession, isResumable, planStart, sessionKey, toggleFlag, toggleLetter } from './session'
+import { partIds } from './parts'
 import { formatClock, remainingMs } from './timer'
 
 const V1 = JSON.parse(readFileSync(new URL('../progress/__fixtures__/progress-v1.json', import.meta.url), 'utf8')) as ProgressState
@@ -197,5 +199,25 @@ describe('PT mock (midterm progress test)', () => {
     expect(s?.questionIds).toHaveLength(10)
     expect(s?.questionIds.every((id) => allowed.has(id))).toBe(true)
     expect(s?.deadline).toBe(NOW + 15 * 60_000)
+  })
+})
+
+describe('timeline runs', () => {
+  it('play a timeline set in time order, split into parts that keep that order', () => {
+    const set = TIMELINE_SET_BY_ID.get('all')
+    expect(set && set.ids.length).toBeGreaterThan(40)
+    const whole = createSession({ mode: 'timeline', examId: 'all' }, EMPTY_PROGRESS, NOW)
+    expect(whole?.questionIds).toEqual(set?.ids)
+    expect(whole?.key).toBe('timeline:all')
+    expect(whole?.label).toBe('Mốc thời gian: Cả dòng thời gian')
+
+    const part2 = createSession({ mode: 'timeline', examId: 'all', part: 2 }, EMPTY_PROGRESS, NOW)
+    expect(part2?.key).toBe('timeline:all:p2')
+    expect(part2?.questionIds).toEqual(partIds(set?.ids ?? [], 2))
+    expect(isResumable('timeline')).toBe(true)
+  })
+
+  it('has nothing to play for an unknown set', () => {
+    expect(createSession({ mode: 'timeline', examId: 'nope' }, EMPTY_PROGRESS, NOW)).toBeNull()
   })
 })

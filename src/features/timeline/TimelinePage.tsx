@@ -6,22 +6,22 @@ import { Button, ButtonLink } from '../../design/components/Button'
 import { Card } from '../../design/components/Card'
 import { SectionHeading } from '../../design/components/SectionHeading'
 import { cn } from '../../lib/cn'
-import { href } from '../../lib/router'
+import { href, navigate } from '../../lib/router'
 import { DATE_PAIRS, PERIODS, type TimelineEvent, type TimelinePeriod } from './events'
 import { RevealButton } from './RevealButton'
-import { QuestionReview } from './QuestionReview'
-import { QUESTION_SECTIONS, QUESTION_TOTAL, questionSectionId } from './reviewData'
+import { QUESTION_TOTAL } from './reviewData'
+import { TimelineQuiz } from './TimelineQuiz'
 import { OFTEN_ASKED, countYearMentions } from './yearCounts'
 
 const YEAR_COUNTS = countYearMentions([...QUESTIONS, ...TEACHER_QUESTIONS])
 const EVENT_TOTAL = PERIODS.reduce((n, p) => n + p.events.length, 0)
 const TOP_YEARS = [...YEAR_COUNTS.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8)
 
-type Tab = 'events' | 'questions'
+type Tab = 'events' | 'quiz'
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'events', label: 'Dòng sự kiện' },
-  { id: 'questions', label: `Ôn câu hỏi (${QUESTION_TOTAL})` },
+  { id: 'quiz', label: `Trắc nghiệm theo mốc (${QUESTION_TOTAL})` },
 ]
 
 type View = 'all' | 'hide-year' | 'hide-event'
@@ -182,48 +182,34 @@ function TimelineAside() {
   )
 }
 
-/** "Mốc thời gian": the dates the exams ask about, by period, with a hide-and-reveal self test, and every dated bank question in time order. */
-export function TimelinePage() {
-  const [tab, setTab] = useState<Tab>('events')
+/** "Mốc thời gian": the dates the exams ask about, by period, with a hide-and-reveal self test, and multiple-choice runs over every dated bank question in time order. */
+export function TimelinePage({ params }: { params: URLSearchParams }) {
+  // the tab lives in the URL so the quiz's breadcrumb leads back to it
+  const tab: Tab = params.get('tab') === 'quiz' ? 'quiz' : 'events'
   const [view, setView] = useState<View>('all')
-  const [hideAnswers, setHideAnswers] = useState(false)
   const [revealed, setRevealed] = useState<Set<string>>(() => new Set())
-  const onQuestions = tab === 'questions'
-  const testing = onQuestions ? hideAnswers : view !== 'all'
-  const revealTotal = onQuestions ? QUESTION_TOTAL : EVENT_TOTAL
+  const testing = view !== 'all'
 
-  const switchTab = (next: Tab) => {
-    setTab(next)
-    setRevealed(new Set())
-  }
   const choose = (next: View) => {
     setView(next)
     setRevealed(new Set())
   }
-  const chooseHide = (next: boolean) => {
-    setHideAnswers(next)
-    setRevealed(new Set())
-  }
   const reveal = (key: string) => setRevealed((prev) => new Set(prev).add(key))
-  const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-
-  const sections = onQuestions
-    ? QUESTION_SECTIONS.map((sec) => ({ target: questionSectionId(sec.id), label: sec.label }))
-    : PERIODS.map((p) => ({ target: `moc-${p.id}`, label: p.range }))
+  const jump = (id: string) => document.getElementById(`moc-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
   return (
     <PageLayout crumbs={[{ label: 'HCM202', href: href('/') }, { label: 'Mốc thời gian' }]} aside={<TimelineAside />} asideLabel="Mẹo nhớ và luyện tập">
-      <PageTitle lead="Các mốc đề hay hỏi, xếp theo 5 giai đoạn hình thành tư tưởng Hồ Chí Minh. Học khung giai đoạn trước, rồi che năm hoặc che sự kiện để tự kiểm tra. Tab Ôn câu hỏi gom mọi câu có mốc thời gian trong ngân hàng đề, xếp theo đúng trình tự.">
+      <PageTitle lead="Các mốc đề hay hỏi, xếp theo 5 giai đoạn hình thành tư tưởng Hồ Chí Minh. Học khung giai đoạn trước, rồi che năm hoặc che sự kiện để tự kiểm tra. Tab Trắc nghiệm theo mốc cho làm mọi câu có mốc thời gian trong ngân hàng đề, theo đúng trình tự thời gian.">
         Mốc thời gian
       </PageTitle>
 
-      <div role="group" aria-label="Nội dung" className="mb-4 inline-flex rounded-lg bg-surface-soft p-1">
+      <div role="group" aria-label="Nội dung" className="mb-5 inline-flex rounded-lg bg-surface-soft p-1">
         {TABS.map((t) => (
           <button
             key={t.id}
             type="button"
             aria-pressed={tab === t.id}
-            onClick={() => switchTab(t.id)}
+            onClick={() => navigate('/timeline', { tab: t.id === 'quiz' ? 'quiz' : undefined })}
             className={cn(
               'inline-flex h-10 items-center gap-2 rounded-md px-4 font-display text-[15px] font-semibold tabular-nums transition-colors [&_svg]:size-4',
               tab === t.id ? 'bg-surface text-ink shadow-sm' : 'text-ink-muted hover:text-ink',
@@ -235,71 +221,58 @@ export function TimelinePage() {
         ))}
       </div>
 
-      {/* sticky only where there is room for it; on phones it would cover a quarter of the screen */}
-      <div className="mb-5 space-y-3 md:sticky md:top-0 md:z-10 md:-mx-8 md:bg-canvas/95 md:px-8 md:py-3 md:backdrop-blur">
-        <div className="flex flex-wrap items-center gap-2">
-          <div role="group" aria-label="Cách xem" className="flex flex-wrap gap-2">
-            {onQuestions ? (
-              <>
-                <button type="button" aria-pressed={!hideAnswers} onClick={() => chooseHide(false)} className={pillClass(!hideAnswers)}>
-                  <Eye aria-hidden="true" /> Hiện đáp án
-                </button>
-                <button type="button" aria-pressed={hideAnswers} onClick={() => chooseHide(true)} className={pillClass(hideAnswers)}>
-                  <EyeOff aria-hidden="true" /> Che đáp án
-                </button>
-              </>
-            ) : (
-              VIEWS.map((v) => (
-                <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => choose(v.id)} className={pillClass(view === v.id)}>
-                  {v.id === 'all' ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}
-                  {v.label}
-                </button>
-              ))
-            )}
-          </div>
-          {testing && (
-            <>
-              <span className="ml-1 text-sm text-ink-muted tabular-nums" aria-live="polite">
-                Đã lật {revealed.size}/{revealTotal}
-              </span>
-              <Button variant="ghost" size="sm" onClick={() => setRevealed(new Set())} disabled={revealed.size === 0}>
-                Che lại hết
-              </Button>
-            </>
-          )}
-        </div>
-        <nav aria-label="Giai đoạn" className="flex gap-2 overflow-x-auto pb-0.5">
-          {sections.map((sec) => (
-            <button
-              key={sec.target}
-              type="button"
-              onClick={() => jump(sec.target)}
-              className="h-8 shrink-0 rounded-full bg-surface-soft px-3 text-sm font-medium tabular-nums text-ink-muted transition-colors hover:text-ink"
-            >
-              {sec.label}
-            </button>
-          ))}
-        </nav>
-      </div>
-
-      {testing && (
-        <p className="mb-5 rounded-md bg-surface-soft px-4 py-3 text-[15px]">
-          {onQuestions
-            ? 'Đọc câu hỏi theo thứ tự thời gian, tự trả lời rồi bấm để kiểm tra.'
-            : view === 'hide-year'
-              ? 'Đọc sự kiện, tự nhớ ra thời gian rồi bấm để kiểm tra.'
-              : 'Nhìn thời gian, tự kể ra sự kiện rồi bấm để kiểm tra.'}
-        </p>
-      )}
-
-      {onQuestions ? (
-        <QuestionReview hideAnswers={hideAnswers} revealed={revealed} reveal={reveal} />
+      {tab === 'quiz' ? (
+        <TimelineQuiz />
       ) : (
-        <div className="space-y-5">
-          {PERIODS.map((period) => (
-            <PeriodSection key={period.id} period={period} view={view} revealed={revealed} reveal={reveal} />
-          ))}
-        </div>
+        <>
+          {/* sticky only where there is room for it; on phones it would cover a quarter of the screen */}
+          <div className="mb-5 space-y-3 md:sticky md:top-0 md:z-10 md:-mx-8 md:bg-canvas/95 md:px-8 md:py-3 md:backdrop-blur">
+            <div className="flex flex-wrap items-center gap-2">
+              <div role="group" aria-label="Cách xem" className="flex flex-wrap gap-2">
+                {VIEWS.map((v) => (
+                  <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => choose(v.id)} className={pillClass(view === v.id)}>
+                    {v.id === 'all' ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}
+                    {v.label}
+                  </button>
+                ))}
+              </div>
+              {testing && (
+                <>
+                  <span className="ml-1 text-sm text-ink-muted tabular-nums" aria-live="polite">
+                    Đã lật {revealed.size}/{EVENT_TOTAL}
+                  </span>
+                  <Button variant="ghost" size="sm" onClick={() => setRevealed(new Set())} disabled={revealed.size === 0}>
+                    Che lại hết
+                  </Button>
+                </>
+              )}
+            </div>
+            <nav aria-label="Giai đoạn" className="flex gap-2 overflow-x-auto pb-0.5">
+              {PERIODS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => jump(p.id)}
+                  className="h-8 shrink-0 rounded-full bg-surface-soft px-3 text-sm font-medium tabular-nums text-ink-muted transition-colors hover:text-ink"
+                >
+                  {p.range}
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          {testing && (
+            <p className="mb-5 rounded-md bg-surface-soft px-4 py-3 text-[15px]">
+              {view === 'hide-year' ? 'Đọc sự kiện, tự nhớ ra thời gian rồi bấm để kiểm tra.' : 'Nhìn thời gian, tự kể ra sự kiện rồi bấm để kiểm tra.'}
+            </p>
+          )}
+
+          <div className="space-y-5">
+            {PERIODS.map((period) => (
+              <PeriodSection key={period.id} period={period} view={view} revealed={revealed} reveal={reveal} />
+            ))}
+          </div>
+        </>
       )}
     </PageLayout>
   )

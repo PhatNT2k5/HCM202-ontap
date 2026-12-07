@@ -77,7 +77,7 @@ export default function App() {
       page = <TeacherPage />
       break
     case '/timeline':
-      page = <TimelinePage />
+      page = <TimelinePage params={route.params} />
       break
     case '/quiz':
       page = <QuizPage params={route.params} />
