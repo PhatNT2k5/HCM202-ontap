@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Lightbulb, X } from 'lucide-react'
+import { Check, ChevronDown, Lightbulb, TriangleAlert, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { Letter, Question } from '../../data/types'
 import { loadExplanations, type QuestionExplanation } from './explanations'
@@ -19,6 +19,26 @@ function useExplanation(questionId: string): QuestionExplanation | undefined {
 
 const optionLabel = (question: Question, letter: Letter) => `${letter}. ${question.options[letter] ?? ''}`
 
+/** "Mẹo tránh bẫy": how exams twist this point, shown after right and wrong answers alike. */
+function Tips({ tips }: { tips: readonly string[] }) {
+  if (tips.length === 0) return null
+  return (
+    <section className="rounded-sm border-l-[3px] border-warn bg-warn-soft/60 py-2 pr-3 pl-3 text-[15px] leading-relaxed">
+      <p className="mb-1 flex items-center gap-1.5 font-medium text-warn">
+        <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
+        Mẹo tránh bẫy
+      </p>
+      <div className="space-y-2">
+        {tips.map((tip) => (
+          <p key={tip} className="text-ink">
+            {tip}
+          </p>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 const SUMMARY =
   'flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-display font-semibold [&::-webkit-details-marker]:hidden'
 
@@ -35,7 +55,7 @@ export function Explanation({ question, picked }: { question: Question; picked?:
   const isWrong = wrongPicks.length > 0 || missed.length > 0
 
   if (!isWrong) {
-    if (!data.why) return null
+    if (!data.why && data.tips.length === 0) return null
     return (
       <details data-explain className="group rounded-md border border-line bg-surface">
         <summary className={SUMMARY}>
@@ -43,7 +63,10 @@ export function Explanation({ question, picked }: { question: Question; picked?:
           <span className="flex-1">Xem giải thích</span>
           <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
-        <p className="px-4 pb-4 text-[15px] leading-relaxed text-ink-muted">{data.why}</p>
+        <div className="space-y-3 px-4 pb-4">
+          {data.why && <p className="text-[15px] leading-relaxed text-ink-muted">{data.why}</p>}
+          <Tips tips={data.tips} />
+        </div>
       </details>
     )
   }
@@ -79,6 +102,7 @@ export function Explanation({ question, picked }: { question: Question; picked?:
           </p>
           {data.why && <p className="text-ink">{data.why}</p>}
         </section>
+        <Tips tips={data.tips} />
       </div>
     </details>
   )
