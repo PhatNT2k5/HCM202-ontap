@@ -37,9 +37,9 @@ describe('question bank integrity', () => {
     expect(c.exams).toBe(18)
     expect(c.examSlots).toBe(1040)
     expect(c.feQuestions).toBe(518)
-    // 195 from the four games in v1, plus Giải Mã Mê Cung (32 + 19 Party questions the game keeps unused) Trúc Xanh (50) and Ghép Hình Đoàn Kết (65)
-    expect(c.teacherQuestions).toBe(361)
-    expect(c.teacherSets).toBe(7)
+    // 195 from the four games in v1, plus Giải Mã Mê Cung (32 + 19 Party questions the game keeps unused) Trúc Xanh (50), Ghép Hình Đoàn Kết (65) and the 20-question Đề PT
+    expect(c.teacherQuestions).toBe(381)
+    expect(c.teacherSets).toBe(8)
     expect(c.sourceImages).toBe(1040)
     expect(Object.values(c.perChapter).reduce((a, b) => a + b, 0)).toBe(518)
   })
@@ -56,7 +56,7 @@ describe.runIf(hasLegacyTag())('migration from app v1 (tag legacy-v1)', () => {
   it('is identical to v1 in every field of every question, exam and explanation', () => {
     const legacy = loadDataset(parseSource('git:legacy-v1'), LEGACY_FILES)
     const { kept, added } = splitAddedTeacherSets(legacy, current)
-    expect(added).toEqual(['thay-5', 'thay-6', 'thay-7'])
+    expect(added).toEqual(['thay-5', 'thay-6', 'thay-7', 'thay-8'])
     expect(compareDatasets(legacy, kept)).toEqual([])
   })
 })

@@ -409,6 +409,33 @@
     "thay7-64",
     "thay7-65"
    ]
+  },
+  {
+   "id": "thay-8",
+   "title": "Đề PT 20 câu",
+   "subtitle": "Đề thi PT mẫu, Chương II–V (đề gốc không kèm đáp án; đáp án và giải thích soạn theo giáo trình)",
+   "questionIds": [
+    "thay8-01",
+    "thay8-02",
+    "thay8-03",
+    "thay8-04",
+    "thay8-05",
+    "thay8-06",
+    "thay8-07",
+    "thay8-08",
+    "thay8-09",
+    "thay8-10",
+    "thay8-11",
+    "thay8-12",
+    "thay8-13",
+    "thay8-14",
+    "thay8-15",
+    "thay8-16",
+    "thay8-17",
+    "thay8-18",
+    "thay8-19",
+    "thay8-20"
+   ]
   }
  ],
  "questions": [
@@ -7992,6 +8019,428 @@
    "image": "",
    "sources": [],
    "chapter": 5
+  },
+  {
+   "id": "thay8-01",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Đâu không phải là biểu hiện của nhà nước của nhân dân theo tư tưởng Hồ Chí Minh?",
+   "options": {
+    "A": "Quyền lực nhà nước do Đảng Cộng sản quy định",
+    "B": "Quyền lực nhà nước do nhân dân ủy thác",
+    "C": "Luật pháp là công cụ quyền lực của nhân dân",
+    "D": "Quyền lực nhà nước do nhân dân kiểm soát"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay8-02",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Theo Hồ Chí Minh, khi nói về đoàn kết quốc tế, cần phải đoàn kết với những lực lượng nào sau đây?",
+   "options": {
+    "A": "Phong trào cộng sản, công nhân quốc tế",
+    "B": "Phong trào đấu tranh giải phóng dân tộc",
+    "C": "Phong trào hòa bình, dân chủ, tự do và công lý thế giới",
+    "D": "Phong trào chống phân biệt chủng tộc"
+   },
+   "answer": [
+    "A",
+    "B",
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay8-03",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Hình thức tập hợp lực lượng nào sau đây do Hồ Chí Minh tham gia sáng lập, theo xu hướng vô sản, được coi là lần đầu tiên xuất hiện trong lịch sử phong trào đấu tranh giải phóng dân tộc?",
+   "options": {
+    "A": "Mặt trận nhân dân Á - Phi đoàn kết với Việt Nam",
+    "B": "Hội Liên hiệp các dân tộc bị áp bức tại Trung Quốc",
+    "C": "Mặt trận nhân dân thế giới đoàn kết với Việt Nam chống đế quốc xâm lược",
+    "D": "Quốc tế Cộng sản"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay8-04",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Câu nói “Đừng lấy phong cách nhà quan làm phong cách nhà ta” có ảnh hưởng sâu sắc đến tư tưởng và nhân cách của Hồ Chí Minh trong thời niên thiếu. Hãy cho biết ai đã trực tiếp truyền đạt tư tưởng này cho Người?",
+   "options": {
+    "A": "Hoàng Xuân Đường",
+    "B": "Nguyễn Sinh Khiêm",
+    "C": "Phan Bội Châu",
+    "D": "Nguyễn Sinh Sắc"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay8-05",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Hồ Chí Minh khẳng định: “Nước Việt Nam là một, dân tộc Việt Nam là một” vào thời gian nào?",
+   "options": {
+    "A": "1945",
+    "B": "1958",
+    "C": "1960",
+    "D": "1967"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay8-06",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Trong Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam (năm 1930) do Hồ Chí Minh trực tiếp soạn thảo, cho rằng lực lượng nòng cốt của cách mạng là lực lượng nào?",
+   "options": {
+    "A": "Liên minh công - nông - trí và tầng lớp tiểu tư sản",
+    "B": "Liên minh công - nông",
+    "C": "Liên minh thợ thuyền",
+    "D": "Liên minh công - nông - trí"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay8-07",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Theo Hồ Chí Minh, đại đoàn kết toàn dân tộc có vai trò như thế nào đối với việc thực hiện đoàn kết quốc tế?",
+   "options": {
+    "A": "Là kết quả của việc thực hiện đoàn kết quốc tế",
+    "B": "Là bước đi độc lập, không liên quan đến đoàn kết quốc tế",
+    "C": "Là mục tiêu cuối cùng của đoàn kết quốc tế",
+    "D": "Là cơ sở cho việc thực hiện đoàn kết quốc tế"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay8-08",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Theo Hồ Chí Minh, nguyên tắc tổ chức và hoạt động của bộ máy Nhà nước ta là gì?",
+   "options": {
+    "A": "Dân chủ lập hiến",
+    "B": "Phê bình và tự phê bình",
+    "C": "Tập trung dân chủ",
+    "D": "Hiệp thương dân chủ"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay8-09",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Với Hồ Chí Minh, sức mạnh thời đại là sức mạnh của phong trào cách mạng thế giới, đó còn là sức mạnh của chủ nghĩa Mác – Lênin được xác lập bởi thắng lợi nào?",
+   "options": {
+    "A": "Thắng lợi của Cách mạng dân tộc dân chủ nhân dân",
+    "B": "Thắng lợi của Cách mạng tháng Mười Nga",
+    "C": "Thắng lợi của Cách mạng tháng Tám",
+    "D": "Thắng lợi của các cách mạng khoa học kỹ thuật trên thế giới"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay8-10",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Khi xác định lực lượng cách mạng trong cách mạng giải phóng dân tộc là toàn dân, Hồ Chí Minh cũng lưu ý rằng không được quên lực lượng nào là người chủ cách mệnh và là gốc cách mệnh?",
+   "options": {
+    "A": "Giai cấp công nhân",
+    "B": "Công - nông - trí",
+    "C": "Giai cấp tư sản",
+    "D": "Công - nông"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay8-11",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Nội dung cơ bản của bản Yêu sách của nhân dân An Nam mà Nguyễn Ái Quốc gửi đến Hội nghị Vécxây (năm 1919) là gì?",
+   "options": {
+    "A": "Đòi quyền độc lập của dân tộc",
+    "B": "Đòi quyền tự do, dân chủ cho nhân dân Việt Nam",
+    "C": "Đòi quyền giải phóng dân tộc",
+    "D": "Đòi quyền tự trị của dân tộc"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay8-12",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Tên gọi của mặt trận dân tộc thống nhất mà Hồ Chí Minh thành lập sau khi về nước năm 1941 là gì?",
+   "options": {
+    "A": "Hội Phản đế đồng minh",
+    "B": "Mặt trận Việt Minh",
+    "C": "Mặt trận Dân chủ Đông Dương",
+    "D": "Mặt trận Nhân dân phản đế Đông Dương"
+   },
+   "answer": [
+    "B"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 5
+  },
+  {
+   "id": "thay8-13",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Theo giáo trình Tư tưởng Hồ Chí Minh, phong trào nào trong các phong trào sau đây là tiêu biểu cho phong trào đấu tranh yêu nước ở miền Nam Việt Nam từ năm 1858 đến cuối thế kỷ XIX?",
+   "options": {
+    "A": "Trần Tấn, Đặng Như Mai, Phan Đình Phùng",
+    "B": "Nguyễn Thiện Thuật, Hoàng Hoa Thám",
+    "C": "Trương Định, Nguyễn Trung Trực",
+    "D": "Phạm Bành và Đinh Công Tráng, Nguyễn Quang Bích"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay8-14",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Đâu là bước ngoặt quan trọng trong cuộc đời Hồ Chí Minh, từ chủ nghĩa yêu nước kết hợp chặt chẽ với lập trường cách mạng vô sản?",
+   "options": {
+    "A": "Bỏ phiếu tán thành Quốc tế Cộng sản, tham gia sáng lập Đảng Cộng sản Pháp (từ ngày 25 đến ngày 30/12/1920)",
+    "B": "Đọc được Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của V.I. Lênin (7/1920)",
+    "C": "Tham gia phong trào công nhân Pháp đấu tranh chống chủ nghĩa thực dân (năm 1917)",
+    "D": "Lấy tên Nguyễn Ái Quốc, thay mặt Hội người Việt Nam yêu nước ở Pháp gửi Yêu sách của nhân dân An Nam tới Hội nghị Vécxây (18/6/1919)"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay8-15",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Nhà nước Việt Nam ngay từ khi mới ra đời đã nhất quán mục tiêu gì?",
+   "options": {
+    "A": "Quyền lực nhà nước là thống nhất thuộc về giai cấp nông dân",
+    "B": "Sẽ là nhà nước của toàn dân, của mọi giai cấp",
+    "C": "Cán bộ, đảng viên cần làm quan cách mạng",
+    "D": "Lấy quyền lợi của dân tộc làm nền tảng"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay8-16",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Theo Hồ Chí Minh, ưu điểm lớn nhất của chủ nghĩa Mác là gì?",
+   "options": {
+    "A": "Phương pháp làm việc biện chứng",
+    "B": "Coi giải phóng dân tộc là nhiệm vụ hàng đầu của giai cấp công nhân",
+    "C": "Coi đấu tranh giai cấp là động lực phát triển của xã hội",
+    "D": "Chủ nghĩa nhân đạo chiến đấu"
+   },
+   "answer": [
+    "A"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay8-17",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Thời kỳ vượt qua thử thách, giữ vững đường lối, phương pháp cách mạng Việt Nam đúng đắn, sáng tạo là thời kỳ nào trong quá trình hình thành và phát triển tư tưởng Hồ Chí Minh?",
+   "options": {
+    "A": "Thời kỳ 1911 - 1920",
+    "B": "Thời kỳ 1920 - 1930",
+    "C": "Thời kỳ 1941 - 1969",
+    "D": "Thời kỳ 1930 - 1941"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 2
+  },
+  {
+   "id": "thay8-18",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Theo tư tưởng Hồ Chí Minh, ở Việt Nam và các nước thuộc địa do hoàn cảnh lịch sử - chính trị khác với châu Âu nên phải ưu tiên thứ tự giải phóng là gì?",
+   "options": {
+    "A": "Giải phóng con người - giải phóng giai cấp - giải phóng dân tộc - giải phóng xã hội",
+    "B": "Giải phóng giai cấp - giải phóng dân tộc - giải phóng xã hội - giải phóng con người",
+    "C": "Giải phóng xã hội - giải phóng giai cấp - giải phóng dân tộc - giải phóng con người",
+    "D": "Giải phóng dân tộc - giải phóng xã hội - giải phóng giai cấp - giải phóng con người"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
+  },
+  {
+   "id": "thay8-19",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "“Trong Đảng thực hành dân chủ rộng rãi, thường xuyên và nghiêm chỉnh tự phê bình và phê bình là cách tốt nhất để củng cố và phát triển sự đoàn kết và thống nhất của Đảng. Phải có tình đồng chí thương yêu lẫn nhau”. Phát biểu về những nguyên tắc hoạt động của Đảng vừa nêu được Hồ Chí Minh đưa ra trong tác phẩm nào?",
+   "options": {
+    "A": "Thường thức chính trị",
+    "B": "Chính cương vắn tắt",
+    "C": "Di chúc",
+    "D": "Đường Cách mệnh"
+   },
+   "answer": [
+    "C"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 4
+  },
+  {
+   "id": "thay8-20",
+   "exams": [
+    "Đề PT 20 câu"
+   ],
+   "question": "Đâu không phải là yêu cầu của Hồ Chí Minh sau thắng lợi của Cách mạng Tháng Tám năm 1945?",
+   "options": {
+    "A": "Làm cho dân có chỗ ở",
+    "B": "Làm cho dân có học hành",
+    "C": "Làm cho dân có ăn",
+    "D": "Làm cho dân có tài chính"
+   },
+   "answer": [
+    "D"
+   ],
+   "uncertain": false,
+   "note": "",
+   "image": "",
+   "sources": [],
+   "chapter": 3
   }
  ]
 }

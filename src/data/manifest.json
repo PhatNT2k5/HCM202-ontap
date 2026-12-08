@@ -4,8 +4,8 @@
   "exams": 18,
   "examSlots": 1040,
   "feQuestions": 518,
-  "teacherQuestions": 361,
-  "teacherSets": 7,
+  "teacherQuestions": 381,
+  "teacherSets": 8,
   "perExam": {
    "FA24": 60,
    "FA24 RE": 60,
@@ -41,17 +41,18 @@
    "thay-4": 55,
    "thay-5": 51,
    "thay-6": 50,
-   "thay-7": 65
+   "thay-7": 65,
+   "thay-8": 20
   },
   "multiAnswer": 9,
   "threeOptions": 54,
   "uncertain": 21,
   "sourceImages": 1040,
   "whyFe": 518,
-  "whyTeacher": 220,
+  "whyTeacher": 240,
   "optionNotes": 518
  },
- "datasetSha256": "04904855fea97d4909310e171e3191ede0735df47ab797aeb958d861c02a22d5",
+ "datasetSha256": "9b7cdc5e9fe5b1876491e046669efd2645e7293e541d301d757c6a86c121d916",
  "questions": {
   "fa24-001": "13c0b5de234eea9616ce6c10c3cddd5d942d271075985762fb973df561467d02",
   "fa24-002": "fef6f092a5bf8fccc7f07195f3e4e544aff029dd46a3ff655c9f7a73caf1dfa0",
@@ -931,6 +932,26 @@
   "thay7-62": "503ed0cf80576e14cf96eff322586c1e955c21b0df65314b0281b05c3f8876f3",
   "thay7-63": "cfa6e5c947c63721d5d3e92509a408d1f01620cdfba6365e555be21c8e266643",
   "thay7-64": "1160537c62e9adad892929135d12ce0a540c30414c65d83701aa3c2a8ff42d15",
-  "thay7-65": "b9327ce279ebbb4cb1522f5b980916cdfb4800ee7cb5da8db8dab7871b03eeae"
+  "thay7-65": "b9327ce279ebbb4cb1522f5b980916cdfb4800ee7cb5da8db8dab7871b03eeae",
+  "thay8-01": "7d35e2d6017fd3e66726edee14695a222deb019b5a08a1f85136bb5a3f2ab268",
+  "thay8-02": "9a49c82be476dda2d7d115f59d04fe8d9b78ece50598e795424076cf051ba7d1",
+  "thay8-03": "48aff143ab4ca1e6a91d43114255ea8296e9b9f37f27e4265bce8ee85a8a0232",
+  "thay8-04": "232ca9c661b40a0ded1ae667ae8ca76e8c7af9023581f5e4b7de47a5980539d5",
+  "thay8-05": "9fddc4718c6f938d21c37c96e8a43cb06805021e06c3975e64794aa88ea136b5",
+  "thay8-06": "d885122e4f8bc2ffdd155976916caf9e916bc693384395ff1f0b549159bbef0a",
+  "thay8-07": "2f5ce7dd91cf78b0c73edf0c5be0ee5b06c714fef9d00dc3b4697a5fc588d79b",
+  "thay8-08": "5cc6db56e20476458894e6a4db0f65d856374edb6c95123b6bd2537f8f1dcd52",
+  "thay8-09": "cddad35796d0a31206d1dde49c33edf840d21209513149e235ec07295fe520c1",
+  "thay8-10": "f04d0673a4f82aa5483fb7e20006195a0f94c79184060d1785ddb94abb119916",
+  "thay8-11": "f59a2e732bbe15b1f8fe98f7fe2d2481c7771543753047d51aab78b1ca942f72",
+  "thay8-12": "4f48a4de71fb91290f919b4e0472de6aec6b6e5cb1afc1c6e539808a49a31586",
+  "thay8-13": "099f53f9ba863a97f22f68c5ed5ae2a3dbc8ab6671c6bb8e4a47e4e45a873108",
+  "thay8-14": "bdca87c341ec2a8201b375efe0143dc4339c735945a5e54999f9e59675d0e44d",
+  "thay8-15": "c6203621224dbc57127bfdb3c0c88fdc04290123f915296b729c49fd82f47268",
+  "thay8-16": "4c4516ac87f9e5e9f76de132c3f3576b64e2ff034c07960d6f07a097552478c9",
+  "thay8-17": "97aa5ca82b4e70aff77c0b44a6fc539d4323473cadf62741c651023e0f37f023",
+  "thay8-18": "732fa6473e07b8bf9a9de5757f8691668cf6e3aa42db0c033a78561dfbdde085",
+  "thay8-19": "ca061bf9debe6788d5e8164c399a9fc5e83fda2ddf4bc674ecfa16feb8bcaecd",
+  "thay8-20": "850d43cd5a5ab97d6b9188109af1ce53fe253b657507bb2cfd2e5aaa981a8388"
  }
 }

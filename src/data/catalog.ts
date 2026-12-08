@@ -21,7 +21,7 @@ export const TEACHER_SET_BY_ID = new Map<string, TeacherSet>([
     {
       id: TEACHER_ALL_ID,
       title: 'Tất cả đề của thầy',
-      subtitle: `Trộn ${TEACHER_QUESTIONS.length} câu từ ${TEACHER_SETS.length} trò chơi`,
+      subtitle: `Trộn ${TEACHER_QUESTIONS.length} câu từ ${TEACHER_SETS.length} bộ`,
       questionIds: TEACHER_QUESTIONS.map((q) => q.id),
     },
   ],
@@ -101,6 +101,15 @@ export const CHAPTERS: Chapter[] = [
 ]
 
 export const CHAPTER_BY_ID = new Map(CHAPTERS.map((c) => [c.id, c]))
+
+/** Roman chapter badge of a teacher set: "IV", or a range such as "II–V" when its questions span chapters. */
+export function teacherSetChapterLabel(set: TeacherSet): string {
+  const chapters = set.questionIds.map((id) => QUESTION_BY_ID.get(id)?.chapter).filter((c): c is number => c !== undefined)
+  if (!chapters.length) return '?'
+  const roman = (id: number): string => CHAPTER_BY_ID.get(id)?.roman ?? '?'
+  const [lo, hi] = [Math.min(...chapters), Math.max(...chapters)]
+  return lo === hi ? roman(lo) : `${roman(lo)}–${roman(hi)}`
+}
 
 export function questionsOfChapter(chapter: number): Question[] {
   return QUESTIONS.filter((q) => q.chapter === chapter)

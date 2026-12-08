@@ -20,6 +20,8 @@ Only the named sets are (re)extracted; the other sets in the staging teacher.jso
   thay-6 = Trúc Xanh                  (Chương 5, đại đoàn kết; the game has no explanations)
   thay-7 = Ghép Hình Đoàn Kết         (Chương 5, đại đoàn kết; a Vite app, pass its JS bundle
                                        assets/index-*.js; the picture-word rounds are skipped)
+  thay-8 = Đề PT 20 câu               (Chương II–V; a practice paper typed into scripts/teacher_pt.json,
+                                       answers written by hand since the paper had none)
 """
 
 from __future__ import annotations
@@ -275,6 +277,39 @@ def game7(bundle: str, title: str) -> tuple[list[Question], dict[str, str]]:
     return questions, {}
 
 
+def game8(source: str, title: str) -> tuple[list[Question], dict[str, str]]:
+    """Đề PT: a 20-question practice paper typed into scripts/teacher_pt.json.
+
+    The paper came without an answer key, so `answer` and `why` there were written by
+    hand against the textbook. Options keep the paper's own A–D order (no shuffle), so
+    the letters match the paper; question 2 has three correct options.
+    """
+    bank = json.loads(source)
+    questions: list[Question] = []
+    why: dict[str, str] = {}
+    for item in bank:
+        qid = f"thay8-{item['n']:02d}"
+        options = {k: v.strip() for k, v in item["options"].items()}
+        if list(options) != LETTERS or not item["answer"] or not set(item["answer"]) <= set(options):
+            raise ValueError(f"Đề PT question {item['n']}: bad options or answer")
+        questions.append(
+            {
+                "id": qid,
+                "exams": [title],
+                "question": item["q"].strip(),
+                "options": options,
+                "answer": sorted(item["answer"]),
+                "uncertain": False,
+                "note": "",
+                "image": "",
+                "sources": [],
+                "chapter": item["chapter"],
+            }
+        )
+        why[qid] = item["why"]
+    return questions, why
+
+
 Extractor = Callable[[str, str], tuple[list[Question], dict[str, str]]]
 
 GAMES: list[tuple[str, str, str, Extractor]] = [
@@ -299,6 +334,12 @@ GAMES: list[tuple[str, str, str, Extractor]] = [
         "Ghép Hình Đoàn Kết",
         "Chương V: đại đoàn kết toàn dân tộc và đoàn kết quốc tế (trò chơi không kèm giải thích, bỏ phần đuổi hình bắt chữ)",
         game7,
+    ),
+    (
+        "thay-8",
+        "Đề PT 20 câu",
+        "Đề thi PT mẫu, Chương II–V (đề gốc không kèm đáp án; đáp án và giải thích soạn theo giáo trình)",
+        game8,
     ),
 ]
 GAME_ORDER = [g[0] for g in GAMES]

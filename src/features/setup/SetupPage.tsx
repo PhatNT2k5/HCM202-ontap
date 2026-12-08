@@ -3,18 +3,16 @@ import { useId, useState, type FormEvent, type ReactNode } from 'react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
 import {
   CHAPTERS,
-  CHAPTER_BY_ID,
   EXAMS,
   EXAM_BY_ID,
   MOCK_DEFAULTS,
   PT_DEFAULTS,
   PT_EXAM_ID,
   QUESTIONS,
-  QUESTION_BY_ID,
   TEACHER_SETS,
   ptPoolIds,
+  teacherSetChapterLabel,
 } from '../../data/catalog'
-import type { TeacherSet } from '../../data/types'
 import { Button } from '../../design/components/Button'
 import { Card } from '../../design/components/Card'
 import { cn } from '../../lib/cn'
@@ -196,10 +194,6 @@ function MockSetup() {
   )
 }
 
-function setChapter(set: TeacherSet): string {
-  const first = QUESTION_BY_ID.get(set.questionIds[0] ?? '')
-  return CHAPTER_BY_ID.get(first?.chapter ?? 0)?.roman ?? '?'
-}
 
 /** Midterm progress test: a short timed run drawn only from the teacher's questions. */
 function PtSetup() {
@@ -229,7 +223,7 @@ function PtSetup() {
         <div role="group" aria-label="Bộ đề của thầy" className="flex flex-wrap gap-2">
           {TEACHER_SETS.map((set) => (
             <Chip key={set.id} pressed={sets.includes(set.id)} onClick={() => toggle(set.id)} title={set.subtitle}>
-              <span className="text-ink-faint">{setChapter(set)}</span> {set.title}
+              <span className="text-ink-faint">{teacherSetChapterLabel(set)}</span> {set.title}
             </Chip>
           ))}
           <Button variant="ghost" size="sm" className="h-10" onClick={() => setSets(TEACHER_SETS.map((s) => s.id))}>

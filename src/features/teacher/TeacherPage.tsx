@@ -2,7 +2,7 @@ import { Check, GraduationCap, PlayCircle, Star, X } from 'lucide-react'
 import { PageLayout, PageTitle } from '../../app/PageLayout'
 import { listPlan } from '../quiz/partProgress'
 import { PartLinks } from '../quiz/PartLinks'
-import { CHAPTER_BY_ID, PT_DEFAULTS, QUESTION_BY_ID, TEACHER_ALL_ID, TEACHER_QUESTIONS, TEACHER_SETS, TEACHER_SET_BY_ID } from '../../data/catalog'
+import { PT_DEFAULTS, TEACHER_ALL_ID, TEACHER_QUESTIONS, TEACHER_SETS, TEACHER_SET_BY_ID, teacherSetChapterLabel } from '../../data/catalog'
 import type { TeacherSet } from '../../data/types'
 import { ButtonLink } from '../../design/components/Button'
 import { Card } from '../../design/components/Card'
@@ -13,8 +13,7 @@ import { useProgress, type ProgressState } from '../progress/progressStore'
 
 function badgeOf(set: TeacherSet): string | null {
   if (set.id === TEACHER_ALL_ID) return null
-  const first = QUESTION_BY_ID.get(set.questionIds[0] ?? '')
-  return CHAPTER_BY_ID.get(first?.chapter ?? 0)?.roman ?? '?'
+  return teacherSetChapterLabel(set)
 }
 
 function SetRow({ set, progress }: { set: TeacherSet; progress: ProgressState }) {
@@ -92,7 +91,7 @@ export function TeacherPage() {
   return (
     <PageLayout crumbs={[{ label: 'HCM202', href: href('/') }, { label: 'Đề của thầy' }]}>
       <PageTitle
-        lead={`${TEACHER_QUESTIONS.length} câu trích từ ${TEACHER_SETS.length} trò chơi ôn tập thầy làm, kèm giải thích theo giáo trình nếu trò chơi có. Làm đúng ở đây cũng được tính vào điểm thành thạo và hòn đảo.`}
+        lead={`${TEACHER_QUESTIONS.length} câu trong ${TEACHER_SETS.length} bộ (các trò chơi ôn tập thầy làm và một đề PT mẫu), kèm giải thích theo giáo trình nếu trò chơi có. Làm đúng ở đây cũng được tính vào điểm thành thạo và hòn đảo.`}
       >
         Đề của thầy
       </PageTitle>
