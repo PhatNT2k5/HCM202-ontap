@@ -22,7 +22,8 @@ Mở link Vercel của app rồi:
 - **518 câu duy nhất** gộp từ 1.040 câu của 18 đề (câu trùng giữa các đề được gộp, kể cả khi thứ tự A/B/C/D khác nhau — đáp án được ánh xạ lại).
 - Chế độ ôn: **theo đề** (đúng thứ tự đề gốc), **theo chương** (I–VI), **trộn ngẫu nhiên N câu** (lọc theo chương, bỏ câu chưa chắc), **thi thử hẹn giờ** (mặc định 60 câu / 60 phút, chỉ hiện đáp án khi nộp, hết giờ tự nộp), **ôn câu sai**.
 - Chọn đáp án là biết ngay đúng/sai, mèo pixel vui/buồn; nút **xem ảnh gốc** (mỗi đề chứa câu đó một tab).
-- Câu **chưa chắc** (21 câu) có nhãn cảnh báo; ghi chú chỉ hiện sau khi trả lời để không lộ đáp án.
+- Câu **chưa chắc** (20 câu) có nhãn cảnh báo; ghi chú chỉ hiện sau khi trả lời để không lộ đáp án.
+- Câu có **đáp án in sẵn trên ảnh đề** (FA26 C1, FA26 C2) chấm theo đáp án in đó, kể cả khi bình luận chọn khác (16 câu, ghi trong `scripts/overrides.json`). Giải thích của các câu này ghi "Lưu ý" khi đáp án in trái với giáo trình. Ô được tick trong ảnh chụp lúc làm bài (SP24, SU24) không phải đáp án; khung ảnh gốc ghi chú điều đó (`src/data/explain/ticked-screenshots.json`).
 - Hỗ trợ câu **nhiều đáp án** (10 câu "Choose 2/3 answers") và câu chỉ có 3 lựa chọn.
 - Tiến độ, câu sai, điểm, bài làm dở lưu trong **localStorage**; reload giữa bài vẫn tiếp tục được. Trang **thống kê** theo đề, theo chương, lịch sử làm bài.
 - Phím tắt: `A` `B` `C` `D` (hoặc `1`–`4`) chọn, `Enter` kiểm tra / câu tiếp, `←` `→` chuyển câu, `I` xem ảnh gốc, `G` mở giải thích, `Esc` đóng ảnh.

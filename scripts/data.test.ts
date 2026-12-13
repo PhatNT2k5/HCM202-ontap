@@ -52,17 +52,33 @@ describe('question bank integrity', () => {
   })
 })
 
-/** Proof-reading fixes made after v1, each also recorded in scripts/question_fixes.json. */
-const FIXED_SINCE_V1 = [
-  'fe fa26-c2-038: field "options" differs', // OCR "Liên mình" → "Liên minh"
+/**
+ * FA26 C1/C2 questions switched after v1 to the answer key printed on the paper, where the
+ * community vote had picked another option (recorded per paper in scripts/overrides.json).
+ */
+const PRINTED_KEY_IDS = [
+  'fa24-034', 'fa25-044', 'fa26-c1-003', 'fa26-c1-009', 'fa26-c1-014', 'fa26-c1-028', 'fa26-c1-029', 'fa26-c1-033',
+  'fa26-c1-036', 'fa26-c1-039', 'fa26-c1-045', 'fa26-c1-048', 'fa26-c1-050', 'fa26-c1-055', 'fa26-c1-057', 'fa26-c2-038',
 ]
+
+/** Every intended change since v1; anything else is an accidental edit. */
+const FIXED_SINCE_V1 = [
+  ...PRINTED_KEY_IDS.flatMap((id) => [`fe ${id}: field "answer" differs`, `fe ${id}: field "sources" differs`]),
+  // the printed key settles what used to be flagged as doubtful
+  'fe fa26-c1-009: field "note" differs',
+  'fe fa26-c1-014: field "uncertain" differs',
+  'fe fa26-c1-014: field "note" differs',
+  'fe fa26-c2-038: field "options" differs', // OCR "Liên mình" → "Liên minh" (scripts/question_fixes.json)
+  'why explanations differ', // rewritten for the printed-key answers
+  'option notes differ',
+].sort()
 
 describe.runIf(hasLegacyTag())('migration from app v1 (tag legacy-v1)', () => {
   it('is identical to v1 in every field of every question, exam and explanation, bar the listed fixes', () => {
     const legacy = loadDataset(parseSource('git:legacy-v1'), LEGACY_FILES)
     const { kept, added } = splitAddedTeacherSets(legacy, current)
     expect(added).toEqual(['thay-5', 'thay-6', 'thay-7', 'thay-8'])
-    expect(compareDatasets(legacy, kept)).toEqual(FIXED_SINCE_V1)
+    expect(compareDatasets(legacy, kept).sort()).toEqual(FIXED_SINCE_V1)
   })
 })
 

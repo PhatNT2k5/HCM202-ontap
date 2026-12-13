@@ -1404,7 +1404,7 @@
    "D": "Từ năm 1890 - 1911: Thời kỳ vượt qua thử thách, kiên trì giữ vững lập trường cách mạng"
   },
   "answer": [
-   "B"
+   "C"
   ],
   "uncertain": false,
   "note": "",
@@ -1414,31 +1414,31 @@
     "exam": "FA24",
     "number": 34,
     "image": "q/HCM202-FA24-FE/hcm202-fa24-fe_034.webp",
-    "answer": "B"
+    "answer": "C"
    },
    {
     "exam": "FA26 C2",
     "number": 13,
     "image": "q/HCM202-FA26-C2-FE/hcm202-fa26-c2-fe_013.webp",
-    "answer": "B"
+    "answer": "C"
    },
    {
     "exam": "SP24",
     "number": 28,
     "image": "q/HCM202-SP24-FE/hcm202-sp24-fe_028.webp",
-    "answer": "B"
+    "answer": "C"
    },
    {
     "exam": "SU25",
     "number": 37,
     "image": "q/HCM202-SU25-FE/hcm202-su25-fe_037.webp",
-    "answer": "B"
+    "answer": "C"
    },
    {
     "exam": "SU26 B5",
     "number": 4,
     "image": "q/HCM202-SU26-B5-FE/hcm202-su26-b5-fe_004.webp",
-    "answer": "B"
+    "answer": "C"
    }
   ],
   "chapter": 2
@@ -5972,7 +5972,7 @@
    "D": "Không dân chủ"
   },
   "answer": [
-   "A"
+   "C"
   ],
   "uncertain": false,
   "note": "",
@@ -5982,19 +5982,19 @@
     "exam": "FA25",
     "number": 44,
     "image": "q/HCM202-FA25-FE/hcm202-fa25-fe_044.webp",
-    "answer": "A"
+    "answer": "C"
    },
    {
     "exam": "FA26 C1",
     "number": 27,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_027.webp",
-    "answer": "A"
+    "answer": "C"
    },
    {
     "exam": "SP25",
     "number": 48,
     "image": "q/HCM202-SP25-FE/hcm202-sp25-fe_048.webp",
-    "answer": "A"
+    "answer": "C"
    }
   ],
   "chapter": 5
@@ -6537,7 +6537,7 @@
    "D": "Mục tiêu xã hội"
   },
   "answer": [
-   "C"
+   "D"
   ],
   "uncertain": false,
   "note": "",
@@ -6547,7 +6547,7 @@
     "exam": "FA26 C1",
     "number": 3,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_003.webp",
-    "answer": "C"
+    "answer": "D"
    }
   ],
   "chapter": 3
@@ -6734,23 +6734,23 @@
    "D": "Chế độ chuyên chính vô sản"
   },
   "answer": [
-   "A"
+   "B"
   ],
   "uncertain": false,
-  "note": "comment: C×2, A×2, B×1; comment chia A/C, ảnh in sẵn B, SP24 B5 chọn A; cần xem lại; ảnh ghi: B",
+  "note": "",
   "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_009.webp",
   "sources": [
    {
     "exam": "FA26 C1",
     "number": 9,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_009.webp",
-    "answer": "A"
+    "answer": "B"
    },
    {
     "exam": "SP24 B5",
     "number": 49,
     "image": "q/HCM202-SP24-B5-FE/hcm202-sp24-b5-fe_049.webp",
-    "answer": "A"
+    "answer": "B"
    }
   ],
   "chapter": 4
@@ -6922,23 +6922,23 @@
    "D": "Do nhân dân kiểm soát"
   },
   "answer": [
-   "D"
+   "A"
   ],
-  "uncertain": true,
-  "note": "comment: D×1; ảnh in sẵn A nhưng SP24 có 3 người chọn D; cần xem lại; ảnh ghi: A comment: D×3, A×1; đề FA26 C1 in sẵn đáp án A; cần xem lại",
+  "uncertain": false,
+  "note": "",
   "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_014.webp",
   "sources": [
    {
     "exam": "FA26 C1",
     "number": 14,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_014.webp",
-    "answer": "D"
+    "answer": "A"
    },
    {
     "exam": "SP24",
     "number": 36,
     "image": "q/HCM202-SP24-FE/hcm202-sp24-fe_036.webp",
-    "answer": "D"
+    "answer": "A"
    }
   ],
   "chapter": 4
@@ -7286,7 +7286,7 @@
    "D": "Tử hình toàn bộ bọn Việt gian, phản động, cường hào gian ác và những kẻ chống lại hoặc phá hoại cải cách ruộng đất"
   },
   "answer": [
-   "B"
+   "A"
   ],
   "uncertain": false,
   "note": "",
@@ -7296,13 +7296,13 @@
     "exam": "FA26 C1",
     "number": 28,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_028.webp",
-    "answer": "B"
+    "answer": "A"
    },
    {
     "exam": "SP24",
     "number": 15,
     "image": "q/HCM202-SP24-FE/hcm202-sp24-fe_015.webp",
-    "answer": "B"
+    "answer": "A"
    }
   ],
   "chapter": 3
@@ -7321,7 +7321,7 @@
    "D": "Hồ Chí Minh"
   },
   "answer": [
-   "D"
+   "C"
   ],
   "uncertain": false,
   "note": "",
@@ -7331,13 +7331,13 @@
     "exam": "FA26 C1",
     "number": 29,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_029.webp",
-    "answer": "D"
+    "answer": "C"
    },
    {
     "exam": "SU25 B5",
     "number": 48,
     "image": "q/HCM202-SU25-B5-FE/hcm202-su25-b5-fe_048.webp",
-    "answer": "D"
+    "answer": "C"
    }
   ],
   "chapter": 3
@@ -7439,7 +7439,7 @@
    "D": "Cộng sản/cảnh giác/bình tĩnh"
   },
   "answer": [
-   "A"
+   "B"
   ],
   "uncertain": false,
   "note": "",
@@ -7449,7 +7449,7 @@
     "exam": "FA26 C1",
     "number": 33,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_033.webp",
-    "answer": "A"
+    "answer": "B"
    }
   ],
   "chapter": 4
@@ -7523,7 +7523,7 @@
    "D": "Không nắm vững chính sách trường kỳ kháng chiến"
   },
   "answer": [
-   "A"
+   "D"
   ],
   "uncertain": false,
   "note": "",
@@ -7533,7 +7533,7 @@
     "exam": "FA26 C1",
     "number": 36,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_036.webp",
-    "answer": "A"
+    "answer": "D"
    }
   ],
   "chapter": 4
@@ -7621,7 +7621,7 @@
    "D": "Tư bản/không đến nơi đến chốn/4 lần rồi."
   },
   "answer": [
-   "B"
+   "D"
   ],
   "uncertain": false,
   "note": "",
@@ -7631,7 +7631,7 @@
     "exam": "FA26 C1",
     "number": 39,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_039.webp",
-    "answer": "B"
+    "answer": "D"
    }
   ],
   "chapter": 3
@@ -7791,7 +7791,7 @@
    "D": "2/3/1946"
   },
   "answer": [
-   "D"
+   "C"
   ],
   "uncertain": false,
   "note": "",
@@ -7801,7 +7801,7 @@
     "exam": "FA26 C1",
     "number": 45,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_045.webp",
-    "answer": "D"
+    "answer": "C"
    }
   ],
   "chapter": 4
@@ -7876,7 +7876,7 @@
    "D": "Di chúc"
   },
   "answer": [
-   "A"
+   "B"
   ],
   "uncertain": false,
   "note": "",
@@ -7886,7 +7886,7 @@
     "exam": "FA26 C1",
     "number": 48,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_048.webp",
-    "answer": "A"
+    "answer": "B"
    }
   ],
   "chapter": 6
@@ -7933,9 +7933,9 @@
    "D": "Tâm lý tiểu nông"
   },
   "answer": [
-   "A",
    "B",
-   "C"
+   "C",
+   "D"
   ],
   "uncertain": false,
   "note": "",
@@ -7945,13 +7945,13 @@
     "exam": "FA26 C1",
     "number": 50,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_050.webp",
-    "answer": "ABC"
+    "answer": "BCD"
    },
    {
     "exam": "SP26 B5 RE",
     "number": 29,
     "image": "q/HCM202-SP26-B5-FE-RE/hcm202-sp26-b5-fe-re_55.webp",
-    "answer": "ABC"
+    "answer": "BCD"
    }
   ],
   "chapter": 4
@@ -8083,7 +8083,7 @@
    "D": "Di chúc"
   },
   "answer": [
-   "C"
+   "D"
   ],
   "uncertain": false,
   "note": "",
@@ -8093,13 +8093,13 @@
     "exam": "FA26 C1",
     "number": 55,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_055.webp",
-    "answer": "C"
+    "answer": "D"
    },
    {
     "exam": "SP26 B5",
     "number": 54,
     "image": "q/HCM202-SP26-B5-FE/hcm202-sp26-b5-fe_054.webp",
-    "answer": "C"
+    "answer": "D"
    }
   ],
   "chapter": 1
@@ -8145,7 +8145,7 @@
    "D": "Đức Phật"
   },
   "answer": [
-   "A"
+   "B"
   ],
   "uncertain": false,
   "note": "",
@@ -8155,7 +8155,7 @@
     "exam": "FA26 C1",
     "number": 57,
     "image": "q/HCM202-FA26-C1-FE/hcm202-fa26-c1-fe_057.webp",
-    "answer": "A"
+    "answer": "B"
    }
   ],
   "chapter": 6
@@ -9190,7 +9190,7 @@
    "D": "Liên minh công-nông và các lực lượng yêu nước khác"
   },
   "answer": [
-   "B"
+   "A"
   ],
   "uncertain": false,
   "note": "",
@@ -9200,25 +9200,25 @@
     "exam": "FA26 C2",
     "number": 38,
     "image": "q/HCM202-FA26-C2-FE/hcm202-fa26-c2-fe_038.webp",
-    "answer": "B"
+    "answer": "A"
    },
    {
     "exam": "SU25 B5",
     "number": 50,
     "image": "q/HCM202-SU25-B5-FE/hcm202-su25-b5-fe_050.webp",
-    "answer": "B"
+    "answer": "A"
    },
    {
     "exam": "SU25",
     "number": 48,
     "image": "q/HCM202-SU25-FE/hcm202-su25-fe_048.webp",
-    "answer": "B"
+    "answer": "A"
    },
    {
     "exam": "SU26 C1",
     "number": 42,
     "image": "q/HCM202-SU26-C1FE/hcm202-su26-fe_042.webp",
-    "answer": "B"
+    "answer": "A"
    }
   ],
   "chapter": 5
