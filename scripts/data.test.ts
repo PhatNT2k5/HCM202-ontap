@@ -52,12 +52,17 @@ describe('question bank integrity', () => {
   })
 })
 
+/** Proof-reading fixes made after v1, each also recorded in scripts/question_fixes.json. */
+const FIXED_SINCE_V1 = [
+  'fe fa26-c2-038: field "options" differs', // OCR "Liên mình" → "Liên minh"
+]
+
 describe.runIf(hasLegacyTag())('migration from app v1 (tag legacy-v1)', () => {
-  it('is identical to v1 in every field of every question, exam and explanation', () => {
+  it('is identical to v1 in every field of every question, exam and explanation, bar the listed fixes', () => {
     const legacy = loadDataset(parseSource('git:legacy-v1'), LEGACY_FILES)
     const { kept, added } = splitAddedTeacherSets(legacy, current)
     expect(added).toEqual(['thay-5', 'thay-6', 'thay-7', 'thay-8'])
-    expect(compareDatasets(legacy, kept)).toEqual([])
+    expect(compareDatasets(legacy, kept)).toEqual(FIXED_SINCE_V1)
   })
 })
 
