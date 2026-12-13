@@ -5,6 +5,7 @@ import type { Question } from '../../data/types'
 import { Dialog } from '../../design/components/Dialog'
 import { cn } from '../../lib/cn'
 import printedKeys from '../../data/explain/printed-keys.json'
+import tickedScreenshots from '../../data/explain/ticked-screenshots.json'
 
 /** Keys stamped on a screenshot (FA26 C1/C2) that the community vote and the textbook overrule. */
 interface PrintedKey {
@@ -13,6 +14,12 @@ interface PrintedKey {
 }
 
 const PRINTED_KEYS: Record<string, PrintedKey | undefined> = printedKeys
+
+/**
+ * Screenshots taken mid-exam (SP24, SU24) where the checkbox the photographer ticked differs
+ * from the graded answer. Only 19 of the 52 ticked screenshots match the key, so a tick is no answer.
+ */
+const TICKED: Record<string, string | undefined> = tickedScreenshots
 
 interface SourceImageDialogProps {
   question: Question | null
@@ -36,6 +43,7 @@ function SourceImages({ question, showAnswer }: { question: Question; showAnswer
   if (!source) return <p className="text-ink-muted">Câu này không có ảnh gốc.</p>
   const url = assetUrl(source.image)
   const printed = PRINTED_KEYS[source.image]
+  const ticked = TICKED[source.image]
   return (
     <div className="space-y-3">
       {question.sources.length > 1 && (
@@ -67,6 +75,12 @@ function SourceImages({ question, showAnswer }: { question: Question; showAnswer
         <p role="note" className="rounded-md border border-line bg-surface-soft p-3 text-sm text-ink">
           Ảnh in sẵn <b>Đáp án: {printed.printed}</b> nhưng đáp án in đó sai, app chấm <b>{source.answer}</b>.{' '}
           {printed.reason}
+        </p>
+      )}
+      {showAnswer && ticked && (
+        <p role="note" className="rounded-md border border-line bg-surface-soft p-3 text-sm text-ink">
+          Ô <b>{ticked}</b> được tick trong ảnh là lựa chọn của người chụp lúc đang làm bài, không phải đáp án. Ở các ảnh
+          có ô tick, chỉ khoảng 1/3 ô tick trùng đáp án đúng.
         </p>
       )}
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-muted">
