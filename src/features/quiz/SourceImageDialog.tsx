@@ -4,6 +4,15 @@ import { assetUrl } from '../../data/catalog'
 import type { Question } from '../../data/types'
 import { Dialog } from '../../design/components/Dialog'
 import { cn } from '../../lib/cn'
+import printedKeys from '../../data/explain/printed-keys.json'
+
+/** Keys stamped on a screenshot (FA26 C1/C2) that the community vote and the textbook overrule. */
+interface PrintedKey {
+  printed: string
+  reason: string
+}
+
+const PRINTED_KEYS: Record<string, PrintedKey | undefined> = printedKeys
 
 interface SourceImageDialogProps {
   question: Question | null
@@ -26,6 +35,7 @@ function SourceImages({ question, showAnswer }: { question: Question; showAnswer
   const source = question.sources[active] ?? question.sources[0]
   if (!source) return <p className="text-ink-muted">Câu này không có ảnh gốc.</p>
   const url = assetUrl(source.image)
+  const printed = PRINTED_KEYS[source.image]
   return (
     <div className="space-y-3">
       {question.sources.length > 1 && (
@@ -53,6 +63,12 @@ function SourceImages({ question, showAnswer }: { question: Question; showAnswer
       <a href={url} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-md border border-line bg-white">
         <img src={url} alt={`Ảnh chụp câu ${source.number} đề ${source.exam}`} className="mx-auto max-h-[65dvh] w-auto" />
       </a>
+      {showAnswer && printed && (
+        <p role="note" className="rounded-md border border-line bg-surface-soft p-3 text-sm text-ink">
+          Ảnh in sẵn <b>Đáp án: {printed.printed}</b> nhưng đáp án in đó sai, app chấm <b>{source.answer}</b>.{' '}
+          {printed.reason}
+        </p>
+      )}
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-muted">
         {showAnswer ? (
           <span>
