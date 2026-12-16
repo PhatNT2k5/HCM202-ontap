@@ -240,7 +240,13 @@
    "B": "1932 - 1935",
    "C": "1936 - 1939",
    "D": "1939 - 1945"
-  }
+  },
+  "replace": [
+   [
+    "Việt Nam tử khoảng",
+    "Việt Nam từ khoảng"
+   ]
+  ]
  },
  "fa26-c1-033": {
   "question": "Hồ Chí Minh căn dặn: “Đối với kẻ địch, người ... phải luôn luôn ..., giữ vững lập trường, quyết không được vì hoàn cảnh hòa bình mà mất ..., phải luôn sẵn sàng đập tan mọi âm mưu độc ác của kẻ địch, bảo vệ những thành quả của cách mạng, bảo vệ lao động hòa bình của nhân dân”. Chọn đáp án đúng nhất điền vào dấu “...” là gì?",
@@ -314,7 +320,13 @@
  "fa26-c1-050": {
   "options": {
    "C": "Phù hoa, xa xỉ"
-  }
+  },
+  "replace": [
+   [
+    "văn hoa phải",
+    "văn hóa phải"
+   ]
+  ]
  },
  "fa26-c1-051": {
   "options": {
@@ -448,7 +460,13 @@
   "question": "“Người cách mạng phải có ... làm nền tảng, mới hoàn thành được nhiệm vụ cách mạng vẻ vang”. Đâu là cụm từ còn thiếu trong dấu [...]?"
  },
  "fa26-re-045": {
-  "question": "Theo Hồ Chí Minh: Con người có tính xã hội, là con người xã hội, thành viên của một cộng đồng xã hội. Được hiểu là?"
+  "question": "Theo Hồ Chí Minh: Con người có tính xã hội, là con người xã hội, thành viên của một cộng đồng xã hội. Được hiểu là?",
+  "replace": [
+   [
+    "Xây dụng",
+    "Xây dựng"
+   ]
+  ]
  },
  "fa26-re-046": {
   "question": "Theo Hồ Chí Minh: Con người là động lực của cách mạng, con người là vốn quý nhất, động lực, nhân tố “...” của sự nghiệp cách mạng. Dấu “...” là phương án nào?",
@@ -474,7 +492,13 @@
   "options": {
    "A": "Có ý thức làm chủ, tinh thần tập thể XHCN và tư tưởng mình vì mọi người.",
    "C": "Lấy gương người tốt, việc tốt hằng ngày để giáo dục lẫn nhau."
-  }
+  },
+  "replace": [
+   [
+    "Xây dụng",
+    "Xây dựng"
+   ]
+  ]
  },
  "fa26-re-052": {
   "question": "“Suốt đời học tập đạo đức, tác phong của Người, bồi dưỡng phẩm chất cách mạng, không sợ gian khổ, không sợ hy sinh, rèn luyện mình thành những chiến sĩ trung thành với Đảng, với dân, xứng đáng là đồng chí, là học trò của Hồ Chủ tịch”. Lời khẳng định trên được nêu ra tại văn kiện nào?"
@@ -575,7 +599,13 @@
   "question": "Con người trong quan điểm của Hồ Chí Minh được nhìn nhận như một:",
   "options": {
    "B": "Tế bào"
-  }
+  },
+  "replace": [
+   [
+    "Chỉnh thế",
+    "Chỉnh thể"
+   ]
+  ]
  },
  "sp24-b5-028": {
   "question": "Khi nói về mặt trận, Hồ Chí Minh cho rằng:",
@@ -633,7 +663,13 @@
   }
  },
  "sp24-b5-045": {
-  "question": "Theo Hồ Chí Minh, vi trùng rất độc này đẻ ra... không dám đổi mới sáng tạo. Người đang đề cập đến vấn đề gì?"
+  "question": "Theo Hồ Chí Minh, vi trùng rất độc này đẻ ra... không dám đổi mới sáng tạo. Người đang đề cập đến vấn đề gì?",
+  "replace": [
+   [
+    "Chú nghĩa",
+    "Chủ nghĩa"
+   ]
+  ]
  },
  "sp24-b5-047": {
   "question": "Theo Hồ Chí Minh, ưu điểm lớn nhất của học thuyết Khổng Tử là gì?",
@@ -918,7 +954,13 @@
  "sp25-004": {
   "options": {
    "A": "Văn hóa đứng ngoài kinh tế"
-  }
+  },
+  "replace": [
+   [
+    "không thế đứng",
+    "không thể đứng"
+   ]
+  ]
  },
  "sp25-005": {
   "question": "Điền vào chỗ trống theo tư tưởng Hồ Chí Minh: “Nền văn hoá xã hội chủ nghĩa là một nền văn hoá lấy ....... của đồng bào làm cơ sở”.",
@@ -1684,7 +1726,13 @@
  "fa24-033": {
   "options": {
    "B": "Năm 1909-1911"
-  }
+  },
+  "replace": [
+   [
+    "Năm 1906 - 1909",
+    "Năm 1908 - 1909"
+   ]
+  ]
  },
  "fa24-001": {
   "question": "Đâu là phương án chính xác nhất và đầy đủ nhất theo quan điểm Hồ Chí Minh về văn hóa?"
@@ -1714,5 +1762,65 @@
    "Liên mình",
    "Liên minh"
   ]
- ]
+ ],
+ "fa24-025": {
+  "replace": [
+   [
+    "nhân mạnh",
+    "nhấn mạnh"
+   ]
+  ]
+ },
+ "fa24-re-010": {
+  "replace": [
+   [
+    "cần bộ",
+    "cán bộ"
+   ],
+   [
+    "như thể nào",
+    "như thế nào"
+   ]
+  ]
+ },
+ "fa25-040": {
+  "replace": [
+   [
+    "niệm tin",
+    "niềm tin"
+   ]
+  ]
+ },
+ "fa26-c1-002": {
+  "replace": [
+   [
+    "Tân Hỏi",
+    "Tân Hợi"
+   ]
+  ]
+ },
+ "fa26-re-053": {
+  "replace": [
+   [
+    "Kiến định",
+    "Kiên định"
+   ]
+  ]
+ },
+ "fa24-019": {
+  "replace": [
+   [
+    "giữa giữa",
+    "giữa"
+   ]
+  ]
+ },
+ "fa24-059": {
+  "replace": [
+   [
+    "trong trong",
+    "trong"
+   ]
+  ]
+ }
 }

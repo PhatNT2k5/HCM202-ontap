@@ -69,6 +69,27 @@ const FIXED_SINCE_V1 = [
   'fe fa26-c1-014: field "uncertain" differs',
   'fe fa26-c1-014: field "note" differs',
   'fe fa26-c2-038: field "options" differs', // OCR "Liên mình" → "Liên minh" (scripts/question_fixes.json)
+  // second proof-reading pass against the screenshots (scripts/question_fixes.json)
+  ...[
+    ['fa24-019', 'options'], // "giữa giữa" printed twice on the paper
+    ['fa24-025', 'question'], // "nhân mạnh" → "nhấn mạnh"
+    ['fa24-033', 'options'], // OCR "1906 - 1909" → "1908 - 1909"
+    ['fa24-059', 'question'], // "trong trong" printed twice on the paper
+    ['fa24-re-010', 'question'], // "cần bộ … như thể nào" → "cán bộ … như thế nào"
+    ['fa25-040', 'options'], // "niệm tin" → "niềm tin"
+    ['fa26-c1-002', 'options'], // "Tân Hỏi" → "Tân Hợi"
+    ['fa26-c1-032', 'question'], // "tử khoảng" → "từ khoảng"
+    ['fa26-c1-050', 'question'], // "văn hoa" (misprint on the paper) → "văn hóa"
+    ['fa26-re-045', 'options'], // "Xây dụng" → "Xây dựng"
+    ['fa26-re-050', 'question'], // "Xây dụng" → "Xây dựng"
+    ['fa26-re-053', 'options'], // "Kiến định" → "Kiên định"
+    ['sp24-b5-027', 'options'], // "Chỉnh thế" → "Chỉnh thể"
+    ['sp24-b5-045', 'options'], // "Chú nghĩa" → "Chủ nghĩa"
+    ['sp25-004', 'options'], // "không thế" → "không thể"
+  ].map(([id, field]) => `fe ${id}: field "${field}" differs`),
+  // FA26 RE #57 prints the same A–D order as SP24/SU26 RE, so its key is C, not the CSV's B
+  'fe fa26-re-057: field "sources" differs',
+  'fe fa26-re-057: field "note" differs',
   'why explanations differ', // rewritten for the printed-key answers
   'option notes differ',
 ].sort()
