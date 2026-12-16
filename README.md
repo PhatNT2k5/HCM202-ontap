@@ -13,7 +13,7 @@ Mở link Vercel của app rồi:
 | **Tablet Android** (Chrome) | Bấm **Cài app**, hoặc menu **⋮** → **Cài đặt ứng dụng**. |
 
 - Sau lần mở đầu, giao diện + 518 câu hỏi đã có sẵn **offline**. Ảnh gốc được lưu khi xem; muốn lưu hết một lần thì vào **Thống kê → App & dùng offline → Tải toàn bộ ảnh gốc (~34 MB)**.
-- Khi có bản mới, app hiện thông báo **Cập nhật** (không tự tải lại giữa lúc đang thi).
+- Khi có bản mới, app hiện thông báo **Cập nhật**; nếu chưa bấm, app tự cập nhật lúc bạn chuyển sang cửa sổ/tab khác (bài làm dở đã được lưu nên không mất gì, không bao giờ tải lại khi bạn đang nhìn vào bài).
 - Tiến độ lưu riêng trên từng thiết bị (localStorage), không đồng bộ giữa laptop và tablet.
 - Giữ chuột phải / nhấn giữ icon app để mở nhanh: Ôn câu sai, Thi thử, Thống kê.
 

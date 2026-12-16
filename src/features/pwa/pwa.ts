@@ -79,9 +79,18 @@ export function initPwa(): void {
   window.matchMedia?.('(display-mode: standalone)').addEventListener?.('change', () => patch({ standalone: detectStandalone() }))
 
   if (!('serviceWorker' in navigator)) return
+  // The update notice is not shown on the quiz page and can be dismissed, so a learner
+  // could stay on an old question bank for days. Sessions are saved (a mock keeps an
+  // absolute deadline), so a reload while the window is hidden loses nothing.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && state.needRefresh) void applyUpdate()
+  })
   try {
     updateServiceWorker = registerSW({
-      onNeedRefresh: () => patch({ needRefresh: true }),
+      onNeedRefresh: () => {
+        patch({ needRefresh: true })
+        if (document.visibilityState === 'hidden') void applyUpdate()
+      },
       onOfflineReady: () => patch({ offlineReady: true }),
       onRegisterError: (error: unknown) => console.warn('[pwa] service worker registration failed', error),
       // learners keep the tab open for days: look for a new version every hour while it is in use
