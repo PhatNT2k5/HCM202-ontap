@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Lightbulb, TriangleAlert, X } from 'lucide-react'
+import { Check, ChevronDown, Lightbulb, MessagesSquare, TriangleAlert, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { Letter, Question } from '../../data/types'
 import { loadExplanations, type QuestionExplanation } from './explanations'
@@ -39,6 +39,19 @@ function Tips({ tips }: { tips: readonly string[] }) {
   )
 }
 
+/** Where the keyed answer comes from, so a comment vote is not mistaken for an official key. */
+function AnswerBasis({ basis }: { basis: string | undefined }) {
+  if (!basis) return null
+  return (
+    <p className="flex items-start gap-1.5 border-t border-line pt-3 text-sm leading-relaxed text-ink-muted">
+      <MessagesSquare className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+      <span>
+        <span className="font-medium text-ink">Nguồn đáp án:</span> {basis}
+      </span>
+    </p>
+  )
+}
+
 const SUMMARY =
   'flex cursor-pointer list-none items-center gap-2 px-4 py-3 font-display font-semibold [&::-webkit-details-marker]:hidden'
 
@@ -55,7 +68,7 @@ export function Explanation({ question, picked }: { question: Question; picked?:
   const isWrong = wrongPicks.length > 0 || missed.length > 0
 
   if (!isWrong) {
-    if (!data.why && data.tips.length === 0) return null
+    if (!data.why && data.tips.length === 0 && !data.basis) return null
     return (
       <details data-explain className="group rounded-md border border-line bg-surface">
         <summary className={SUMMARY}>
@@ -66,6 +79,7 @@ export function Explanation({ question, picked }: { question: Question; picked?:
         <div className="space-y-3 px-4 pb-4">
           {data.why && <p className="text-[15px] leading-relaxed text-ink-muted">{data.why}</p>}
           <Tips tips={data.tips} />
+          <AnswerBasis basis={data.basis} />
         </div>
       </details>
     )
@@ -103,6 +117,7 @@ export function Explanation({ question, picked }: { question: Question; picked?:
           {data.why && <p className="text-ink">{data.why}</p>}
         </section>
         <Tips tips={data.tips} />
+        <AnswerBasis basis={data.basis} />
       </div>
     </details>
   )
