@@ -82,6 +82,10 @@ def describe(question: dict, rows: dict[str, CsvRow], overridden: set[str]) -> s
             parts.append(f"Comment trên fuexam: {tally}.")
         return " ".join(parts)
 
+    if key_changed and agree * 2 < total:
+        # no printed key: the override replaces a vote that contradicts the question itself
+        return f"Comment trên fuexam chọn khác: {tally}. App chấm theo nội dung giáo trình vì đáp án được vote trái với câu hỏi."
+
     parts = [f"Theo comment trên fuexam: {tally}." if total else "Không có comment trên fuexam cho câu này."]
     checked = any(c.startswith("Đã kiểm tra lại") for c in confidences)
     if checked:

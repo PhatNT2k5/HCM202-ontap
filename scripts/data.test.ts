@@ -90,6 +90,10 @@ const FIXED_SINCE_V1 = [
   // FA26 RE #57 prints the same A–D order as SP24/SU26 RE, so its key is C, not the CSV's B
   'fe fa26-re-057: field "sources" differs',
   'fe fa26-re-057: field "note" differs',
+  // SP24 RE #4 asks what must not be done; the fuexam vote (A) is what must be done, the twin question keys B
+  'fe sp24-re-004: field "answer" differs',
+  'fe sp24-re-004: field "sources" differs',
+  'fe sp24-re-004: field "options" differs', // "cảm hóa, ... giác" cut off on the screenshot → full wording
   'why explanations differ', // rewritten for the printed-key answers
   'option notes differ',
 ].sort()

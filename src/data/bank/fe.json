@@ -13129,13 +13129,13 @@
   ],
   "question": "Theo Hồ Chí Minh, để lãnh đạo Mặt trận, Đảng phải đi đúng đường lối quần chúng, không được làm điều gì?",
   "options": {
-   "A": "Vận động, giáo dục, thuyết phục, nêu gương, lấy lòng chân thành để đối xử, cảm hóa, ... giác, tự nguyện",
+   "A": "Vận động, giáo dục, thuyết phục, nêu gương, lấy lòng chân thành để đối xử, cảm hóa, khơi gợi tinh thần tự giác, tự nguyện",
    "B": "Quan liêu, mệnh lệnh và gò ép",
    "C": "Lấy quyền uy để thuyết phục mọi người đi theo",
    "D": "Không lắng nghe ý kiến của người ngoài Đảng"
   },
   "answer": [
-   "A"
+   "B"
   ],
   "uncertain": false,
   "note": "",
@@ -13145,7 +13145,7 @@
     "exam": "SP24 RE",
     "number": 4,
     "image": "q/HCM202-SP24-FE-RE/hcm202-sp24-fe-re_004.webp",
-    "answer": "A"
+    "answer": "B"
    }
   ],
   "chapter": 5
